@@ -1,0 +1,8 @@
+xubuntu 20.04 64bit
+
+cd src/cpp
+mkdir build
+cd build
+cmake ..
+make -j8
+./ccscripter_headless ~/onscripter_jp_test/
