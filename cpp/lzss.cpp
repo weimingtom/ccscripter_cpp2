@@ -1,13 +1,11 @@
-// =============================================================================
-//  ty/lzss.cpp
-//  移植元：source/lzss.m
-//
-//  lzss.h
-//  Tukuyomi
-//
-//  Created by toveta on Mon Jun 17 2002.
-//  Copyright (c) 2002 toveta All rights reserved.
-// =============================================================================
+/*
+ *  lzss.h
+ *  Tukuyomi
+ *
+ *  Created by toveta on Mon Jun 17 2002.
+ *  Copyright (c) 2002 toveta All rights reserved.
+ *
+ */
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -18,17 +16,18 @@
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
  *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
- * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
+
 #include "lzss.h"
 
 #include <cstddef>
@@ -98,17 +97,10 @@ int getbit(int n) {
 
 /*
  * NSA アーカイブの変形 LZSS 展開ルーチン (is_compress == 2)
- *
- * 移植メモ：
- *  - 原実装は NSMutableData を originalSize で確保し、チェック無しに書き込んで
- *    いた（壊れたストリームではバッファオーバーラン）。移植後は
- *    「originalSize バイト書き終えたら止める」ことで同じ正常系の結果を保ちつつ
- *    境界を越えない。
- *  - ストリームが途中で尽きた場合は、それまでに展開できた内容を返す（原実装も
- *    同じ。残りは 0 のまま）。
- *  - 失敗（ハンドルが開けない等）は空の Data（原 nil 相当）。
  */
-Data TYDataWithLzssDecodeFromFile(FileHandle& fh, size_t encodeSize, size_t originalSize) {
+Data TYDataWithLzssDecodeFromFile(FileHandle& fh, 
+                                  size_t encodeSize, 
+								  size_t originalSize) {
     // 原 init(fh,encode_size) と同じく、現在位置から encode_size バイト読む
     const Data source = fh.readDataOfLength(encodeSize);
     if (source.length() == 0 && encodeSize != 0) {
