@@ -1,52 +1,65 @@
-// =============================================================================
-//  ty/TYArgmentArray.h
-//  移植元：source/TYArgmentArray.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYARGMENTARRAY_H
-#define TY_TYARGMENTARRAY_H
+//
+//  TYArgmentArray.h
+//  Tukuyomi
+//
+//  Created by toveta on Wed Oct 30 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYARGMENTARRAY_H
 
 #include <string>
-
-#include "Foundation.h"
+#include "<foundation/Foundation.h>
 #include "TYArgment.h"
 
-namespace ty {
-
 enum TYParseMode {
-    TYParseModeNormal = 0,
+    TYParseModeNormal=0,
     TYParseModeCondition,
-    TYParseModeLoop,
+    TYParseModeLoop
 };
 
-// スクリプト 1 行を解析し、引数リストを生成するクラス。
+// スクリプト行を解析し、指定されたインデックスのトークンを返すクラス
 class TYArgmentArray : public Object {
+private:
+    Argments parsedArgments_; // 転送
+    bool isParsed_ = false;
+    TYParseMode parseMode_ = TYParseModeNormal;
+    Data sourceData_;
 public:
+    static Ptr<TYArgmentArray> arrayWithCString(const char* aCStr, const char* cmdCStr);
     TYArgmentArray(const char* aCStr, const char* cmdCStr);
 
-    // 原 +arrayWithCString:command:
-    static Ptr<TYArgmentArray> arrayWithCString(const char* aCStr, const char* cmdCStr);
-
-    std::string className() const override { return "TYArgmentArray"; }
-
-    // パースモードは外から指定する
+// パースモードは外から指定する
     void setParseMode(TYParseMode mode) { parseMode_ = mode; }
 
-    // private: 実際の解析
-    void parse();
+    void parse(); // private
 
-    // 解析結果（移植後の追加 API。原コードでは内部配列を直接参照していた）
+    std::string className() const override { return "TYArgmentArray"; }
     const Argments& argments() const { return parsedArgments_; }
     Argments& mutableArgments() { return parsedArgments_; }
     bool isParsed() const { return isParsed_; }
 
-private:
-    Argments parsedArgments_;
-    bool isParsed_ = false;
-    TYParseMode parseMode_ = TYParseModeNormal;
-    Data sourceData_;
 };
 
-}  // namespace ty
-
-#endif  // TY_TYARGMENTARRAY_H
+// MEMO:ScriptEngine側の実装によってはNSArrayをカテゴリで拡張する必要があるかも?

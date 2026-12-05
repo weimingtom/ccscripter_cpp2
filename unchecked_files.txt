@@ -1,0 +1,8 @@
+remove namespace ty {
+.h not align, use pragma, no ifndef, no ty
+
+lzss.cpp
+main.cpp
+spb.cpp
+TYArgmentArray.cpp
+TYArrayValue.cpp

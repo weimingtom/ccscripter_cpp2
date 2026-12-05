@@ -27,26 +27,11 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-#ifndef TY_LZSS_H
-#define TY_LZSS_H
+#pragma once //TY_LZSS_H
 
 #include <cstddef>
+#include <foundation/Foundation.h>
 
-#include "Foundation.h"
-
-namespace ty {
-
-// 原 extern NSData* TYDataWithLzssDecodeFromFile(NSFileHandle *fh,
-//                                               size_t encode_size,
-//                                               size_t orignal_size);
-//
-// LZSS 圧縮されたデータを fh の現在位置から encodeSize バイト読み出して展開する。
-// 展開後のサイズは originalSize（原引数名の綴り間違い "orignal_size" は修正した）。
-// 失敗時は空の Data を返す（原 nil 相当）。
 Data TYDataWithLzssDecodeFromFile(FileHandle& fh, 
                                   size_t encodeSize, 
 								  size_t originalSize);
-
-}  // namespace ty
-
-#endif  // TY_LZSS_H

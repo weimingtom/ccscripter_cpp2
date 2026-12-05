@@ -1,17 +1,32 @@
-// =============================================================================
-//  ty/TYArgmentArray.cpp
-//  移植元：source/TYArgmentArray.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  スクリプト 1 行を解析して引数リストを作るクラス。
-//  原ファイルには gnscripter からコピペされた字句解析用の静的関数
-//  （get_item / get_vararg / space_skip）が入っており、エンジン側の
-//  -splitArgNormal:Array: が同じものを使っていた。原 -parse は
-//  switch だけの未実装（isParsed を立てるのみ）だったので、移植後は
-//  同ファイルの静的関数をそのまま移植して -parse から呼び出し、
-//  引数リストを構築する。パースモード（Normal / Condition / Loop）は
-//  原 -parse の switch がすべて同じ本体だったため、字句規則も共通。
-// =============================================================================
+//  TYArgmentArray.m
+//  Tukuyomi
+//
+//  Created by toveta on Wed Oct 30 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYArgmentArray.h"
 
 #include <cctype>
@@ -79,8 +94,7 @@ int getItem(const char** ptr, std::string& buffer) {
         return context;
     } else if (**ptr == '"') {
         context = TYStringArgContext;
-        buffer += **ptr;
-        (*ptr)++;
+        buffer += **ptr; (*ptr)++;
         while (**ptr && **ptr != '"') {
             buffer += **ptr;
             (*ptr)++;
@@ -176,7 +190,7 @@ int getItem(const char** ptr, std::string& buffer) {
         }
         return context;
     }
-
+        
     return TYNoArgContext;
 }
 

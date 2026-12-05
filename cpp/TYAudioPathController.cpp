@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYAudioPathController.cpp
-//  移植元：source/TYAudioPathController.m
 //
 //  TYAudioPathController.m
 //  Tukuyomi
 //
 //  Created by toveta on Sat Jan 19 2002.
 //  Copyright (c) 2001 toveta All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -29,22 +26,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-// -----------------------------------------------------------------------------
-//  移植メモ
-//
-//  * nib（AudioPath.nib）は使わず、ダイアログの中身をコードで組む。
-//    アウトレット（window / directory / filename / errorField）は
-//    ヘッダのメンバにそのまま保持し、ボタンは内容ビューのサブビューとして作る。
-//    （ボタン用のメンバはヘッダに無いため、ビュー木が所有する）
-//  * -orderFront: / -orderOut: は showWindow() / closeWindow() に置き換えた。
-//  * パスの検証は原実装のまま:
-//      - ファイル名が空でないこと
-//      - ファイル名に '*'（ワイルドカード）が含まれること
-//    BGM 検索パスは「/path/bgm*.mp3」のようなテンプレートなので実在検査はしない。
-//  * 環境設定への保存は、原実装では delegate（TYMainController::changeAudioPath:）が
-//    行っていた。移植後はこのパネル単体でも同じキー・同じ値で保存する
-//    （delegate があれば従来どおり委譲もする。値が同一なので二重保存は無害）。
-// -----------------------------------------------------------------------------
+
 #include "TYAudioPathController.h"
 
 #include <string>

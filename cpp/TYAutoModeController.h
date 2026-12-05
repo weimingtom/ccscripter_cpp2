@@ -1,59 +1,65 @@
-// =============================================================================
-//  ty/TYAutoModeController.h
-//  移植元：source/TYAutoModeController.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  nib（Automode.nib）を使わず、パネルの中身は .cpp でコード構築する。
-//  アウトレットは型付きメンバとして保持し、showWindow()/closeWindow() で
-//  表示・非表示を行う（原 -orderFront: / -orderOut: の置き換え）。
-// =============================================================================
-#ifndef TY_TYAUTOMODECONTROLLER_H
-#define TY_TYAUTOMODECONTROLLER_H
+//  TYAutoModeController.h
+//  Tukuyomi
+//
+//  Created by toveta on Mon May 27 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYAUTOMODECONTROLLER_H
 
-namespace ty {
+#include <cocoa/Cocoa.h>
+
 
 enum TYAutoModeWaitType {
     TYNumOfCharsAutomodeWait,
     TYEndFromDispAutomodeWait,
 };
 
-// オートモード（自動送り）の設定ダイアログ。
 class TYAutoModeController : public Object {
+protected:
+    Ptr<TextField> TextSpeed;
+    Ptr<TextField> WaitNum;
+    Ptr<TableView> WaitType;
 public:
-    TYAutoModeController();
-    ~TYAutoModeController() override;
-
-    std::string className() const override { return "TYAutoModeController"; }
-
-    // 原 +(id)dialog（毎回新しいインスタンスを返す）
-    static Ptr<TYAutoModeController> dialog();
-
     void dialogOk(Object* sender);
     void dialogCancel(Object* sender);
 
-    // 原 -runModalTextSpeed:waitValue:waitType:
-    // 戻り値は原 NSApplication -runModalForWindow: の結果（NSOKButton / NSCancelButton）。
-    int runModalTextSpeed(int speed, int wait, TYAutoModeWaitType type);
+    static Ptr<TYAutoModeController> dialog();
+    int runModalTextSpeed(int speed, 
+	                      int wait, 
+						  TYAutoModeWaitType type);
 
     int textSpeed() const;
     int waitType() const;
     int waitNum() const;
 
-    // 原 -orderFront:self / -orderOut:self の置き換え（nib レイアウトは .cpp で構築）
     bool showWindow();
     void closeWindow();
-
+    TYAutoModeController();
+    ~TYAutoModeController() override;
+    std::string className() const override { return "TYAutoModeController"; }
 protected:
-    // 移植後の追加：nib のウインドウをコードで保持するためのメンバー
     Ptr<Window> window_;
-    Ptr<TextField> TextSpeed;
-    Ptr<TextField> WaitNum;
-    // 原 IBOutlet id WaitType;（NSMatrix。単一選択の行を持つ表として TableView で表現）
-    Ptr<TableView> WaitType;
 };
-
-}  // namespace ty
-
-#endif  // TY_TYAUTOMODECONTROLLER_H
