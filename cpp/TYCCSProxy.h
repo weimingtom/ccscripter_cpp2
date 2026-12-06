@@ -1,46 +1,53 @@
-// =============================================================================
-//  ty/TYCCSProxy.h
-//  移植元：source/TYCCSProxy.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYCCSPROXY_H
-#define TY_TYCCSPROXY_H
+//
+//  TYCCSProxy.h
+//  Tukuyomi
+//
+//  Created by toveta on Sun Aug 03 2003.
+//  Copyright (c) 2003 toveta. All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYCCSPROXY_H
 
 #include <string>
-
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYCCScripterProxy.h"
 #include "TYExecutablePlugin.h"
 
-namespace ty {
-
-/**
- *  エンジン側の TYCCScripterProxy 実装。
- *  原実装はプラグイン（別プロセス）から NSConnection 越しに呼ばれるプロキシで、
- *  ty_getret がここの returnCode / returnString を読む。
- *  移植後はプラグインをプロセス内で呼ぶため、同じオブジェクトをそのまま渡す。
- */
 class TYCCSProxy : public Object, public TYCCScripterProxy {
+protected:
+    int returnCode_ = 0;
+    std::string returnString_;
 public:
-    TYCCSProxy() = default;
-    ~TYCCSProxy() override = default;
-
-    std::string className() const override { return "TYCCSProxy"; }
-
-    // 原 +(id<TYCCScripterProxy>)proxy（唯一のインスタンス。所有はアプリ側）
     static TYCCSProxy* proxy();
 
+
+
+    TYCCSProxy() = default;
+    ~TYCCSProxy() override = default;
+    std::string className() const override { return "TYCCSProxy"; }
     Window* mainWindow() override;
     void setRetunCode(int aInt, const std::string& aStr) override;
     int returnCode() const override;
     std::string returnString() const override;
-
-protected:
-    // 原 int returnCode; / NSString *returnString;（同名メソッドがあるため改名）
-    int returnCode_ = 0;
-    std::string returnString_;
 };
-
-}  // namespace ty
-
-#endif  // TY_TYCCSPROXY_H

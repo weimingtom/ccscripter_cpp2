@@ -1,41 +1,53 @@
-// =============================================================================
-//  ty/TYEraseModeView.h
-//  移植元：source/TYEraseModeView.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYERASEMODEVIEW_H
-#define TY_TYERASEMODEVIEW_H
+//
+//  TYEraseModeView.h
+//  Tukuyomi
+//
+//  Created by toveta on Tue Feb 04 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYERASEMODEVIEW_H
 
-namespace ty {
+#include <appkit/AppKit.h>
 
 class TYMainController;
 
-// テキストウインドウ消去モード（クリック／キー入力で終了するだけのビュー）。
 class TYEraseModeView : public View {
+protected:
+    TYMainController* controller = nullptr;
 public:
-    TYEraseModeView();
-    // 原 -initWithFrame:controller:
     explicit TYEraseModeView(Rect frame, TYMainController* aObj = nullptr);
-
-    std::string className() const override { return "TYEraseModeView"; }
-
     void endMode();
 
-    // ---- 原 .m で実装されている View のオーバーライド（元ヘッダには未宣言） ----
+
+
     void drawRect(Rect rect) override;
     bool acceptsFirstResponder() const override;
     void mouseDown(Event* theEvent) override;
     void keyDown(Event* theEvent) override;
     void rightMouseDown(Event* theEvent) override;
     void scrollWheel(Event* theEvent) override;
-
-protected:
-    // 原 id controller;（非所有）
-    TYMainController* controller = nullptr;
+    TYEraseModeView();
+    std::string className() const override { return "TYEraseModeView"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYERASEMODEVIEW_H

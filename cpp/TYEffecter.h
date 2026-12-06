@@ -1,19 +1,67 @@
-// =============================================================================
-//  ty/TYEffecter.h
-//  移植元：source/TYEffecter.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYEFFECTER_H
-#define TY_TYEFFECTER_H
+//
+//  TYEffecter.h
+//  Tukuyomi
+//
+//  Created by toveta on Mon Jun 18 2001.
+//  Copyright (c) 2001 toveta. All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYEFFECTER_H
 
 #include <string>
+#include <cocoa/Cocoa.h>
 
-#include "Foundation.h"
+class TYEffectRegister; //originally after TYEffectNoInstant
+// エフェクト情報の管理、エフェクト画像の生成管理、更新タイマイベントの実行を行うクラスです。もう使ってないけど。
+class TYEffecter : public Object {
+protected:
+    Dictionary ty_effectDict;  // ユーザー定義エフェクト番号格納辞書
+    Date startDate;            // エフェクト開始時刻
+    double beforeParsentage = 0.0;
+    Ptr<TYEffectRegister> nowEffect;
+    Ptr<Image> beforeImage_;
+    Ptr<Image> afterImage;
+    Ptr<Image> nowImage;
+public:
+    static TYEffecter* effecter();
+    TYEffecter();
+    void setEffectNo(int effectNo, int effectType, int time, const std::string& path);
+//-(NSImage *)playEffectNo:(int)effectNo fromImage:(NSImage*)fromImage toImage:(NSImage*)toImage;
+    void setBeforeImage(Ptr<Image> aImage);
+    Ptr<Image> beforeImage() const { return beforeImage_; }
+//-(TYEffectRegister*)getEffect:(int)effectNo;
 
-namespace ty {
+// エフェクト効果開始準備
+    bool startEffect(Ptr<Image> newImage, int effectNo);
+// エフェクトのかかったイメージを取得
+    bool getEffectionImage(Ptr<Image>* drawImage);
 
-// 原コードでは @interface の外（一部は @interface の中）に enum が置かれ、
-// 列挙子がグローバルに見えていた。移植後は名前空間スコープに置く。
+
+    ~TYEffecter() override;
+    std::string className() const override { return "TYEffecter"; }
+};
+
 enum TYEffectType {
     TYEffectCached = 0,          // 変更しない。キャッシングのみ
     TYEffectInstant,             // 一瞬で表示
@@ -41,7 +89,7 @@ enum TYEffectDirection {
     TYTopDirection = 1,
     TYBottomDirection = 2,
     TYLeftDirection = 4,
-    TYRightDirection = 8,
+    TYRightDirection = 8
 };
 
 // 特殊なエフェクト番号
@@ -49,72 +97,34 @@ enum {
     TYEffectNoWindow = -2,
     TYEffectNoLocal = -1,
     TYEffectNoChached = 0,
-    TYEffectNoInstant = 1,
-};
-
-class TYEffectRegister;
-
-// エフェクト情報の管理、エフェクト画像の生成管理、更新タイマイベントの実行を行うクラスです。もう使ってないけど。
-class TYEffecter : public Object {
-public:
-    TYEffecter();
-    ~TYEffecter() override;
-
-    std::string className() const override { return "TYEffecter"; }
-
-    // 原 +effecter
-    static TYEffecter* effecter();
-
-    void setEffectNo(int effectNo, int effectType, int time, const std::string& path);
-    void setBeforeImage(Ptr<Image> aImage);
-    Ptr<Image> beforeImage() const { return beforeImage_; }
-
-    // エフェクト効果開始準備
-    bool startEffect(Ptr<Image> newImage, int effectNo);
-    // エフェクトのかかったイメージを取得（原 -(BOOL)getEffectionImage:(NSImage**)drawImage）
-    bool getEffectionImage(Ptr<Image>* drawImage);
-
-protected:
-    Dictionary ty_effectDict;  // ユーザー定義エフェクト番号格納辞書
-    Date startDate;            // エフェクト開始時刻
-    double beforeParsentage = 0.0;
-    Ptr<TYEffectRegister> nowEffect;
-    Ptr<Image> beforeImage_;  // 原 beforeImage（同名 getter があるため末尾 _）
-    Ptr<Image> afterImage;
-    Ptr<Image> nowImage;
+    TYEffectNoInstant = 1
 };
 
 // 辞書に登録されるエフェクトオブジェクト
 class TYEffectRegister : public Object {
-public:
-    TYEffectRegister(int type, int time, const std::string& path);
-    ~TYEffectRegister() override = default;
-
-    // 原 +effectRegisterType:time:path:
-    static Ptr<TYEffectRegister> effectRegisterType(int type, int time, const std::string& path);
-
-    std::string className() const override { return "TYEffectRegister"; }
-
-    int getType() const { return ty_effectType; }
-    int getTime() const { return ty_time; }
-    std::string getPath() const { return ty_path; }
-
 protected:
     int ty_effectType = 0;
     int ty_time = 0;
     std::string ty_path;
+public:
+    static Ptr<TYEffectRegister> effectRegisterType(int type, int time, const std::string& path);
+    TYEffectRegister(int type, int time, const std::string& path);
+    int getType() const { return ty_effectType; }
+    int getTime() const { return ty_time; }
+    std::string getPath() const { return ty_path; }
+
+
+    ~TYEffectRegister() override = default;
+    std::string className() const override { return "TYEffectRegister"; }
 };
 
-// エフェクト定義（原 typedef struct tyEffectDefinition）
 struct TYEffectDefinition {
     TYEffectType type = TYEffectCached;
     int time = 0;
-    std::string path;  // 原 NSString *path
+    std::string path;
 };
 
-// 原 static __inline__ TYMakeEffectDefinition
-inline TYEffectDefinition TYMakeEffectDefinition(TYEffectType aType, int aTime,
-                                                 const std::string& aPath) {
+inline TYEffectDefinition TYMakeEffectDefinition(TYEffectType aType, int aTime, const std::string& aPath) {
     TYEffectDefinition effdef;
     effdef.type = aType;
     effdef.time = aTime;
@@ -122,28 +132,18 @@ inline TYEffectDefinition TYMakeEffectDefinition(TYEffectType aType, int aTime,
     return effdef;
 }
 
-// NSValue はクラスクラスタなのでオブジェクトを含む構造体を管理するにはラッパを作るしかないわけで。
-// 移植後は構造体をそのまま保持する（NSValue に相当する型が無いため）。
+// NSValueはクラスクラスタなのでオブジェクトを含む構造体を管理するにはラッパを作るしかないわけで。
 class TYEffectDefinitionValue : public Object {
-public:
-    explicit TYEffectDefinitionValue(const TYEffectDefinition& aDefinition);
-    ~TYEffectDefinitionValue() override = default;
-
-    // 原 +valueWithEffectDefinition:
-    static Ptr<TYEffectDefinitionValue> valueWithEffectDefinition(
-        const TYEffectDefinition& aDefinition);
-
-    std::string className() const override { return "TYEffectDefinitionValue"; }
-
-    // 原 -getValue:（第 2 波で def へコピーする）
-    void getValue(TYEffectDefinition* buffer) const;
-    // 移植後の追加 API：値として取り出す（.cpp の可読性のため）
-    const TYEffectDefinition& definition() const { return value; }
-
 protected:
-    TYEffectDefinition value;  // 原 NSValue *value
+    TYEffectDefinition value;
+public:
+    static Ptr<TYEffectDefinitionValue> valueWithEffectDefinition(const TYEffectDefinition& aDefinition);
+    explicit TYEffectDefinitionValue(const TYEffectDefinition& aDefinition);
+    void getValue(TYEffectDefinition* buffer) const;
+	
+	
+	
+    const TYEffectDefinition& definition() const { return value; }
+    ~TYEffectDefinitionValue() override = default;
+    std::string className() const override { return "TYEffectDefinitionValue"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYEFFECTER_H

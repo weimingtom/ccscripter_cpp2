@@ -1,26 +1,22 @@
-// =============================================================================
-//  ty/TYFullScreenContentView.h
-//  移植元：source/TYFullScreenContentView.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYFULLSCREENCONTENTVIEW_H
-#define TY_TYFULLSCREENCONTENTVIEW_H
+//
+//  TYFullScreenContentView.h
+//  Tukuyomi
+//
+//  Created by toveta on Sat Feb 16 2002.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
 
-#include "Foundation.h"
+#pragma once //TY_TYFULLSCREENCONTENTVIEW_H
+#include <cocoa/Cocoa.h>
 
-namespace ty {
-
-// フルスクリーン用ウインドウの内容ビュー（背景を黒で塗るだけ）。
 class TYFullScreenContentView : public View {
 public:
-    TYFullScreenContentView();
-    explicit TYFullScreenContentView(Rect frame);
-
-    std::string className() const override { return "TYFullScreenContentView"; }
 
     void drawRect(Rect rect) override;
+
+
+
+    TYFullScreenContentView();
+    explicit TYFullScreenContentView(Rect frame);
+    std::string className() const override { return "TYFullScreenContentView"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYFULLSCREENCONTENTVIEW_H

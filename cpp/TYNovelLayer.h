@@ -1,39 +1,53 @@
-// =============================================================================
-//  ty/TYNovelLayer.h
-//  移植元：source/TYNovelLayer.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYNOVELLAYER_H
-#define TY_TYNOVELLAYER_H
+//
+//  TYNovelLayer.h
+//  Tukuyomi
+//
+//  Created by toveta on Mon Dec 31 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYNOVELLAYER_H
 
 #include <string>
 #include <vector>
-
-#include "Foundation.h"
-
-namespace ty {
+#include <cocoa/Cocoa.h>
 
 class TYLookbackLayer;
 
-// 文字とテキストウインドウのレイヤー。
-//
-// 移植メモ：
-//   原コードは NSObject で、bufferImage へ -forwardInvocation: により全ての
-//   メッセージを転送していた（TYStageManager は novelLayer を NSImage として
-//   compositeToPoint: している）。C++ には動的転送が無いため Image の派生
-//   クラスとし、bufferImage は自分のビットマップがその役割を果たす
-//   （原メンバ bufferImage は廃止）。
-//   id delegate は実体が TYStageManager（-drawTextWindow / -drawAttStr:atColumn:atRow:
-//   を呼ぶ）。TYStageManager 側が本クラスを前方宣言で持つため Object* に留める。
 class TYNovelLayer : public Image {
+protected:
+    Object* delegate = nullptr;
+//FIXME:	 // このイメージにメッセージが転送される。
+    std::vector<Ptr<AttributedString>> textArray;
+    Ptr<AttributedString> tempString;
+    bool needRefresh = false;
+    bool isDrawTextWindow = false;
+    int nowColumn = 0, nowRow = 0;
+    Array voiceArray_; // encoding from version 2
 public:
-    // 原 -initNovelLayer
-    TYNovelLayer();
-    ~TYNovelLayer() override = default;
-
-    std::string className() const override { return "TYNovelLayer"; }
-
     // Making and Settings
+    TYNovelLayer();
     void setManager(Object* manager);
 
     void pushAttributedString(Ptr<AttributedString> str);
@@ -46,28 +60,21 @@ public:
 
     void drawImage();
 
-    // 再描画（原 .m 内の private メソッド。TYStageManager から呼ばれるため宣言する）
-    void recache();
 
-    // implementation of NSCoding
+
+
+
+
+
+
+
+    void recache();
     void encodeWithCoder(Coder& coder) const;
     bool decodeWithCoder(Coder& coder);
-
-protected:
-    Object* delegate = nullptr;  // 実体は TYStageManager
-    std::vector<Ptr<AttributedString>> textArray;  // 原 NSMutableArray *textArray
-    Ptr<AttributedString> tempString;              // 原 NSMutableAttributedString*
-    bool needRefresh = false;
-    bool isDrawTextWindow = false;
-    int nowColumn = 0;
-    int nowRow = 0;
-    Array voiceArray_;  // 原 NSMutableArray *voiceArray（同名 getter があるため末尾 _）
+    ~TYNovelLayer() override = default;
+    std::string className() const override { return "TYNovelLayer"; }
 };
 
-// 原 extern NSString* const（定義は .cpp）
 extern const std::string TYPathVoiceLookbackData;
 extern const std::string TYPointVoiceLookbackData;
 
-}  // namespace ty
-
-#endif  // TY_TYNOVELLAYER_H

@@ -1,41 +1,68 @@
-// =============================================================================
-//  ty/TYLookbackView.h
-//  移植元：source/TYLookbackView.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYLOOKBACKVIEW_H
-#define TY_TYLOOKBACKVIEW_H
+//
+//  TYLookbackView.h
+//  Tukuyomi
+//
+//  Created by toveta on Thu Mar 06 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYLOOKBACKVIEW_H
 
 #include <vector>
-
-#include "Foundation.h"
-
-namespace ty {
+#include <cocoa/Cocoa.h>
 
 class TYLookbackLayer;
 class TYControllButton;
 class TYCellImage;
-class TYMainController;
+class TYMainController; //originally no
 
-// 回想（lookback）画面。原 NSView 派生。
 class TYLookbackView : public View {
+protected:
+    std::vector<Ptr<TYLookbackLayer>> lookbackArray;
+    int index = 0;
+    //NSColor *menuWindowColor;
+    Dictionary attDict;
+    TYMainController* controller = nullptr;
+    Ptr<Image> drawBuffer;
+    Ptr<TYControllButton> button[2] = {nullptr, nullptr};
+    int rectTag[2] = {0, 0};
+    Rect btnRect[2];
 public:
-    // 原 -initWithFrame:controller:attributes:layout:buffer:ubutton:dbutton:
-    TYLookbackView(Rect aFrame, TYMainController* aObj, const Dictionary& aDict,
+    TYLookbackView(Rect aFrame, 
+	               TYMainController* aObj, 
+	               const Dictionary& aDict,
                    const Dictionary& layoutDic,
-                   const std::vector<Ptr<TYLookbackLayer>>& aArray, Ptr<TYCellImage> uImage,
+                   const std::vector<Ptr<TYLookbackLayer>>& aArray, 
+				   Ptr<TYCellImage> uImage,
                    Ptr<TYCellImage> dImage);
-    ~TYLookbackView() override = default;
-
-    std::string className() const override { return "TYLookbackView"; }
 
     void setPageIndex(int aInt);
 
     void updatesTrackingRect();
-    // 原 .m 内の private メソッド（endMode から呼ばれる）
-    void removeAllTrackingRect();
 
     void endMode();
+
 
     void up_action();
     void down_action();
@@ -43,11 +70,10 @@ public:
 
     void execButton(Object* sender);
 
-    // delegate methods（原コードでは endMode / 描画を manager へ委譲する）
+
+    void removeAllTrackingRect();
     void drawTextWindow();
     void drawAttStr(const AttributedString& str, int col, int row);
-
-    // View の override
     void drawRect(Rect rect) override;
     bool isOpaque() const override { return true; }
     bool acceptsFirstResponder() const override { return true; }
@@ -56,24 +82,8 @@ public:
     void rightMouseDown(Event* event) override;
     void keyDown(Event* event) override;
     void scrollWheel(Event* event) override;
-
-    // 原 -mouseEntered: / -mouseExited:（トラッキング矩形のイベント）。
-    //   View には対応する仮想関数が無いため、移植後は独自メソッドとして残し
-    //   mouseMoved() から呼び出す。
     void mouseEntered(Event* event);
     void mouseExited(Event* event);
-
-protected:
-    std::vector<Ptr<TYLookbackLayer>> lookbackArray;  // 原 NSArray *lookbackArray
-    int index = 0;
-    Dictionary attDict;  // 原 NSDictionary *attDict
-    TYMainController* controller = nullptr;  // 原 id controller
-    Ptr<Image> drawBuffer;
-    Ptr<TYControllButton> button[2] = {nullptr, nullptr};
-    int rectTag[2] = {0, 0};  // 原 NSTrackingRectTag rectTag[2]
-    Rect btnRect[2];
+    ~TYLookbackView() override = default;
+    std::string className() const override { return "TYLookbackView"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYLOOKBACKVIEW_H

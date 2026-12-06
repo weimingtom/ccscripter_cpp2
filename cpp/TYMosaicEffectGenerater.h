@@ -1,38 +1,56 @@
-// =============================================================================
-//  ty/TYMosaicEffectGenerater.h
-//  移植元：source/TYMosaicEffectGenerater.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYMOSAICEFFECTGENERATER_H
-#define TY_TYMOSAICEFFECTGENERATER_H
+//
+//  TYMosaicEffectGenerater.h
+//  Tukuyomi
+//
+//  Created by toveta on Wed Nov 06 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
-#include "TYEffectGenerater.h"
+#pragma once //TY_TYMOSAICEFFECTGENERATER_H
+
+#include <foundation/Foundation.h>
 #include "TYEffecter.h"
+#include "TYEffectGenerater.h" //originally before TYEffecter.h
 
-namespace ty {
 
-// モザイクアウト／モザイクイン（TYEffectMosaicOut / TYEffectMosaicIn）。
 class TYMosaicEffectGenerater : public TYEffectGenerater {
-public:
-    // 原 -initWithBeforeImage:afterImage:effect:（override）
-    TYMosaicEffectGenerater(Ptr<Image> beforeImage, Ptr<Image> afterImage,
-                            TYEffectDefinitionValue* effect);
-    ~TYMosaicEffectGenerater() override = default;
-
-    std::string className() const override { return "TYMosaicEffectGenerater"; }
-
-    // private method
-    void drawEffect() override;
-
 protected:
     bool inToward = false;
     const unsigned char* nowBitmapptr = nullptr;
-    Ptr<Bitmap> sourceBitmap;  // 原 NSBitmapImageRep*
+    Ptr<Bitmap> sourceBitmap;
     double phaseInterval = 0.0;
     int phase = 0;
+public:
+    TYMosaicEffectGenerater(Ptr<Image> beforeImage, Ptr<Image> afterImage, TYEffectDefinitionValue* effect);
+
+// private method
+    void drawEffect() override;
+
+
+
+
+    ~TYMosaicEffectGenerater() override = default;
+    std::string className() const override { return "TYMosaicEffectGenerater"; }
 };
 
-}  // namespace ty
-
-#endif  // TY_TYMOSAICEFFECTGENERATER_H

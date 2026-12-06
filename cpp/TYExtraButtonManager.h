@@ -1,90 +1,107 @@
-// =============================================================================
-//  ty/TYExtraButtonManager.h
-//  移植元：source/TYExtraButtonManager.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYEXTRABUTTONMANAGER_H
-#define TY_TYEXTRABUTTONMANAGER_H
+//
+//  TYExtraButtonManager.h
+//  Tukuyomi
+//
+//  Created by toveta on Tue Jun 18 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYEXTRABUTTONMANAGER_H
 
 #include <string>
-
-#include "Foundation.h"
-#include "TYButtonManager.h"  // 原 TYExtraButtonManager.h の TYButton / enum はここに一本化
+#include <cocoa/Cocoa.h>
+#include "TYButtonManager.h"
 #include "TYRespondRectManager.h"
-
-namespace ty {
 
 class TYCellImage;
 
-// ボタン／スプライトボタン／カスタム選択肢を扱うモード制御クラス。
+
 class TYExtraButtonManager : public TYRespondRectManager {
+protected:
+    Ptr<Image> sourceImage_;
+    std::string noSelectAction;
+    bool isOverlayButton = false;  // 画像ボタン含有フラグ
+    bool isSpriteButton = false;   // スプライトボタン含有フラグ
+    bool isCustomSel = false;      // カスタム選択肢モードフラグ
 public:
-    // 原 -initWithStageManager:sourceImage:
     TYExtraButtonManager(TYStageManager* manager, Ptr<Image> sImage);
-    ~TYExtraButtonManager() override = default;
-
-    std::string className() const override { return "TYExtraButtonManager"; }
-
-    void addButton(const Value& no, const Value& x, const Value& y, const Value& width,
-                   const Value& height, const Value& selx, const Value& sely);
+    void addButton(const Value& no, const Value& x, const Value& y, const Value& width, const Value& height, const Value& selx, const Value& sely);
     void addSpriteButton(const Value& no, const Value& sNo, const std::string& aString);
     void addCselButton(const Value& no, const Value& sNo, Ptr<TYCellImage> image, Point aPoint);
     void setNoSelectAction(const std::string& aStr);
 
     void initialButtonImage() override;  // override
     bool changeSelection(int index) override;  // override
-    int selectedButtonID() override;
-    void clear() override;
 
     Ptr<Image> sourceImage() const { return sourceImage_; }
 
-protected:
-    Ptr<Image> sourceImage_;  // 同名 getter があるため末尾 _
-    std::string noSelectAction;
-    bool isOverlayButton = false;  // 画像ボタン含有フラグ
-    bool isSpriteButton = false;   // スプライトボタン含有フラグ
-    bool isCustomSel = false;      // カスタム選択肢モードフラグ
+
+
+
+
+
+
+
+    ~TYExtraButtonManager() override = default;
+    std::string className() const override { return "TYExtraButtonManager"; }
+    int selectedButtonID() override;
+    void clear() override;
+
 };
 
-// スプライトボタン。
 class TYSpriteButton : public Object {
+protected:
+    Value idno;
+    Value spriteNo_;
+    std::string appendAction;
 public:
-    // 原 -initWithID:spriteNo:appendAction:
     TYSpriteButton(const Value& no, const Value& sNo, const std::string& string);
-    ~TYSpriteButton() override = default;
-
-    std::string className() const override { return "TYSpriteButton"; }
-
     Value idNo() const { return idno; }
     int spriteNo() const { return spriteNo_.intValue(); }
     std::string appendString() const { return appendAction; }
 
-protected:
-    Value idno;
-    Value spriteNo_;  // 同名 getter があるため末尾 _
-    std::string appendAction;
+
+
+
+    ~TYSpriteButton() override = default;
+    std::string className() const override { return "TYSpriteButton"; }
 };
 
-// カスタム選択肢ボタン。
 class TYCselButton : public Object {
-public:
-    // 原 -initWithID:selctionNo:image:point:
-    TYCselButton(const Value& no, int sNo, Ptr<TYCellImage> image, Point aPoint);
-    ~TYCselButton() override = default;
-
-    std::string className() const override { return "TYCselButton"; }
-
-    void drawWithSelect(bool aBool);
-    Value idNo() const { return idno; }
-    int cselNo() const { return selNo; }
-
 protected:
     Value idno;
     int selNo = 0;
     Ptr<TYCellImage> strImage;
     Point drawPoint;
+public:
+    TYCselButton(const Value& no, int sNo, Ptr<TYCellImage> image, Point aPoint);
+    void drawWithSelect(bool aBool);
+    Value idNo() const { return idno; }
+    int cselNo() const { return selNo; }
+
+
+
+    ~TYCselButton() override = default;
+    std::string className() const override { return "TYCselButton"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYEXTRABUTTONMANAGER_H

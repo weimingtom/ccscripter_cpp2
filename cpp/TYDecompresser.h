@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYDecompresser.h
-//  移植元：source/TYDecompresser.h
 //
 //  TYDecompresser.h
 //  Tukuyomi
 //
 //  Created by toveta on Sun Feb 10 2002.
 //  Copyright (c) 2001 toveta All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -24,60 +21,34 @@
  * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
  * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-#ifndef TY_TYDECOMPRESSER_H
-#define TY_TYDECOMPRESSER_H
 
-#include "Foundation.h"
+#pragma once //TY_TYDECOMPRESSER_H
 
-namespace ty {
+#include <cocoa/Cocoa.h>
 
-// -----------------------------------------------------------------------------
-// 原 @interface TYDecompresser : NSObject
-//
-// 「圧縮データ解凍器」の抽象基底。原実装は各サブクラスが +sharedObject を
-// 上書きして単一インスタンスを返す（TYNBZDecompresser など）。
-// C++ では Ptr<TYDecompresser> を返す静的メソッドにする。
-// サブクラスは戻り値型を自分の型に変えて同名メソッドを定義してよい（名前の隠蔽）。
-// -----------------------------------------------------------------------------
 class TYDecompresser : public Object {
 public:
-    std::string className() const override { return "TYDecompresser"; }
+    static Ptr<TYDecompresser> sharedObject(); // must override from subclass
 
-    // 原 +(id)sharedObject;  // must override from subclass
-    static Ptr<TYDecompresser> sharedObject();
+
+    std::string className() const override { return "TYDecompresser"; }
 };
 
-// -----------------------------------------------------------------------------
-// 原 @protocol TYDataDecoder
-//      -(NSData*)decodeDataWithFileHandle:(NSFileHandle*)handle length:(int)encode_size;
-//  解凍結果を Data で返すデコーダのインターフェース。
-//  handle は呼び出し側が seek 済みの位置から encodeSize バイトを読む。
-// -----------------------------------------------------------------------------
 class TYDataDecoder {
 public:
-    virtual ~TYDataDecoder() = default;
-
     virtual Data decodeDataWithFileHandle(FileHandle& handle, int encodeSize) = 0;
+
+    virtual ~TYDataDecoder() = default;
 };
 
-// -----------------------------------------------------------------------------
-// 原 @protocol TYBitmapDecoder
-//      -(NSBitmapImageRep*)decodeBitmapWithFileHandle:(NSFileHandle*)handle
-//                                              length:(int)encode_size;
-//  解凍結果をビットマップで返すデコーダのインターフェース。
-// -----------------------------------------------------------------------------
 class TYBitmapDecoder {
 public:
-    virtual ~TYBitmapDecoder() = default;
-
     virtual Ptr<Bitmap> decodeBitmapWithFileHandle(FileHandle& handle, int encodeSize) = 0;
+
+    virtual ~TYBitmapDecoder() = default;
 };
-
-}  // namespace ty
-
-#endif  // TY_TYDECOMPRESSER_H

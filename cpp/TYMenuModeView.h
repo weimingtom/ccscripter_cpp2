@@ -1,34 +1,53 @@
-// =============================================================================
-//  ty/TYMenuModeView.h
-//  移植元：source/TYMenuModeView.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  右クリックメニュー／セーブロードメニュー／Yes-No メニューの基底ビュー。
-//  原実装は NSTrackingRect でボタンのホバーを検出していた。無頭 View には
-//  トラッキングレクトリがないため、updatesTrackingRect()/removeAllTrackingRect()
-//  はボタン矩形の表（btnDict）を更新するだけの処理になり、ホバー判定は
-//  mouseMoved() から行う（詳細は .cpp を参照）。
-// =============================================================================
-#ifndef TY_TYMENUMODEVIEW_H
-#define TY_TYMENUMODEVIEW_H
+//  TYMenuModeView.h
+//  Tukuyomi
+//
+//  Created by toveta on Thu Feb 06 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYMENUMODEVIEW_H
 
-namespace ty {
+#include "cocoa/Cocoa.h"
 
 class TYMainController;
 class TYControllButton;
 
 class TYMenuModeView : public View {
+protected:
+    TYMainController* controller = nullptr;
+    Color menuWindowColor;
+    Dictionary btnDict;
+    Array btnArray;
+    Array actArray;
+    TYControllButton* selectedButton = nullptr;
 public:
-    TYMenuModeView();
     explicit TYMenuModeView(Rect aFrame);
-
-    std::string className() const override { return "TYMenuModeView"; }
-
-    // 原 -setController:buttonArray:actionArray:bgColor:
-    // controller は TYMainController（ty_systemcall: / exitSystemModeResumeStatus: を呼ぶ）。
-    void setController(TYMainController* aObj, const Array& bArray, const Array& aArray, Color aColor);
+    void setController(TYMainController* aObj, 
+	                   const Array& bArray, 
+					   const Array& aArray, 
+					   Color aColor);
 
     void updatesTrackingRect();
     void removeAllTrackingRect();
@@ -38,15 +57,17 @@ public:
 
     void endMode();
 
-    // 原 -cancel_action: / -select_action / -up_action / -down_action
-    // （TYController と同じ形だが、move_mouse / other_action は実装しないため
-    //   TYController は継承しない）
     void cancel_action(Object* sender);
     void select_action();
     void up_action();
     void down_action();
 
-    // ---- 原 .m で実装されている View のオーバーライド（元ヘッダには未宣言） ----
+
+
+
+
+
+
     void drawRect(Rect rect) override;
     bool acceptsFirstResponder() const override;
     void mouseDown(Event* theEvent) override;
@@ -54,25 +75,8 @@ public:
     void rightMouseDown(Event* theEvent) override;
     void keyDown(Event* theEvent) override;
     void scrollWheel(Event* theEvent) override;
-    // 原 -mouseEntered: / -mouseExited:（無頭 View にトラッキングレクトリが無いため
-    // 基底クラスの仮想関数ではない。.cpp は mouseMoved から呼ぶ）
     void mouseEntered(Event* theEvent);
     void mouseExited(Event* theEvent);
-
-protected:
-    // 原 id controller;（非所有）
-    TYMainController* controller = nullptr;
-    Color menuWindowColor;
-    // 原 NSMutableDictionary *btnDict;（キーは追跡番号の文字列、値は Object*）
-    Dictionary btnDict;
-    // 原 NSMutableArray *btnArray; / *actArray;
-    // 要素は TYControllButton*（Value::fromObject で格納。所有は View の subviews）
-    Array btnArray;
-    Array actArray;
-    // 原 id selectedButton;（非所有。所有は subviews）
-    TYControllButton* selectedButton = nullptr;
+    TYMenuModeView();
+    std::string className() const override { return "TYMenuModeView"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYMENUMODEVIEW_H

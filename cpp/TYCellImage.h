@@ -1,62 +1,65 @@
-// =============================================================================
-//  ty/TYCellImage.h
-//  移植元：source/TYCellImage.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYCELLIMAGE_H
-#define TY_TYCELLIMAGE_H
+//
+//  TYCellImage.h
+//  Tukuyomi
+//
+//  Created by toveta on Fri Oct 19 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYCELLIMAGE_H
 
 #include <string>
 #include <vector>
-
-#include "Foundation.h"
-
-namespace ty {
+#include <cocoa/Cocoa.h>
 
 // Cell構造を持つイメージ。複数のImageを保持し、現在指定されている番号のImageにメッセージを転送することで機能を実現する。
 // imageに転送できない場合はArrayへの転送も試みる。
-//
-// 移植メモ：
-//   原コードは NSObject で -forwardInvocation: により全メッセージを currentImage へ
-//   転送していた（NSImage のカテゴリ TYCellImageExtension も参照）。
-//   C++ には動的転送が無いため Image の派生クラスとし、
-//   ・描画系は同名メソッドで隠蔽して currentImage へ転送する
-//   ・その他の Image の状態（size 等）は changeCell() で currentImage に同期させる
-//   という方針で移植する（Image 側の描画メソッドが非 virtual のため）。
 class TYCellImage : public Image {
+protected:
+    std::vector<Ptr<Image>> imageArray;
+    Ptr<Image> currentImage;
+    int currentCell_ = 0;
 public:
-    // 原 -initWithImages:
     explicit TYCellImage(const std::vector<Ptr<Image>>& aArray);
-    ~TYCellImage() override = default;
-
-    std::string className() const override { return "TYCellImage"; }
-    std::string description() const override;
-
+//-(id)initWithAttributeString:(NSAttributeString*)aString colors:(NSArray*)colorStrings;
     void changeCell(int index);
     int currentCell() const { return currentCell_; }
     int cells() const { return static_cast<int>(imageArray.size()); }
     bool isCellImage() const { return true; }
-
-    // Image のアニメーションフック（原 -isAnimate）
     bool isAnimate() const override { return false; }
 
-    // 転送先のイメージ（原 -forwardInvocation: が転送していた currentImage）
-    Image* currentImagePtr() const { return currentImage.get(); }
 
-    // 描画の転送（原 -forwardInvocation: 相当）
+
+
+
+    Image* currentImagePtr() const { return currentImage.get(); }
     void compositeToPoint(Point point, CompositingOperation op = CompositingOperation::SourceOver);
     void compositeToPointFromRect(Point point, Rect fromRect,
                                   CompositingOperation op = CompositingOperation::SourceOver);
-    // 原 -compositeToPoint:operation:fraction: 相当（Image 側は dissolveToPoint）
     void dissolveToPoint(Point point, double fraction);
     void drawInRect(Rect inRect, Rect fromRect, CompositingOperation op, double fraction = 1.0);
-
-protected:
-    std::vector<Ptr<Image>> imageArray;  // 原 NSArray *imageArray
-    Ptr<Image> currentImage;             // 原 NSImage *currentImage
-    int currentCell_ = 0;                // 原 int currentCell（同名 getter があるため末尾 _）
+    ~TYCellImage() override = default;
+    std::string className() const override { return "TYCellImage"; }
+    std::string description() const override;
 };
-
-}  // namespace ty
-
-#endif  // TY_TYCELLIMAGE_H
