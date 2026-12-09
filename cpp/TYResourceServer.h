@@ -58,9 +58,7 @@ public:
     void addArchiver(const std::string& path);
 
     std::string getFilePath(const std::string& path); // ディスク中にファイルが存在するならそのパスを返す。
-
     Data getData(const std::string& path); // プラグインを使用せずにデータ取得。
-
     Ptr<Image> getImage(const std::string& path, bool transMode, bool isAnimate);
     Ptr<Image> getImage(const std::string& path, bool transMode); // イメージを取得し、タグに従い加工して返す
     Ptr<Image> getImageFromString(const std::string& str);

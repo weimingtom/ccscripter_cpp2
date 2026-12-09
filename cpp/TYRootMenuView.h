@@ -28,7 +28,6 @@
  */
 
 #pragma once //TY_TYROOTMENUVIEW_H
-
 #include "TYMenuModeView.h"
 
 

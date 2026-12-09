@@ -30,12 +30,11 @@
 
 #include "TYWaveDecorder.h"
 
-
 class TYOggVorbisDecoder : public Object, public TYWaveDecorder {
 protected:
     Data ovData; 
     const char* ovPtr = nullptr;
-
+    
     Data sampleData;
 public:
 

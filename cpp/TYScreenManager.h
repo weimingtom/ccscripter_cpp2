@@ -1,26 +1,39 @@
-// =============================================================================
-//  ty/TYScreenManager.h
-//  移植元：source/TYScreenManager.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-//
-//  原実装は Carbon（CGDisplay）で画面モードを切り替えていた。
-//  移植後は platform バックエンド（Application::mainScreenSize / バックエンドの
-//  画面モード切り替え）に委譲し、ここでは同じシグネチャの自由関数だけを宣言する。
-//  引数 minWidth/minHeight 以上のうち最小の画面モードを選ぶ、という選択規則は
-//  .cpp 側で保持する。
-// =============================================================================
-#ifndef TY_TYSCREENMANAGER_H
-#define TY_TYSCREENMANAGER_H
 
-#include "Foundation.h"
+/*
+ *  TYScreenManager.h
+ *  Tukuyomi
+ *
+ *  Created by toveta on Wed Mar 12 2003.
+ *  Copyright (c) 2003 toveta. All rights reserved.
+ *
+ */
+ /*
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  * 1. Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  * 2. Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+  * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+  * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+  * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+  * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+#pragma once //TY_TYSCREENMANAGER_H
 
-namespace ty {
+#include <cocoa/Cocoa.h>
 
-// 原 TYGetDisplayInfo（利用可能な画面モードをログに出す）
 void TYGetDisplayInfo();
 
-// 原 NSSize TYStartFullScreen(int,int)。
-// 見つかったモードのサイズを返す。失敗時は Size{0,0}（原 NSZeroSize）。
 Size TYStartFullScreen(int minWidth, int minHeight);
 void TYEndFullScreen();
 
@@ -29,7 +42,3 @@ void TYFullScreenBlackOut();
 void TYReadyFullScreenBlackIn();
 void TYFullScreenBlackIn();
  */
-
-}  // namespace ty
-
-#endif  // TY_TYSCREENMANAGER_H

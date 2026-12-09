@@ -47,7 +47,7 @@ public:
 
     FileHandle fileHandleWithPath(const std::string& aPath, int* length) override;
     Data unArchivedFile(const std::string& address) override;
-    Data readDataOffset(unsigned int offset, unsigned int length);
+    Data readDataOffset(unsigned int offset, unsigned int length); // private
 
 
 
