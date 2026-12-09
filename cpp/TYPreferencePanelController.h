@@ -1,40 +1,37 @@
-// =============================================================================
-//  ty/TYPreferencePanelController.h
-//  移植元：source/TYPreferencePanelController.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  nib（Preference.nib）を使わず、パネルの中身は .cpp でコード構築する。
-//  アウトレットは型付きメンバとして保持し、showWindow()/closeWindow() で
-//  表示・非表示を行う（原 -orderFront: / -orderOut: の置き換え）。
-// =============================================================================
-#ifndef TY_TYPREFERENCEPANELCONTROLLER_H
-#define TY_TYPREFERENCEPANELCONTROLLER_H
+//  TYPreferencePanelController.h
+//  Tukuyomi
+//
+//  Created by toveta on Sat Jul 20 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYPREFERENCEPANELCONTROLLER_H
 
-namespace ty {
+#include <cocoa/Cocoa.h>
 
-// 環境設定パネル。
 class TYPreferencePanelController : public Object {
-public:
-    TYPreferencePanelController();
-    ~TYPreferencePanelController() override;
-
-    std::string className() const override { return "TYPreferencePanelController"; }
-
-    // 原 +showDialog（唯一のインスタンスを使い回す）
-    static int showDialog();
-
-    void loadEnviroment();
-    Window* panel() const;
-    void dialogOK(Object* sender);
-    void dialogCancel(Object* sender);
-    void changeFullScreen(Object* sender);
-
-    // 原 -orderFront:self / -orderOut:self の置き換え（nib レイアウトは .cpp で構築）
-    bool showWindow();
-    void closeWindow();
-
 protected:
     Ptr<TextField> bufferPage;
     Ptr<Stepper> bufferStepper;
@@ -42,11 +39,21 @@ protected:
     Ptr<Button> enableBold;
     Ptr<Button> enableMovie;
     Ptr<Button> hideOtherFullScreen;
-    // 原 IBOutlet NSPanel *panel;（同名メソッド -panel があるため改名）
     Ptr<Window> panel_;
     Ptr<Button> scaleInFullScreen;
+public:
+    static int showDialog();
+    void loadEnviroment();
+    Window* panel() const;
+    void dialogOK(Object* sender);
+    void dialogCancel(Object* sender);
+    void changeFullScreen(Object* sender);
+
+
+
+    bool showWindow();
+    void closeWindow();
+    TYPreferencePanelController();
+    ~TYPreferencePanelController() override;
+    std::string className() const override { return "TYPreferencePanelController"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYPREFERENCEPANELCONTROLLER_H

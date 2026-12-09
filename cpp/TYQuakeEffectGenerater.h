@@ -1,48 +1,63 @@
-// =============================================================================
-//  ty/TYQuakeEffectGenerater.h
-//  移植元：source/TYQuakeEffectGenerater.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYQUAKEEFFECTGENERATER_H
-#define TY_TYQUAKEEFFECTGENERATER_H
+//
+//  TYQuakeEffectGenerater.h
+//  Tukuyomi
+//
+//  Created by toveta on Tue Dec 11 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYQUAKEEFFECTGENERATER_H
+
+#include <foundation/Foundation.h>
 #include "TYEffectGenerater.h"
 
-namespace ty {
 
 enum TYQuakeType {
     TYQuakeTypeHorizontal,
-    TYQuakeTypeVertical,
+    TYQuakeTypeVertical
 };
 
-// quake 効果（旧実装）。
 class TYQuakeEffectGenerater : public TYEffectGenerater {
-public:
-    // 原 -initWithImage:quakeType:times:time:
-    TYQuakeEffectGenerater(Ptr<Image> image, int type, int times, int second);
-    ~TYQuakeEffectGenerater() override = default;
-
-    std::string className() const override { return "TYQuakeEffectGenerater"; }
-
-    // 原 .h には宣言が無いが .m で override しているため宣言する
-    void drawEffect() override;
-
 protected:
     Ptr<Image> unionImage;
-    int quakeType = TYQuakeTypeHorizontal;  // 原 TYQuakeType
+    int quakeType = TYQuakeTypeHorizontal;
     int quakeTimes = 0;
     int quakeSecond = 0;
     bool horizontal = false;
     Date startDate;
     int timeOfShake = 0;  // 振動一回（上下にゆれて戻る）あたりにかける時間
     int timeOfQuarter = 0;
+public:
+    TYQuakeEffectGenerater(Ptr<Image> image, int type, int times, int second);
+
+
+
+
+
+
+    void drawEffect() override;
+    ~TYQuakeEffectGenerater() override = default;
+    std::string className() const override { return "TYQuakeEffectGenerater"; }
 };
 
-// 原 @interface TYEffectGenerater (TYQuakeExtension) -(void)quakeFinished;
-//   C++ にはカテゴリが無いため、TYEffectGenerater 本体に
-//   void quakeFinished(); として宣言済み（ty/TYEffectGenerater.h 参照）。
-
-}  // namespace ty
-
-#endif  // TY_TYQUAKEEFFECTGENERATER_H

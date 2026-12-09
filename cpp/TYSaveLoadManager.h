@@ -1,41 +1,71 @@
-// =============================================================================
-//  ty/TYSaveLoadManager.h
-//  移植元：source/TYSaveLoadManager.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYSAVELOADMANAGER_H
-#define TY_TYSAVELOADMANAGER_H
+//
+//  TYSaveLoadManager.h
+//  Tukuyomi
+//
+//  Created by toveta on Sun Mar 02 2003.
+//  Copyright (c) 2003 toveta. All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYSAVELOADMANAGER_H
 
-namespace ty {
+#include "foundation/Foundation.h>
 
-// セーブデータの一覧（ブックマーク名・存在フラグ）を管理する。
+
 class TYSaveLoadManager : public Object {
+protected:
+    Array bookmarkArray;
+    Array existsArray_;
+    Array names_;
+    int dataNum = 0;
+    bool loaded = false;
 public:
-    TYSaveLoadManager();
-    ~TYSaveLoadManager() override;
-
-    std::string className() const override { return "TYSaveLoadManager"; }
-
     void setNames(const Array& aArray);
     Array names() const;
     void setNumber(int number);
     int number() const;
     void resetDateWithNumber(int number);
     void dataLoad();  // カレントディレクトリを走査してファイルをロードする
-    // 原 -dateStrings:（内部で dataLoad を呼ぶため非 const）
     Array dateStrings(bool isLoad);
     Array existsArray() const;
 
-protected:
-    Array bookmarkArray;
-    // 原 NSMutableArray *existsArray;（同名メソッド -existsArray があるため改名）
-    Array existsArray_;
-    // 原 NSArray *names;（同名メソッド -names があるため改名）
-    Array names_;
-    int dataNum = 0;
-    bool loaded = false;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    TYSaveLoadManager();
+    ~TYSaveLoadManager() override;
+    std::string className() const override { return "TYSaveLoadManager"; }
 };
 
 // 原 NSString* const
@@ -43,6 +73,3 @@ extern const std::string TYDataSaveNotification;
 extern const std::string TYSaveNumberKey;
 extern const std::string TYSaveDateStringKey;
 
-}  // namespace ty
-
-#endif  // TY_TYSAVELOADMANAGER_H

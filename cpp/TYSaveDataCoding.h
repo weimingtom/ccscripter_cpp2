@@ -1,62 +1,68 @@
-// =============================================================================
-//  ty/TYSaveDataCoding.h
-//  移植元：source/TYSaveDataCoding.h
-//  著作権表示は cpp/COPYRIGHT.txt（原 COPYRIGHT.txt）を参照。
-// =============================================================================
-#ifndef TY_TYSAVEDATACODING_H
-#define TY_TYSAVEDATACODING_H
+/*
+ *  TYSaveDataCoding.h
+ *  Tukuyomi
+ *
+ *  Created by toveta on Mon Dec 24 2001.
+ *  Copyright (c) 2001 toveta All rights reserved.
+ *
+ */
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYSAVEDATACODING_H
 
 #include "Foundation.h"
 
-namespace ty {
-
-// 原 @protocol TYSaveDataCoding
-//   保存データへ自分自身を書き出す／復元するインターフェース。
-//   原コードの -(id)encodeWithSaveData は実体として NSDictionary を返し、
-//   -(void)decodeWithSaveData: はその辞書を受け取る。
 class TYSaveDataCoding {
 public:
-    virtual ~TYSaveDataCoding() = default;
-
-    // 原 -(id)encodeWithSaveData
     virtual Value encodeWithSaveData() const = 0;
-    // 原 -(void)decodeWithSaveData:
     virtual void decodeWithSaveData(Object* object) = 0;
+
+
+
+
+    virtual ~TYSaveDataCoding() = default;
 };
 
-// -----------------------------------------------------------------------------
-//  SaveDataDictionary
-//  原実装では NSDictionary をそのまま受け渡していた。移植後のインターフェースは
-//  Object* なので、辞書を包む薄いラッパーを用意して受け渡す。
-//
-//  使い方：
-//      const Dictionary dict = ...;
-//      SaveDataDictionary carrier(dict);
-//      target->decodeWithSaveData(&carrier);
-//      // 受け取り側
-//      const Dictionary data = SaveDataDictionary::dictionaryOf(object);
-// -----------------------------------------------------------------------------
+
 class SaveDataDictionary : public Object {
+private:
+    Dictionary dict_;
 public:
     explicit SaveDataDictionary(Dictionary dict) : dict_(std::move(dict)) {}
-
-    std::string className() const override { return "SaveDataDictionary"; }
-
     const Dictionary& dictionary() const { return dict_; }
     Dictionary& mutableDictionary() { return dict_; }
-
-    // Object* から辞書を取り出す（型が違えば空辞書）
     static Dictionary dictionaryOf(Object* object);
-
-    // 辞書を Value として運ぶための便宜（保存データの入れ子に使う）
     static Value valueOf(const Dictionary& dict);
     static Dictionary dictionaryOfValue(const Value& value);
 
-private:
-    Dictionary dict_;
+
+
+
+
+    std::string className() const override { return "SaveDataDictionary"; }
 };
 
-// セーブデータキー（原 NSString* const）
+// constants of savedata-key
 extern const std::string TYDataTypeSaveData;
 extern const std::string TYVersionSaveData;
 extern const std::string TYNumberSaveData;
@@ -101,7 +107,6 @@ extern const std::string TYCustomSelectInfoSaveData;
 // from ver2.5
 extern const std::string TYLookbackBufferSaveData;
 
-// セーブデータ種別
 enum TYSaveDataType {
     TYScriptingSaveData,
     TYPrintingWaitSaveData,
@@ -117,9 +122,10 @@ enum TYSpeedMode {
     TYScriptSpeedMode,
 };
 
+//#define TYSaveDataVersion 100
+//#define TYSaveDataVersion 201
+//#define TYSaveDataVersion 233
+//#define TYSaveDataVersion 234
 inline constexpr int TYSaveDataVersion = 250;
 inline constexpr int TYSpriteAlphaFixSaveDataVersion = 210;
 
-}  // namespace ty
-
-#endif  // TY_TYSAVEDATACODING_H

@@ -1,37 +1,40 @@
-// =============================================================================
-//  ty/TYPatternFadeGenerater.h
-//  移植元：source/TYPatternFadeGenerater.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYPATTERNFADEGENERATER_H
-#define TY_TYPATTERNFADEGENERATER_H
+//
+//  TYPatternFadeGenerater.h
+//  Tukuyomi
+//
+//  Created by toveta on Mon Nov 04 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYPATTERNFADEGENERATER_H
+
+#include <cocoa/Cocoa.h>
 #include "TYEffectGenerater.h"
-
-namespace ty {
 
 class TYEffectPatternMap;
 
-// マスクパターンによるフェード（TYEffectFadeWithMask）。
 class TYPatternFadeGenerater : public TYEffectGenerater {
-public:
-    // 原 -initWithBeforeImage:afterImage:effect:（override）
-    TYPatternFadeGenerater(Ptr<Image> beforeImage, Ptr<Image> afterImage,
-                           TYEffectDefinitionValue* effect);
-    ~TYPatternFadeGenerater() override = default;
-
-    std::string className() const override { return "TYPatternFadeGenerater"; }
-
-    // 原 init はパターンマップが読めないとき nil を返していた。
-    // C++ のコンストラクタは失敗を通知できないため、この照会で代替する
-    // （TYEffectGenerater::createWithBeforeImage が false のとき
-    //   TYCrossFadeGenerater へフォールバックする）。
-    bool isValid() const { return patternptr != nullptr; }
-
-    // private method
-    void drawEffect() override;
-
 protected:
     Ptr<Bitmap> beforeBitmap;
     Ptr<Bitmap> afterBitmap;
@@ -39,12 +42,20 @@ protected:
     Date startDate;
     double phaseInterval = 0.0;
     int time = 0;
-    Ptr<TYEffectPatternMap> patternMap;  // 原コードは TYEffectPatternMap* をローカル保持
+    Ptr<TYEffectPatternMap> patternMap;
     const unsigned char* patternptr = nullptr;
     int patternWide = 0;
     int patternHigh = 0;
+public:
+    TYPatternFadeGenerater(Ptr<Image> beforeImage, Ptr<Image> afterImage, TYEffectDefinitionValue* effect);
+
+// private method
+    void drawEffect() override;
+
+
+
+    ~TYPatternFadeGenerater() override = default;
+    std::string className() const override { return "TYPatternFadeGenerater"; }
+    bool isValid() const { return patternptr != nullptr; }
 };
 
-}  // namespace ty
-
-#endif  // TY_TYPATTERNFADEGENERATER_H

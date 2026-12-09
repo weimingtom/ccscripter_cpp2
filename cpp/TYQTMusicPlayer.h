@@ -1,37 +1,39 @@
-// =============================================================================
-//  ty/TYQTMusicPlayer.h
-//  移植元：source/TYQTMusicPlayer.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  原実装は NSView で、`@protocol TYQTMusicPlayer` を実装しつつ QuickTime の
-//  Movie ハンドルを直接叩いていた（+initialize で EnterMovies() を呼ぶなど）。
+//  TYQTMusicPlayer.h
+//  Tukuyomi
 //
-//  移植方針：
-//    * QuickTime 依存は ty/platform/Movie.h の MoviePlayer に閉じ込める。
-//    * 原 @protocol TYQTMusicPlayer は独立した C++ インターフェースとしては宣言せず
-//      （クラス名と衝突するため）、その全メッセージを本クラスの public メソッドとして
-//      保持する。C++ 側の受け手は MoviePlayer を使う。
-//    * 原メンバ `Movie qtmovie` は MoviePlayer が内包するため削除した。
-//    * +initialize（EnterMovies）に相当する処理は .cpp の makeNullMoviePlayer() 等が担う。
-// =============================================================================
-#ifndef TY_TYQTMUSICPLAYER_H
-#define TY_TYQTMUSICPLAYER_H
+//  Created by toveta on Thu Aug 29 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYQTMUSICPLAYER_H
 
 #include <string>
-
 #include "Foundation.h"
-
-namespace ty {
 
 class TYQTMusicPlayer : public View {
 public:
-    TYQTMusicPlayer();
-    explicit TYQTMusicPlayer(Rect aFrame);
-    ~TYQTMusicPlayer() override;
-
-    std::string className() const override { return "TYQTMusicPlayer"; }
-
-    // 原 -setMovie:（NSMovie* → MoviePlayer。所有は Ptr で共有）
     void setMovie(Ptr<MoviePlayer> aMovie);
 
     void start(Object* sender);
@@ -43,22 +45,31 @@ public:
     void setVolume(float volume);
     float volume() const;
 
-    // 原 NSQTMovieLoopMode → MovieLoopMode
     void setLoopMode(MovieLoopMode mode);
     MovieLoopMode loopMode() const;
 
     void showController(bool show, bool adjustSize);  // do nothing
     void setEditable(bool editable);                  // do nothing
 
+//-(void)registProxy:(id)proxy; // private
+
+
+
 protected:
+    //id selfProxy;
+
     Ptr<MoviePlayer> movie;
     float fvolume = 1.0f;
-    // 原 NSQTMovieLoopMode loopMode;（同名メソッド -loopMode があるため改名）
     MovieLoopMode loopMode_ = MovieLoopMode::NormalPlayback;
-    // 原 BOOL isPlaying;（同名メソッド -isPlaying があるため改名）
     bool isPlaying_ = false;
+public:
+// caution
+// this class +initialize method called EntryMovies()
+
+    explicit TYQTMusicPlayer(Rect aFrame);
+
+
+    TYQTMusicPlayer();
+    ~TYQTMusicPlayer() override;
+    std::string className() const override { return "TYQTMusicPlayer"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYQTMUSICPLAYER_H
