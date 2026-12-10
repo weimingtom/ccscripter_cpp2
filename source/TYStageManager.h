@@ -226,6 +226,7 @@ typedef enum tySkipStatusMask {
 //-(void)setNextPerformSelector:(SEL)aSelector target:(id)target withObject:(id)object;
 -(NSArray*)lookbackQueue;
 
+//-(void)addTextQueue:(NSString*)aString; // テキストをキューに追加
 -(void)textPrint:(NSString*)aString; // テキストの表示開始
 -(void)drawTextWindow;
 -(NSRect)textWindowRect;

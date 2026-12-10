@@ -134,20 +134,20 @@ protected:
     
     int locateX = 0;
     
-    Ptr<Image> textWindow;       // textWindowIsColor == false のときの画像
-    Color textWindowColor;       // textWindowIsColor == true のときの単色
+    Ptr<Image> textWindow;
+    Color textWindowColor;
     bool textWindowIsColor = false;
     std::string textWindowPath;
-    Rect textWindowRect_;  // 同名 getter があるため末尾 
+    Rect textWindowRect_;
     //NSPoint textWindowPoint;
     //NSSize textWindowSize;
     
-    TYTPStatus tpStatus = TYTPOff; // テキスト表示状態時のステータス
-inline constexpr TYStageManager::TYTPStatus TYTPOff = TYStageManager::TYTPOff; //FIXME:originally outside class
-inline constexpr TYStageManager::TYTPStatus TYTPPrinting = TYStageManager::TYTPPrinting;
-inline constexpr TYStageManager::TYTPStatus TYTPClickWait = TYStageManager::TYTPClickWait;
-inline constexpr TYStageManager::TYTPStatus TYTPTimeWait = TYStageManager::TYTPTimeWait;
-
+    enum TYTPStatus { // テキスト表示状態時のステータス
+        TYTPOff,
+        TYTPPrinting,
+        TYTPClickWait,
+        TYTPTimeWait,
+    }; TYTPStatus tpStatus = TYTPOff;
     bool waitNewPage = false;      // 改頁待ちフラグ
     bool forceClickWait = false;   // 強制クリック待ちフラグ
     bool forceWaitNewPage = false;  // 強制改ページ待ちフラグ
@@ -176,18 +176,18 @@ inline constexpr TYStageManager::TYTPStatus TYTPTimeWait = TYStageManager::TYTPT
     std::string buttonTargetValue;
     bool releaseButtonAfterSelect = false;
     bool isDrawButton = false;
-    Value btnTime;  // 原 NSNumber*
+    Value btnTime;
     Date btnStartDate;
-
+    
     // 選択肢処理
     Ptr<TYSelectionManager> selectionManager;
     int beforeSelectIndex = 0;
     Array selectAction;
     Color selectColor;
     Color unSelectColor;
-
+    
     // スキップ制御
-    int skipStatus_ = 0;  // 同名 getter があるため末尾 _
+    int skipStatus_ = 0;
     int automodeWait = 0;
     int automodeWaitType = 0;
     int waitCountOfChar = 0;
@@ -200,8 +200,7 @@ inline constexpr TYStageManager::TYTPStatus TYTPTimeWait = TYStageManager::TYTPT
     Ptr<TYWaitCursor> pageWaitCursor;
     Ptr<TYWaitCursor> currentCursor;
     
-    bool linepage = false;
-    bool linepageWait = false;
+    bool linepage = false, linepageWait = false;
     
     // システムカスタマイズ
     std::string textgosubLabel;
@@ -218,13 +217,6 @@ public:
     static TYStageManager* sharedManager();
 
     static void setModeSVGA();
-
-    enum TYTPStatus {
-        TYTPOff,
-        TYTPPrinting,
-        TYTPClickWait,
-        TYTPTimeWait,
-    };
 
     void setController(TYMainController* aController, TYScriptEngine* aEngine);
 
@@ -248,6 +240,7 @@ public:
 //-(void)setNextPerformSelector:(SEL)aSelector target:(id)target withObject:(id)object;
     std::vector<Ptr<TYLookbackLayer>> lookbackQueue() const { return lookbackQueue_; }
 
+//-(void)addTextQueue:(NSString*)aString; // テキストをキューに追加
     void textPrint(const std::string& aString);  // テキストの表示開始
     void drawTextWindow();
     Rect textWindowRect() const { return textWindowRect_; }
@@ -285,7 +278,9 @@ public:
 
     void changeFont(Object* fontManager);
     void changeTextSpeed(int index);
-    void setAutoMode(int speed, int type, int wait);
+    void setAutoMode(int speed, 
+	                 int type, 
+					 int wait);
     int userTextSpeed() const { return userTextSpeed_; }
 
     void startButtonWait(const Argments& argments, bool aBool);
@@ -430,3 +425,8 @@ private:
 Size TYVirtualScreenSize();
 Rect TYVirtualScreenRect();
 Rect TYFromRect(Point* aPoint, Size* aSize, Size* aScreenSize);
+
+inline constexpr TYStageManager::TYTPStatus TYTPOff = TYStageManager::TYTPOff; //FIXME:originally outside class
+inline constexpr TYStageManager::TYTPStatus TYTPPrinting = TYStageManager::TYTPPrinting;
+inline constexpr TYStageManager::TYTPStatus TYTPClickWait = TYStageManager::TYTPClickWait;
+inline constexpr TYStageManager::TYTPStatus TYTPTimeWait = TYStageManager::TYTPTimeWait;
