@@ -1,29 +1,39 @@
-// =============================================================================
-//  ty/TYScrollEffectGenerater.h
-//  移植元：source/TYScrollEffectGenerater.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYSCROLLEFFECTGENERATER_H
-#define TY_TYSCROLLEFFECTGENERATER_H
+//
+//  TYScrollEffectGenerater.h
+//  Tukuyomi
+//
+//  Created by toveta on Sat Dec 01 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
+#pragma once //TY_TYSCROLLEFFECTGENERATER_H
+
+#include <foundation/Foundation.h>
 #include "TYEffectGenerater.h"
 #include "TYEffecter.h"
 
-namespace ty {
-
-// スクロールイン（4 方向）。
 class TYScrollEffectGenerater : public TYEffectGenerater {
-public:
-    // 原 -initWithBeforeImage:afterImage:effect:（override）
-    TYScrollEffectGenerater(Ptr<Image> beforeImage, Ptr<Image> afterImage,
-                            TYEffectDefinitionValue* effect);
-    ~TYScrollEffectGenerater() override = default;
-
-    std::string className() const override { return "TYScrollEffectGenerater"; }
-
-    void drawEffect() override;
-
 protected:
     Ptr<Image> unionImage;
     bool horizontal = false;
@@ -32,8 +42,16 @@ protected:
     double phaseInterval = 0.0;
     int phaseMAX = 0;
     int time = 0;
+public:
+    TYScrollEffectGenerater(Ptr<Image> beforeImage, Ptr<Image> afterImage, TYEffectDefinitionValue* effect);
+
+    void drawEffect() override;
+
+
+
+
+
+
+    ~TYScrollEffectGenerater() override = default;
+    std::string className() const override { return "TYScrollEffectGenerater"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYSCROLLEFFECTGENERATER_H

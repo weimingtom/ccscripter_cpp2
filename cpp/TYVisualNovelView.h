@@ -1,67 +1,91 @@
-// =============================================================================
-//  ty/TYVisualNovelView.h
-//  移植元：source/TYVisualNovelView.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYVISUALNOVELVIEW_H
-#define TY_TYVISUALNOVELVIEW_H
+//
+//  TYVisualNovelView.h
+//  Tukuyomi
+//
+//  Created by toveta on Tue Sep 25 2001.
+//  Copyright (c) 2001 toveta. All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-#include "Foundation.h"
-#include "TYMainController.h"  // 原 #import "TYMainController.h"（TYController）
+#pragma once //TY_TYVISUALNOVELVIEW_H
 
-namespace ty {
+#include <cocoa/Cococa.h>
+
+#include "TYMainController.h"
 
 class TYVisualNovelView : public View {
+protected:
+    TYController* target = nullptr;
+    Ptr<Image> sourceImage;
+    Ptr<Image> directDrawImage_;
+    Rect directInRect;
+    Rect directFromRect;
+    bool directDraw = false;
+
+    float scale_ = 1.0f;
+    bool isScale = false;
 public:
-    TYVisualNovelView();
-    explicit TYVisualNovelView(Rect frame);
 
-    std::string className() const override { return "TYVisualNovelView"; }
-
-    // 原 -(void)setTarget:（NSObject<TYController>* → TYController*、非所有）
+//-(void)setMouseDownSelector:(SEL)aSelector;
     void setTarget(TYController* aTarget);
 
-    // Override NSView
+//-(void)mouseDownSelector:(SEL)
+
+// Override NSView
     void drawRect(Rect rect) override;
     bool isOpaque() const override;
-    // - (BOOL)isFlipped は原コードでもコメントアウトされているため宣言しない。
+//- (BOOL)isFlipped;
 
-    // emulation NSImageView 注意：このViewはimageを参照で保持する。
+// emulation NSImageView 注意：このViewはimageを参照で保持する。
     Ptr<Image> image() const;
     void setImage(Ptr<Image> image);
 
-    // Direct Drawing(and force Display)
+// Direct Drawing(and force Display)
     void directDrawImage(Ptr<Image> image, Rect inRect, Rect fromRect) override;
 
-    // set scaling(not use affinTransform)
+// set scaling(not use affinTransform)
     void setScaling(float s);
     bool isScaling() const;
     float scale() const;
     void setNeedsDisplayScalingRect(Rect sRect);
 
-    // ---- 原 .m で実装されているイベントハンドラ（元ヘッダには未宣言） ----
+
+
+
+
+
+
+
+
+
+
     void mouseDown(Event* theEvent) override;
     void rightMouseDown(Event* theEvent) override;
     void keyDown(Event* theEvent) override;
     void mouseMoved(Event* theEvent) override;
     void scrollWheel(Event* theEvent) override;
     bool acceptsFirstResponder() const override;
-
-protected:
-    // 原 NSObject<TYController> *target;（非所有）
-    TYController* target = nullptr;
-    Ptr<Image> sourceImage;
-    // 原 id directDrawImage;（同名メソッドがあるため改名）
-    Ptr<Image> directDrawImage_;
-    Rect directInRect;
-    Rect directFromRect;
-    bool directDraw = false;
-
-    // 原 float scale;（同名メソッド -scale があるため改名）
-    float scale_ = 1.0f;
-    bool isScale = false;
+    TYVisualNovelView();
+    explicit TYVisualNovelView(Rect frame);
+    std::string className() const override { return "TYVisualNovelView"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYVISUALNOVELVIEW_H

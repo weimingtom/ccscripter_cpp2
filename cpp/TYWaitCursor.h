@@ -1,65 +1,43 @@
-// =============================================================================
-//  ty/TYWaitCursor.h
-//  移植元：source/TYWaitCursor.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYWAITCURSOR_H
-#define TY_TYWAITCURSOR_H
+//
+//  TYWaitCursor.h
+//  Tukuyomi
+//
+//  Created by toveta on Sat Mar 09 2002.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYWAITCURSOR_H
 
 #include <string>
-
-#include "Foundation.h"
-
-namespace ty {
+#include <cocoa/Cocoa.h>
 
 class TYStageManager;
 
-// クリック待ちカーソル／改頁待ちカーソル。
-//
-// 移植メモ：
-//   id delegate は実体が TYStageManager（-compositeLayer を呼ぶ）だが、
-//   TYStageManager 側が本クラスを前方宣言で持つため、ここでは Object* に留める
-//   （.cpp 側で static_cast<TYStageManager*> する）。
-//   id targetView は View*（描画先。原 -directDrawImage:inRect:fromRect: を呼ぶ）。
 class TYWaitCursor : public Object {
-public:
-    // 原 -initWithResource:offset:absolute:
-    //   パスが空なら nil を返すため、static ファクトリにして失敗時は空の Ptr を返す。
-    static Ptr<TYWaitCursor> createWithResource(const std::string& aPath, Point point, bool aBool);
-
-    ~TYWaitCursor() override = default;
-
-    std::string className() const override { return "TYWaitCursor"; }
-
-    void setDelegate(Object* aObject) { delegate = aObject; }
-    void loadImage();
-    void drawToView(View* aView, Point point);
-    void clear();
-    void stop();
-    void resume();
-
-    // implementation of delegate（原 -compositeLayer は delegate へ転送する）
-    Ptr<Image> compositeLayer();
-
-    std::string description() const override;
-
-    // 原 TYAnimationCellImage の delegate（didChangeCell:）実装。
-    //   原 .h には宣言が無いが .m で実装しているため宣言する。
-    void didChangeCell(Object* sender);
-
-    // implementation of NSCoding
-    void encodeWithCoder(Coder& coder) const;
-    bool decodeWithCoder(Coder& coder);
-
 protected:
-    // createWithResource() からのみ生成する
-    TYWaitCursor(const std::string& aPath, Point point, bool aBool);
-
-    // private
-    void drawImage(bool aBool);
-
-    Object* delegate = nullptr;  // 実体は TYStageManager
-    View* targetView = nullptr;  // 原 id targetView
+    Object* delegate = nullptr;  // TYStageManager
+    View* targetView = nullptr;
     Point targetPoint;
     Size cursorSize;
 
@@ -70,8 +48,36 @@ protected:
     bool isLoad = false;
 
     Ptr<Image> bufferImage;
+public:
+    static Ptr<TYWaitCursor> createWithResource(const std::string& aPath, Point point, bool aBool);
+    void setDelegate(Object* aObject) { delegate = aObject; }
+    void loadImage();
+    void drawToView(View* aView, Point point);
+    void clear();
+    void stop();
+    void resume();
+
+// implementation of delegate
+    Ptr<Image> compositeLayer();
+protected:
+// private
+    void drawImage(bool aBool);
+
+
+
+
+
+
+
+
+public:
+    void encodeWithCoder(Coder& coder) const;
+    bool decodeWithCoder(Coder& coder);
+    std::string description() const override;
+    void didChangeCell(Object* sender);
+    ~TYWaitCursor() override = default;
+    std::string className() const override { return "TYWaitCursor"; }
+protected:
+    TYWaitCursor(const std::string& aPath, Point point, bool aBool);
 };
 
-}  // namespace ty
-
-#endif  // TY_TYWAITCURSOR_H

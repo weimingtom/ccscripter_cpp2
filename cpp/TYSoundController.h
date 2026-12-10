@@ -1,54 +1,72 @@
-// =============================================================================
-//  ty/TYSoundController.h
-//  移植元：source/TYSoundController.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  原実装は NSSound を保持していた。移植後は AudioPlayer
-//  （ty/platform/Audio.h）を保持する。デコード（TYWave2Aiff）は .cpp 側。
-// =============================================================================
-#ifndef TY_TYSOUNDCONTROLLER_H
-#define TY_TYSOUNDCONTROLLER_H
+//  TYSoundController.h
+//  Tukuyomi
+//
+//  Created by toveta on Sun Oct 07 2001.
+//  Copyright (c) 2001 toveta. All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYSOUNDCONTROLLER_H
 
 #include <string>
-
-#include "Foundation.h"
-
-namespace ty {
+#include <foudation/Foundation.h>
 
 inline constexpr int TYSOUND_VOLUME_MAX = 256;
 
+
+
 // 効果音を扱うクラス。
 class TYSoundController : public Object {
-public:
-    // 原 -initWithResource:loop: と -initWithResource:loop:volume: を 1 つに統合
-    // （volume 省略時は TYSOUND_VOLUME_MAX）。
-    explicit TYSoundController(const std::string& path, bool aBool,
-                               int volume = TYSOUND_VOLUME_MAX);
-    ~TYSoundController() override;
-
-    std::string className() const override { return "TYSoundController"; }
-
-    void play();
-    void stop();
-    void setPostingNotification(bool aBool);
-    // ロード時に演奏中だった場合のパスを返す（原 nil は空文字列で表す）。
-    std::string soundPathIfNeedPlayingAtLoad() const;
-
-    // サウンド演奏終了時のdelegate（原 -sound:didFinishPlaying:）
-    void soundDidFinishPlaying(AudioPlayer* sound, bool aBool);
-
 protected:
     Ptr<AudioPlayer> playSound;
     std::string soundPath;
     bool isLoop = false;
     bool postingNotification = false;
+
+
+public:
+//+(void)setPostingNotification:(BOOL)aBool;
+
+    explicit TYSoundController(const std::string& path, bool aBool, int volume = TYSOUND_VOLUME_MAX);
+//-(void)setSound:(NSString*)soundPath loop:(BOOL)aBool;
+    void play();
+    void stop();
+    void setPostingNotification(bool aBool);
+    std::string soundPathIfNeedPlayingAtLoad() const;
+
+// サウンド演奏終了時のdelegate
+    void soundDidFinishPlaying(AudioPlayer* sound, bool aBool);
+
+// 効果音設定変更時の通知を受ける。
+
+
+
+    ~TYSoundController() override;
+    std::string className() const override { return "TYSoundController"; }
 };
 
-// 原 NSDistributedNotificationCenter で送っていた通知。
-// 移植後は NotificationCenter::distributedCenter()（プロセス内）で送る。
+//
+
 extern const std::string TYSoundStartNotification;
 extern const std::string TYSoundFinishNotification;
-
-}  // namespace ty
-
-#endif  // TY_TYSOUNDCONTROLLER_H

@@ -1,47 +1,59 @@
-// =============================================================================
-//  ty/TYStandingChar.h
-//  移植元：source/TYStandingChar.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYSTANDINGCHAR_H
-#define TY_TYSTANDINGCHAR_H
+//
+//  TYStandingChar.h
+//  Tukuyomi
+//
+//  Created by toveta on Tue Jan 08 2002.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYSTANDINGCHAR_H
 
 #include <string>
-
-#include "Foundation.h"
+#include <cocoa/Cocoa.h>
 #include "TYSprite.h"
 
-namespace ty {
 
-// 立ちキャラ（左／中央／右）。
 class TYStandingChar : public TYSprite {
+protected:
+    std::string position;
 public:
-    // 原 +setUnderline: / +underline
     static void setUnderline(int aInt);
     static int underline();
 
-    // 原 -initWithPosition:path:
-    //   位置文字列が LD_LOCATE_LEFT/CENTER/RIGHT 以外なら nil を返すため、
-    //   static ファクトリにして失敗時は空の Ptr を返す（規則 §3）。
+
+
+
+
+
+
+
     static Ptr<TYStandingChar> createWithPosition(const std::string& str, const std::string& aPath);
-
     ~TYStandingChar() override = default;
-
     std::string className() const override { return "TYStandingChar"; }
-
     void draw() override;
-
-    // implementation of NSCoding
     void encodeWithCoder(Coder& coder) const override;
     bool decodeWithCoder(Coder& coder) override;
-
 protected:
-    // createWithPosition() からのみ生成する（位置文字列の検査はファクトリで行う）
     TYStandingChar(const std::string& str, const std::string& aPath);
-
-    std::string position;
 };
-
-}  // namespace ty
-
-#endif  // TY_TYSTANDINGCHAR_H

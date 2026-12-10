@@ -1,56 +1,70 @@
-// =============================================================================
-//  ty/TYScriptStream.h
-//  移植元：source/TYScriptStream.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYSCRIPTSTREAM_H
-#define TY_TYSCRIPTSTREAM_H
+//
+//  TYScriptStream.h
+//  Tukuyomi
+//
+//  Created by toveta on Wed Oct 17 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYSCRIPTSTREAM_H
 
 #include <string>
+#include <foundation/Foundation.h>
 
-#include "Foundation.h"
-
-namespace ty {
-
-// スクリプトファイルからデータを取り出すクラス。
+// スクリプトファイルからデータを取り出すクラス
 class TYScriptStream : public Object {
+private:
+    Data data_;
+    Array linePtrArray_;
+    Dictionary labelDict_;
+    
+    int line_ = 0;
+    std::string buffer_;
 public:
-    explicit TYScriptStream(Data data);
-
-    std::string className() const override { return "TYScriptStream"; }
-
-    // 原 +sharedStream
     static Ptr<TYScriptStream> sharedStream();
-    // 原 -initWithData:
     static Ptr<TYScriptStream> streamWithData(Data aData);
 
     void addNewLine(const char* aChar);
     void addLabel(const std::string& label);
 
     Value objectAtIndex(int aIndex);
-    // 原 -(char*)cStringAtIndex:。
-    // 移植後は内部バッファの寿命を気にせず使えるよう std::string を返す。
-    std::string stringAtIndex(int aIndex);
-    // 原 -(char*)cStringAtIndex: と同等の生ポインタが欲しい場合（内部バッファを指す）
     const char* cStringAtIndex(int aIndex);
 
     const Dictionary& labelDict() const { return labelDict_; }
-    Dictionary& mutableLabelDict() { return labelDict_; }
 
+
+
+
+
+
+
+    Dictionary& mutableLabelDict() { return labelDict_; }
     int lineCount() const { return linePtrArray_.count(); }
     int line() const { return line_; }
     void setLine(int line) { line_ = line; }
-
-private:
+    std::string stringAtIndex(int aIndex);
+    explicit TYScriptStream(Data data);
+    std::string className() const override { return "TYScriptStream"; }
     void ensureBuffer();
-
-    Data data_;
-    Array linePtrArray_;
-    Dictionary labelDict_;
-    int line_ = 0;
-    std::string buffer_;  // cStringAtIndex 用（内部バッファ）
 };
-
-}  // namespace ty
-
-#endif  // TY_TYSCRIPTSTREAM_H
