@@ -26,6 +26,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
+
 #include "TYArchiver.h"
 
 #include "TYNsaArchiver.h"
@@ -33,8 +34,6 @@
 #include "foundation/FileHandle.h"
 #include "foundation/Log.h"
 #include "foundation/StringUtil.h"
-
-namespace ty {
 
 // 原 +(id)archiverWithContentsOfFile:(NSString*)path
 //
@@ -90,5 +89,3 @@ Data TYArchiver::unArchivedFile(const std::string& address) {
     (void)address;
     return Data();  // 原 nil（空の Data）
 }
-
-}  // namespace ty

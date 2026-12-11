@@ -1,25 +1,9 @@
-// =============================================================================
-//  ty/NscrParser.tab.h
-//  移植元：source/Parser/NScrParser.tab.h（bison 生成ヘッダ）および
-//          source/Parser/NScrParser.y（文法）
-//
-//  原実装は flex（NscrParser.l → NscrParser.m）＋ bison（NScrParser.y →
-//  NScrParser.tab.m）で構成されていた。移植後は外部ツールに依存しないよう
-//  手書きの字句解析器（NscrLexer）＋再帰下降パーサ（NScrParser）に置き換える。
-//  文法・評価順序・エラー時の挙動は原実装に合わせる。
-//
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_NSCRPARSER_TAB_H
-#define TY_NSCRPARSER_TAB_H
+#pragma once //TY_NSCRPARSER_TAB_H
 
 #include <string>
 #include <vector>
-
 #include "Foundation.h"
 #include "TYArgment.h"  // TYOpType / Argments / ArgmentPtr
-
-namespace ty {
 
 class TYScriptEngine;
 
@@ -157,7 +141,3 @@ private:
     size_t sourceOffset_ = 0;  // 開始バイト位置（原 runColumn のスライド相当）
     bool hasSource_ = false;   // setSource() が呼ばれたか
 };
-
-}  // namespace ty
-
-#endif  // TY_NSCRPARSER_TAB_H

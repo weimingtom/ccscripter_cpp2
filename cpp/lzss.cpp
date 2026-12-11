@@ -36,8 +36,6 @@
 
 #include "foundation/Log.h"
 
-namespace ty {
-
 namespace {
 
 // 原コードのマクロ（値をそのまま保持。1 ビットも変えない）
@@ -147,5 +145,3 @@ Data TYDataWithLzssDecodeFromFile(FileHandle& fh,
 #undef P
 #undef N
 #undef F
-
-}  // namespace ty

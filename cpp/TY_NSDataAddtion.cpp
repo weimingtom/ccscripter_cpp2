@@ -29,8 +29,6 @@
 
 #include "TY_NSDataAddtion.h"
 
-namespace ty {
-
 // 移植元：-[NSData(TYBitAccess) getBitAtIndex:]
 //   ビット列をバイト列とみなし、aIndex ビット目（各バイト内は LSB 先）を 0/1 で返す。
 int getBitAtIndex(const Data& data, unsigned int aIndex) {
@@ -74,5 +72,3 @@ void XORMaskToAllBytes(Data& data, unsigned char code) {
         *byte = static_cast<unsigned char>(*byte ^ code);
     }
 }
-
-}  // namespace ty

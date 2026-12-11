@@ -1,40 +1,56 @@
-// =============================================================================
-//  ty/TYFchkStringArgment.h
-//  移植元：source/Parser/TYFchkStringArgment.h
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
+//
+//  TYFchkStringArgment.h
+//  Tukuyomi
+//
+//  Created by toveta on Mon Apr 14 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #ifndef TY_TYFCHKSTRINGARGMENT_H
 #define TY_TYFCHKSTRINGARGMENT_H
 
 #include "TYArgment.h"
 
-namespace ty {
 
-// fchk 用の文字列引数（ファイル有無で真偽の文字列を切り替える）。
-// 例：(fchk "a.txt") "true" "false"
 class TYFchkStringArgment : public TYArgment {
+private:
+    ArgmentPtr fileName_, trueValue_, falseValue_;
 public:
+    static ArgmentPtr argmentWithFileName(ArgmentPtr fileArg, ArgmentPtr trueArg, ArgmentPtr falseArg);
     TYFchkStringArgment(ArgmentPtr fileName, ArgmentPtr trueValue, ArgmentPtr falseValue);
+	
+    TYArgType argType() const override;
+    std::string stringObj() const override;	
+	
+	
+	
+	
 
-    // 原 +argmentWithFileName:trueValue:falseValue:
-    static ArgmentPtr argmentWithFileName(ArgmentPtr fileArg, ArgmentPtr trueArg,
-                                         ArgmentPtr falseArg);
+
 
     std::string className() const override { return "TYFchkStringArgment"; }
-
-    TYArgType argType() const override;
-    std::string stringObj() const override;
-
     ArgmentPtr fileName() const { return fileName_; }
     ArgmentPtr trueValue() const { return trueValue_; }
     ArgmentPtr falseValue() const { return falseValue_; }
-
-private:
-    ArgmentPtr fileName_;
-    ArgmentPtr trueValue_;
-    ArgmentPtr falseValue_;
 };
-
-}  // namespace ty
-
-#endif  // TY_TYFCHKSTRINGARGMENT_H

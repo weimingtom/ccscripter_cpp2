@@ -1,22 +1,38 @@
-// =============================================================================
-//  ty/TYCartainEffectGenerater.cpp
-//  移植元：source/TYCartainEffectGenerater.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  カーテン（4 方向）。画面を PIXEL_OF_COLUMN 幅の柱に分割し、位相ぶん
-//  斜めに（柱ごとに 1 画素ずつずらして）afterImage を 1 画素線で置き換える。
-//      *mp = (reverse) ? pointMAX -PIXEL_OF_COLUMN *i -loc -1
-//                      : PIXEL_OF_COLUMN *i +loc;
-//  ピクセル単位の直接操作ではなく、1 画素幅の矩形を compositeToPoint:fromRect:
-//  で転送する原実装をそのまま移植する。
-// =============================================================================
+//  TYCartainEffectGenerater.m
+//  Tukuyomi
+//
+//  Created by toveta on Sun Dec 02 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYCartainEffectGenerater.h"
 
 #include <chrono>
 
 #include "TYStageManager.h"
 
-namespace ty {
 namespace {
 
 // 原 #define PIXEL_OF_COLUMN 24
@@ -185,4 +201,3 @@ void TYCartainEffectGenerater::drawEffect() {
     changeEffectionImage(nowImage.get());
 }
 
-}  // namespace ty

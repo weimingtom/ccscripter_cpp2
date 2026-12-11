@@ -1,22 +1,15 @@
-// =============================================================================
-//  ty/TYBGLZSSDecorder.cpp
-//  移植元：source/TYBGLZSSDecorder.m
 //
 //  TYBGLZSSDecorder.m
 //  Tukuyomi
 //
 //  Created by toveta on Sat Nov 02 2002.
 //  Copyright (c) 2002 toveta All rights reserved.
-// =============================================================================
 //
-//  （原ファイルに BSD ライセンスブロックは無い。ヘッダ側のコメントのみ。）
-//
+
 #include "TYBGLZSSDecorder.h"
 
 #include "foundation/Log.h"
 #include "lzss.h"
-
-namespace ty {
 
 // 原実装のファイルスコープ静的変数（名前だけ移植用に接頭辞を付けた）
 static Data g_decodeData;   // 原 static NSData *decodeData;
@@ -56,5 +49,3 @@ void TYBGLZSSDecorder::decode(FileHandle& fh) {
         fh, static_cast<size_t>(g_encode_size), static_cast<size_t>(g_original_size));
     g_is_end = true;
 }
-
-}  // namespace ty

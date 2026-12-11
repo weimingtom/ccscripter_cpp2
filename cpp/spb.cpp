@@ -26,6 +26,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
+
 #include "spb.h"
 
 #include <cstddef>
@@ -34,8 +35,6 @@
 
 #include "foundation/Bitmap.h"
 #include "foundation/Log.h"
-
-namespace ty {
 
 namespace {
 
@@ -243,5 +242,3 @@ Ptr<Bitmap> TYGetSpbWithData(const Data& d, size_t encode_size, size_t decode_si
 }
 
 #undef BPP
-
-}  // namespace ty

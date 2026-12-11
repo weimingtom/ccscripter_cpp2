@@ -1,27 +1,46 @@
-// =============================================================================
-//  ty/TYDigitArgment.h
-//  移植元：source/Parser/TYDigitArgment.h
-//  原実装は NSNumber のカテゴリ（+argmentWithInt:）だったが、
-//  移植後は TYArgment 派生のクラスとして実装する。
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-// =============================================================================
-#ifndef TY_TYDIGITARGMENT_H
-#define TY_TYDIGITARGMENT_H
+//
+//  TYDigitArgment.h
+//  YLLinkTest
+//
+//  Created by toveta on Sun Apr 06 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
+#pragma once //TY_TYDIGITARGMENT_H
 
 #include "TYArgment.h"
 
-namespace ty {
+// 数値即値のクラス。実体はNSNumberのカテゴリ。
 
-// 数値即値のクラス。
 class TYDigitArgment : public TYArgment {
+private:
+    int value_ = 0;
 public:
     explicit TYDigitArgment(int value);
-
-    // 原 +[NSNumber(TYDigitArgment) argmentWithInt:]
     static ArgmentPtr argmentWithInt(int value);
 
-    std::string className() const override { return "TYDigitArgment"; }
-
+// TYArgment implemantation
     Value varID() const override;
     TYVarType varType() const override;
     TYArgType argType() const override;
@@ -29,10 +48,9 @@ public:
     std::string stringObj() const override;
     std::string rawString() const override;
 
-private:
-    int value_ = 0;
+
+
+
+
+    std::string className() const override { return "TYDigitArgment"; }
 };
-
-}  // namespace ty
-
-#endif  // TY_TYDIGITARGMENT_H

@@ -32,8 +32,6 @@
 #include "TYNScrSprite.h"
 #include "TYWaitCursor.h"
 
-namespace ty {
-
 // 原 Animation-Infomateion Dictionary-Key
 const std::string TYAnimationModeInfo = "TYAnimationModeInfo";      // number of constant
 const std::string TYAnimationIntervalInfo = "TYAnimationIntervalInfo";  // number or numbers in Array
@@ -180,5 +178,3 @@ void TYAnimationCellImage::setNextTimer() {
 
     performLater(this, static_cast<double>(delay) / 1000.0, [this] { changingCell(); });
 }
-
-}  // namespace ty

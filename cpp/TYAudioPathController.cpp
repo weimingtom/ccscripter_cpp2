@@ -41,8 +41,6 @@
 #include "platform/Dialog.h"
 #include "platform/Window.h"
 
-namespace ty {
-
 namespace {
 
 // nib の代わりにコードで組むダイアログの寸法
@@ -276,5 +274,3 @@ void TYAudioPathController::closeWindow() {
         window->orderOut();
     }
 }
-
-}  // namespace ty

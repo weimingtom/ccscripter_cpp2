@@ -26,11 +26,12 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
+
 #include <cstdio>
 #include <memory>
 #include <string>
 
-#include "Foundation.h"
+#include <foudation/Foundation.h>
 #include "TYScripterValues.h"
 
 /*

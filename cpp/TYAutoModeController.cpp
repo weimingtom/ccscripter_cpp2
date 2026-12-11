@@ -31,8 +31,6 @@
 
 #include "Foundation.h"
 
-namespace ty {
-
 // 原 +(id)dialog（毎回新しいインスタンスを返す）
 Ptr<TYAutoModeController> TYAutoModeController::dialog() {
     auto controller = make<TYAutoModeController>();
@@ -121,5 +119,3 @@ void TYAutoModeController::closeWindow() {
         window_->orderOut();
     }
 }
-
-}  // namespace ty

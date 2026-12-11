@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYDecompresser.cpp
-//  移植元：source/TYDecompresser.m
 //
 //  TYDecompresser.m
 //  Tukuyomi
 //
 //  Created by toveta on Sun Feb 10 2002.
 //  Copyright (c) 2001 toveta All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -24,14 +21,13 @@
  * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
  * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-#include "TYDecompresser.h"
 
-namespace ty {
+#include "TYDecompresser.h"
 
 // 原実装：
 //     static id sharedObject;
@@ -55,5 +51,3 @@ Ptr<TYDecompresser> TYDecompresser::sharedObject() {
     }
     return sharedObject;
 }
-
-}  // namespace ty

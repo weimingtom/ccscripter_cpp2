@@ -37,8 +37,6 @@
 #include "TYConstStringArgment.h"
 #include "TYDigitArgment.h"
 
-namespace ty {
-
 namespace {
 
 // -----------------------------------------------------------------------------
@@ -340,5 +338,3 @@ void TYArgmentArray::parse() {
         }
     }
 }
-
-}  // namespace ty

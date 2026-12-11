@@ -32,8 +32,6 @@
 #include <cstddef>
 #include <cstring>
 
-namespace ty {
-
 namespace {
 
 // limits から確保すべき要素数を求める（原 -initWithID:limits: の size 計算）
@@ -192,5 +190,3 @@ bool TYArrayValue::decodeWithCoder(Coder& coder) {
 
     return limitArray_.count() > 0;
 }
-
-}  // namespace ty

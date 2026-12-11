@@ -1,29 +1,3 @@
-// =============================================================================
-//  ty/TYBGMVolumeController.cpp
-//  移植元：source/TYBGMVolumeController.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-//
-//  原実装（source/TYBGMVolumeController.m）は nib（BGMVolume.nib）をロードし、
-//  IBOutlet NSSlider *BGMSlider と delegate（TYMainController）だけを持つ
-//  小さなパネルコントローラだった。
-// =============================================================================
-//  移植メモ
-//
-//  * nib は使わず、ダイアログの中身（ウインドウ・スライダー・ボタン）をコードで組む。
-//    アウトレット（BGMSlider）はヘッダのメンバにそのまま保持し、
-//    ボタンは内容ビューのサブビューとして作る（ビュー木が所有する）。
-//  * ヘッダには window メンバが無い（nib の IBOutlet は BGMSlider と delegate だけ）。
-//    そのためダイアログのウインドウは、コントローラごとにこのファイル内の表で所有する。
-//    デストラクタで必ず破棄するのでリークしない。
-//    派生（TYExtVolumeController）は BGMSlider->window() で同じウインドウに触れる。
-//  * -orderFront: / -orderOut: は showWindow() / closeWindow() に置き換えた。
-//  * 環境設定（TYBGMVolumeEnviroment）の保存は、原実装では delegate
-//    （TYMainController::closeBGMVolumeDialog:）が行っていた。移植後はパネル単体でも
-//    同じキー・同じ値で保存する（delegate があれば従来どおり委譲もする）。
-//  * 読み込み側（環境設定 → スライダー初期値）は、原実装では TYMainController が
-//    値を読んで -initWithBGMVolume: に渡していた。移植ヘッダには既定コンストラクタが
-//    あるため、そちらは環境設定から読む。
-// -----------------------------------------------------------------------------
 #include "TYBGMVolumeController.h"
 
 #include <map>
@@ -37,8 +11,6 @@
 #include "platform/Controls.h"
 #include "platform/Dialog.h"
 #include "platform/Window.h"
-
-namespace ty {
 
 namespace {
 
@@ -230,5 +202,3 @@ void TYBGMVolumeController::closeWindow() {
         dialog->orderOut();
     }
 }
-
-}  // namespace ty
