@@ -3,14 +3,11 @@
 //  Cocoa の基本値型（NSRange / NSPoint / NSSize / NSRect / NSComparisonResult）
 //  の移植。フィールド名は Cocoa と同一に保ち、移植時の対応が取れるようにする。
 // =============================================================================
-#ifndef TY_FOUNDATION_TYPES_H
-#define TY_FOUNDATION_TYPES_H
+#pragma once //TY_FOUNDATION_TYPES_H
 
 #include <cmath>
 #include <cstdint>
 #include <string>
-
-namespace ty {
 
 // -----------------------------------------------------------------------------
 // NSComparisonResult 相当
@@ -173,6 +170,3 @@ inline IntRect intRect(const Rect& r) {
                    static_cast<int>(std::floor(r.size.height))};
 }
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_TYPES_H

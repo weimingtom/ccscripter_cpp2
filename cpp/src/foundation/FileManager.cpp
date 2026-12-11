@@ -43,7 +43,6 @@
 #  include <unistd.h>
 #endif
 
-namespace ty {
 namespace file {
 namespace {
 
@@ -883,4 +882,4 @@ std::string readString(const std::string& path) {
 }
 
 }  // namespace file
-}  // namespace ty
+

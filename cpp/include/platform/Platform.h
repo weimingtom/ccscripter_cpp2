@@ -5,8 +5,7 @@
 //  既定は無頭（headless）実装。実 GUI バックエンドを載せる場合は
 //  platform::services() の各関数を差し替える。
 // =============================================================================
-#ifndef TY_PLATFORM_PLATFORM_H
-#define TY_PLATFORM_PLATFORM_H
+#pragma once //TY_PLATFORM_PLATFORM_H
 
 #include <functional>
 #include <string>
@@ -15,7 +14,6 @@
 #include "foundation/Image.h"
 #include "foundation/Types.h"
 
-namespace ty {
 
 class AlertPanel;
 class FilePanel;
@@ -62,6 +60,3 @@ std::string pathForResource(const std::string& name, const std::string& extensio
 bool loadNibNamed(const std::string& name, Object* owner);
 
 }  // namespace platform
-}  // namespace ty
-
-#endif  // TY_PLATFORM_PLATFORM_H

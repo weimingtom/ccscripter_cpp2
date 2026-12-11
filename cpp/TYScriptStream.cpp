@@ -1,37 +1,37 @@
-// =============================================================================
-//  ty/TYScriptStream.cpp
-//  移植元：source/TYScriptStream.m（原 .m はメソッド本体が未実装のスケルトン）
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  原クラスの構造:
-//      NSData *data;                … スクリプト全体のバイト列
-//      NSMutableArray *linePtrArray … 各行の開始オフセット
-//      NSMutableDictionary *labelDict … ラベル名 → 行番号
-//      int line;                    … 現在行
-//  原 lexer は行末に来るたびに -addNewLine: を呼んで次行の開始ポインタを
-//  登録し、ラベル定義行では -addLabel: でラベル辞書を作っていた。
+//  TYScriptStream.m
+//  Tukuyomi
 //
-//  移植後の違い（重要）:
-//    * 入力 Data は Shift_JIS の nscript.dat（エンジンが XOR を外したもの）
-//      でも UTF-8 のテキストでもよい。コンストラクタで decodeText() を
-//      1 度だけかけ、以降は UTF-8 テキストとして扱う。
-//    * 行の分割はコンストラクタで一括して行う（原 lexer の addNewLine: と
-//      等価）。改行は CRLF / CR / LF のいずれも受け付ける。
-//    * 内部バッファ buffer_ には「各行 + '\0'」を連結して格納する。これに
-//      より -cStringAtIndex: が内部バッファへの安定したポインタを返せる。
-//      linePtrArray_ の各要素は buffer_ 内の行頭バイトオフセット。
-//    * -objectAtIndex: は行の生バイト列を Data として返すが、移植後の
-//      バイト列は（デコード済みの）UTF-8 である。
-//    * -addNewLine: は原 API との互換のために残す。コンストラクタで全行を
-//      登録済みなので、通常は呼ぶ必要はない。
-// =============================================================================
+//  Created by toveta on Wed Oct 17 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYScriptStream.h"
 
 #include <cstdint>
 #include <cstring>
 #include <string>
-
-namespace ty {
 
 // -----------------------------------------------------------------------------
 // 原 -initWithData:
@@ -185,5 +185,3 @@ const char* TYScriptStream::cStringAtIndex(int aIndex) {
 
     return buffer_.data() + static_cast<size_t>(offset);
 }
-
-}  // namespace ty

@@ -1,8 +1,3 @@
-// =============================================================================
-//  ty/TYMainController.cpp
-//  移植元：source/TYMainController.m
-//  著作権表示は cpp/COPYRIGHT.txt（原 COPYRIGHT.txt / TYMainController.m の
-//  BSD ライセンス条項）を参照。
 //
 //  TYMainController.m
 //  Tukuyomi
@@ -10,64 +5,28 @@
 //  Created by toveta on Tue Sep 25 2001.
 //  Copyright (c) 2001 toveta. All rights reserved.
 //
-//  Redistribution and use in source and binary forms, with or without
-//  modification, are permitted provided that the following conditions
-//  are met:
-//  1. Redistributions of source code must retain the above copyright
-//     notice, this list of conditions and the following disclaimer.
-//  2. Redistributions in binary form must reproduce the above copyright
-//     notice, this list of conditions and the following disclaimer in the
-//     documentation and/or other materials provided with the distribution.
-//
-//  THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
-//  IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
-//  OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
-//  IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
-//  INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-//  (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-//  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-//  ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-//  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
-//  THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-// =============================================================================
-// -----------------------------------------------------------------------------
-//  移植メモ（原実装との差異はここに集約する）
-//
-//  * nib（MainMenu.nib）は移植しない。原実装は IBOutlet（MainMenu / MainView /
-//    MainWindow / FullScrrenWindow / SpeedMenu / SkipMenu / NScrMenu /
-//    ContextMenu）を nib から受け取っていたが、移植後はコンストラクタで
-//    Window / View / Menu のモデルをコードで構築して同じアウトレットに入れる。
-//    （移植ガイド §7「Nib 界面改为代码构建」）
-//
-//  * 原 -init は nib ロード後に呼ばれ、+controller はそのインスタンスを返して
-//    いた。移植後は +controller が最初の呼び出しでインスタンスを生成し、
-//    ファイル内の Ptr（アプリ所有相当）でプロセス終了まで保持する。
-//
-//  * ScriptEngine / StageManager は原実装では alloc 後に retain し続ける
-//    （実質シングルトン）ため、ヘッダでは非所有ポインタになっている。
-//    移植後はファイル内の Ptr（gScriptEngineOwner / gStageManagerOwner）が
-//    所有し、メンバには生ポインタを入れる。
-//
-//  * セーブデータは原実装の NSArchiver（バイナリ書庫）ではなく
-//    XML プロパティリスト（writePlistFile / parsePlistFile）で保存する。
-//    TYSaveDataCoding の受け渡しは SaveDataDictionary を経由する。
-//    日付は NSCalendarDate ではなく "%Y/%m/%d %H:%M" の文字列で保存し、
-//    ty_savetime はそれを sscanf で分解する（原 .msav とは非互換。既知の差異）。
-//
-//  * BGMView（NSMovieView）は移植後 Ptr<MoviePlayer> bgmMovie が受け持つ。
-//    QuickTime の直接操作（qtMovie / gMyTimer / MoviesTask）は不要なので
-//    idleTimer: は何もしない（メンバはヘッダどおり残す）。
-//
-//  * playWaveSound: の「10.3 の NSSound が Thread Safe でないバグ対策」の
-//    遅延 autorelease は、移植後は Ptr の再代入で即座に解放されるため不要。
-//
-//  * ty_getmousepos: は [NSEvent mouseLocation] の代わりに、move_mouse: で
-//    受け取った最新のビュー座標を使う（プラットフォーム抽象にマウス位置の
-//    問い合わせが無いため）。
-//
-//  * 右クリックメニューのレイアウト辞書は Value に Color を載せられないため、
-//    色は HTML 形式の文字列（"#rrggbb"）で保持する。
-// -----------------------------------------------------------------------------
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYMainController.h"
 
 #include <cstdio>
@@ -109,8 +68,6 @@
 #include "platform/Application.h"
 #include "platform/Dialog.h"
 #include "platform/Movie.h"
-
-namespace ty {
 
 // =============================================================================
 // 定数（原ファイル先頭の static / NSString* const）
@@ -2541,4 +2498,3 @@ void TYMainController::registerCommands() {
     registerCommand("getret", [this](Argments& a) { ty_getret(a); });
 }
 
-}  // namespace ty

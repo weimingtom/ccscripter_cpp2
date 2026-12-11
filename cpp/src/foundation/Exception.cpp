@@ -8,8 +8,6 @@
 // =============================================================================
 #include "foundation/Exception.h"
 
-namespace ty {
-
 // スクリプト実行時のエラー（原 TYNScriptRunTimeErrorException）
 const char* const TYNScriptRunTimeErrorException = "TYNScriptRunTimeErrorException";
 
@@ -27,5 +25,3 @@ const char* const TYNSRangeException = "TYNSRangeException";
 
 // 引数不正（NSInvalidArgumentException 相当）
 const char* const TYNSInvalidArgumentException = "TYNSInvalidArgumentException";
-
-}  // namespace ty

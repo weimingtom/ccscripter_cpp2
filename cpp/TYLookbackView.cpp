@@ -1,30 +1,32 @@
-// =============================================================================
-//  src/TYLookbackView.cpp
-//  移植元：source/TYLookbackView.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  回想（lookback）画面。背景（visualLayer ＋ テキストウインドウ）を焼き込んだ
-//  drawBuffer を全面にコピーし、その上に 1 ページ分の文字を描く。
-//  上下のページ送りボタン（しおり）は TYCellImage を表示する TYControllButton。
+//  TYLookbackView.m
+//  Tukuyomi
 //
-//  移植メモ（トラッキングレクトのエミュレーション）：
-//    原実装は上下ボタンの矩形を -addTrackingRect: で登録し、-mouseEntered: /
-//    -mouseExited: の -trackingNumber からどちらのボタンかを判定してセルを
-//    切り替えていた。移植後の View にはトラッキングレクト API が無いため、
-//      ／ updatesTrackingRect() はタグ番号（1,2）を採番するだけ
-//      ／ removeAllTrackingRect() はタグを 0 に戻すだけ
-//      ／ ホバー判定は mouseMoved() でイベント位置を調べ、
-//         btnRect[] への出入りから mouseEntered:/mouseExited: を合成する
-//    という形で同じ観測結果（カーソル下のボタンだけセル 1）を作る。
-//    「今どのボタンがホバー中か」は TYCellImage の currentCell() で判定するので、
-//    状態用のメンバを増やさずに済む。
+//  Created by toveta on Thu Mar 06 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
 //
-//  Redistribution and use in source and binary forms, with or without
-//  modification, are permitted provided that the following conditions are met:
-//  1. Redistributions of source code must retain the above copyright notice.
-//  2. Redistributions in binary form must reproduce the above copyright notice.
-//  THIS SOFTWARE IS PROVIDED ``AS IS'' WITHOUT ANY WARRANTY.
-// =============================================================================
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYLookbackView.h"
 
 #include <string>
@@ -37,8 +39,6 @@
 #include "TYLookbackLayer.h"
 #include "TYMainController.h"
 #include "TYStageManager.h"
-
-namespace ty {
 
 namespace {
 
@@ -458,5 +458,3 @@ void TYLookbackView::drawAttStr(const AttributedString& str, int col, int row) {
         sManager->drawAttStr(str, col, row);
     }
 }
-
-}  // namespace ty

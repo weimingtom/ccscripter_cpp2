@@ -16,8 +16,6 @@
 #include "foundation/Image.h"
 #include "foundation/StringUtil.h"
 
-namespace ty {
-
 namespace {
 
 // 全角文字（CJK・全角記号・全角英数）かどうかの簡易判定
@@ -156,4 +154,3 @@ std::string Font::description() const {
            (bold_ ? " bold" : "") + (italic_ ? " italic" : "");
 }
 
-}  // namespace ty

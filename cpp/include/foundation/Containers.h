@@ -10,8 +10,7 @@
 //  これらは相互再帰するため 1 つのヘッダにまとめてある。Value.h / Array.h /
 //  Dictionary.h / Set.h は本ヘッダを 1 行インクルードするだけの薄い入口。
 // =============================================================================
-#ifndef TY_FOUNDATION_CONTAINERS_H
-#define TY_FOUNDATION_CONTAINERS_H
+#pragma once //TY_FOUNDATION_CONTAINERS_H
 
 #include <algorithm>
 #include <cstddef>
@@ -32,8 +31,6 @@
 #include "foundation/Exception.h"
 #include "foundation/Object.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 class Array;
 class Dictionary;
@@ -840,6 +837,3 @@ inline std::set<Value>::const_iterator Set::end() const {
     return body_ ? body_->items.end() : empty.end();
 }
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_CONTAINERS_H

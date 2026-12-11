@@ -21,7 +21,6 @@
 #include <string>
 #include <utility>
 
-namespace ty {
 namespace {
 
 // ログ出力全体を直列化するミューテックス。
@@ -179,4 +178,3 @@ LogLevel minimumLogLevel() {
     return minimumLevel();
 }
 
-}  // namespace ty

@@ -41,7 +41,6 @@
 
 #include "foundation/FileManager.h"
 
-namespace ty {
 namespace {
 
 // -----------------------------------------------------------------------------
@@ -867,4 +866,3 @@ Dictionary dictionaryWithContentsOfFile(const std::string& path) {
     return value.isDict() ? value.dictValue() : Dictionary();
 }
 
-}  // namespace ty

@@ -1,28 +1,38 @@
-// =============================================================================
-//  ty/TYEffecter.cpp
-//  移植元：source/TYEffecter.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  エフェクト情報の管理、エフェクト画像の生成管理、更新タイマイベントの実行を
-//  行うクラス（原コメント：もう使ってないけど）。現在は TYEffectGenerater の
-//  クラスクラスタが同じ役割を担っている。
+//  TYEffecter.m
+//  Tukuyomi
 //
-//  移植メモ：
-//   - 原 ty_effectDict は NSNumber（エフェクト番号）→ TYEffectRegister の辞書。
-//     移植後の Dictionary はキーが UTF-8 文字列なので、番号を
-//     std::to_string(effectNo) にした文字列をキーにする。
-//   - 原 +effecter は autorelease 済みの新しいインスタンスを返す。Ptr を返せない
-//     宣言（生ポインタ）なので、プロセス終了まで保持するリストに入れて返す。
-//   - 原 -description（辞書の description）はヘッダに宣言が無いため移植しない
-//     （Object::description() が既定のクラス名を返す）。
-// =============================================================================
+//  Created by toveta on Mon Jun 18 2001.
+//  Copyright (c) 2001 toveta. All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYEffecter.h"
 
 #include <chrono>
 #include <string>
 #include <vector>
 
-namespace ty {
 namespace {
 
 // 開始時刻の記録（原 startDate = [ [ NSDate date ] retain ]）。
@@ -229,5 +239,3 @@ void TYEffectDefinitionValue::getValue(TYEffectDefinition* buffer) const {
         *buffer = value;
     }
 }
-
-}  // namespace ty

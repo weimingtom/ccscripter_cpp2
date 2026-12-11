@@ -2,16 +2,13 @@
 //  ty/platform/Movie.h
 //  QuickTime（NSMovie / NSMovieView）相当の動画再生インターフェース。
 // =============================================================================
-#ifndef TY_PLATFORM_MOVIE_H
-#define TY_PLATFORM_MOVIE_H
+#pragma once //TY_PLATFORM_MOVIE_H
 
 #include <functional>
 #include <string>
 
 #include "foundation/Object.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 // NSQTMovieLoopMode 相当
 enum class MovieLoopMode {
@@ -54,6 +51,3 @@ protected:
 // 無頭実装（再生せず状態のみ保持）
 Ptr<MoviePlayer> makeNullMoviePlayer();
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_MOVIE_H

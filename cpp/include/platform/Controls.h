@@ -4,8 +4,7 @@
 //  NSImageView / NSBezierPath 相当の最小実装。
 //  nib で作られていた UI をコードで組み立てるためのモデルクラス。
 // =============================================================================
-#ifndef TY_PLATFORM_CONTROLS_H
-#define TY_PLATFORM_CONTROLS_H
+#pragma once //TY_PLATFORM_CONTROLS_H
 
 #include <functional>
 #include <string>
@@ -16,7 +15,6 @@
 #include "foundation/Types.h"
 #include "platform/View.h"
 
-namespace ty {
 
 // 原 NSControl
 class Control : public View {
@@ -190,6 +188,3 @@ private:
     Color color_ = Color::blackColor();
 };
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_CONTROLS_H

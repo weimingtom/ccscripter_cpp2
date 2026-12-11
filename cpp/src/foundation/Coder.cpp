@@ -34,8 +34,6 @@
 
 #include "foundation/Plist.h"
 
-namespace ty {
-
 // -----------------------------------------------------------------------------
 // プリミティブ（原 -encodeValueOfObjCType:at:）
 // -----------------------------------------------------------------------------
@@ -204,4 +202,3 @@ DictionaryCoder readCoderFromFile(const std::string& path) {
     return DictionaryCoder(value.dictValue());
 }
 
-}  // namespace ty

@@ -14,8 +14,6 @@
 #include "foundation/Image.h"
 #include "foundation/StringUtil.h"
 
-namespace ty {
-
 namespace {
 
 // HTML 形式の 16 進 2 桁を読み取る（'#rrggbb' 前提）
@@ -74,5 +72,3 @@ bool Color::isEqual(const Color& other) const {
 std::string Color::description() const {
     return std::string("Color(") + HTMLFormat() + ", a=" + std::to_string(alpha255()) + ")";
 }
-
-}  // namespace ty

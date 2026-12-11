@@ -35,7 +35,6 @@
 #include <utility>
 #include <vector>
 
-namespace ty {
 namespace {
 
 // 2 つのセンター（default / distributed）で共有するロック。
@@ -165,4 +164,3 @@ size_t NotificationCenter::observerCount() const {
     return entries_.size();
 }
 
-}  // namespace ty

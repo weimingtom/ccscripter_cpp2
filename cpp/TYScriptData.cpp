@@ -1,42 +1,32 @@
-// =============================================================================
-//  ty/TYScriptData.cpp
-//  移植元：source/TYScriptData.h（原 .m は @implementation だけの空ファイル）
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  原 TYScriptData.h の @interface にはインスタンス変数が無く、実装も
-//  空だった。実際のスクリプト読み込み（nscript.dat の XOR 解除・SJIS デコード・
-//  行分割・ラベル辞書作成）は TYScriptEngine.m の
-//  -initWithContentsOfFile: に直接書かれていた。本ファイルはその処理を
-//  TYScriptData.h の宣言（initWithDirectory: / initWithTextFiles: /
-//  initWithEncodingFile: / lineOfLabel / lineOfInstantLabelWithNowLine:reverse: /
-//  stringAtIndex: / dataAtIndex:）に合わせて切り出したもの。
+//  TYScriptData.m
+//  Tukuyomi
 //
-//  ヘッダにメンバ変数が無いため、スクリプトデータは「プロセス内で 1 つ」の
-//  共有状態（ファイルスコープの static）として保持する。これは原エンジンが
-//  ScriptArray / labelDict を共有エンジンのインスタンス変数として 1 つだけ
-//  持っていた構成に対応する。
+//  Created by toveta on Tue Apr 02 2002.
+//  Copyright (c) 2001 toveta All rights reserved.
 //
-//  読み込み優先順位（initWithDirectory:）:
-//    1. ディレクトリ内の encoding.plist（ファイルとエンコーディングの指定）
-//    2. nscript.dat（各バイトを 132 で XOR した暗号化スクリプト）
-//    3. 0.txt, 1.txt, 2.txt … （暗号化されていないテキスト。連番を連結）
-//    4. ディレクトリ内の *.txt（名前順に連結）
-//  path がファイル1個を指す場合は、拡張子 .plist ならエンコーディングファイル、
-//  ファイル名が nscript.dat なら暗号化スクリプト、それ以外はテキストファイル
-//  として読み込む。
-//
-//  encoding.plist（エンコーディングファイル）の形式:
-//    <dict>
-//      <key>encoding</key><string>Shift_JIS</string>   <!-- 既定エンコーディング -->
-//      <key>files</key>
-//      <array>
-//        <string>0.txt</string>
-//        <dict><key>path</key><string>1.txt</string>
-//              <key>encoding</key><string>UTF-8</string></dict>
-//      </array>
-//    </dict>
-//  ルートが配列だけ、あるいは path/file 付きの辞書 1 個でも受け付ける。
-// =============================================================================
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYScriptData.h"
 
 #include <algorithm>
@@ -48,8 +38,6 @@
 #include "foundation/FileManager.h"
 #include "foundation/Plist.h"
 #include "foundation/StringUtil.h"
-
-namespace ty {
 
 namespace {
 
@@ -487,4 +475,3 @@ Value TYScriptData::dataAtIndex(int aInt) {
     return sStream->objectAtIndex(aInt);
 }
 
-}  // namespace ty

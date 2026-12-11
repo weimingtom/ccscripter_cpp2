@@ -2,8 +2,7 @@
 //  ty/platform/Window.h
 //  NSWindow 相当。無頭バックエンドでは内容を Image に描画して保持する。
 // =============================================================================
-#ifndef TY_PLATFORM_WINDOW_H
-#define TY_PLATFORM_WINDOW_H
+#pragma once //TY_PLATFORM_WINDOW_H
 
 #include <string>
 #include <vector>
@@ -12,8 +11,6 @@
 #include "foundation/Object.h"
 #include "foundation/Types.h"
 #include "platform/View.h"
-
-namespace ty {
 
 // NSWindowLevel 相当
 enum class WindowLevel {
@@ -112,6 +109,3 @@ private:
     bool acceptsMouseMovedEvents_ = false;
 };
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_WINDOW_H

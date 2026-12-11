@@ -1,32 +1,32 @@
-// =============================================================================
-//  ty/TYScripterValues.cpp
-//  移植元：source/TYScripterValues.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  ユーザー定義変数（数値変数 10000 個 / 文字列変数 10000 個 / 配列変数）を
-//  保持するクラス。
+//  TYScripterValues.m
+//  Tukuyomi
 //
-//  移植に伴う差異:
-//    * 原実装のグローバル変数ファイル（gloval.sav）は
-//        「リトルエンディアンの int32」＋「NUL 終端の Shift_JIS 文字列」
-//      を MIN_GLOBAL_IDNO から MAX_GLOBAL_IDNO-1 まで並べたバイナリ形式だった。
-//      移植後もこの形式をそのまま読み書きする（既存の .sav と互換）。
-//    * セーブデータ（-encodeWithSaveData / -decodeWithSaveData:）は
-//      原実装では NSArchiver ＋ NSArray（0:バイト列, 1:配列変数辞書）だった。
-//      移植後はプロパティリスト（Coder.h の writeCoderToFile / readCoderFromFile）
-//      で保存できる Dictionary を Value に包んで返す。キーは本ファイル内の
-//      kLocalValuesKey / kLocalArrayValuesKey（原 NSArray の 0 番目 / 1 番目に相当）。
-//    * 配列変数は TYArrayValue を DictionaryCoder で 1 個ずつ符号化して
-//      Dictionary に詰める（原実装は NSArchiver が TYArrayValue を
-//      -encodeWithCoder: で自動的に符号化していた）。
+//  Created by toveta on Mon Jun 11 2001.
+//  Copyright (c) 2001 toveta. All rights reserved.
 //
-//  decodeWithSaveData: の引数について:
-//    TYSaveDataCoding の移植後シグネチャは Object* だが、Value は Object を
-//    継承していないため辞書をそのまま運べない。移植後の共通取り決めとして
-//    ty/TYSaveDataCoding.h の SaveDataDictionary（辞書を包む薄いラッパー）を
-//    受け取る。噛み合わない型・nullptr が渡された場合は空辞書として扱い、
-//    何も復元しない。
-// =============================================================================
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYScripterValues.h"
 
 #include <algorithm>
@@ -36,8 +36,6 @@
 #include "TYArrayValue.h"
 #include "foundation/Encoding.h"
 #include "foundation/FileManager.h"
-
-namespace ty {
 
 namespace {
 
@@ -432,5 +430,3 @@ void TYScripterValues::decodeWithSaveData(Object* object) {
         }
     }
 }
-
-}  // namespace ty

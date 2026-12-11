@@ -2,8 +2,7 @@
 //  ty/foundation/FileHandle.h
 //  NSFileHandle 相当。アーカイブ（SAR/NSA）の走査で使う。
 // =============================================================================
-#ifndef TY_FOUNDATION_FILEHANDLE_H
-#define TY_FOUNDATION_FILEHANDLE_H
+#pragma once //TY_FOUNDATION_FILEHANDLE_H
 
 #include <cstdio>
 #include <memory>
@@ -11,8 +10,6 @@
 
 #include "foundation/Data.h"
 #include "foundation/Object.h"
-
-namespace ty {
 
 class FileHandle {
 public:
@@ -50,6 +47,3 @@ private:
     std::shared_ptr<std::FILE> file_;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_FILEHANDLE_H

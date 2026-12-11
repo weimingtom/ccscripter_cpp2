@@ -3,8 +3,7 @@
 //  NSView 相当。描画先は内部の Image（プラットフォーム非依存）。
 //  サブクラス（TYVisualNovelView 等）は drawRect/イベントハンドラを上書きする。
 // =============================================================================
-#ifndef TY_PLATFORM_VIEW_H
-#define TY_PLATFORM_VIEW_H
+#pragma once //TY_PLATFORM_VIEW_H
 
 #include <memory>
 #include <string>
@@ -14,8 +13,6 @@
 #include "foundation/Object.h"
 #include "foundation/Types.h"
 #include "platform/Event.h"
-
-namespace ty {
 
 class Window;
 class Menu;
@@ -117,6 +114,3 @@ protected:
     Menu* menu_ = nullptr;
 };
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_VIEW_H

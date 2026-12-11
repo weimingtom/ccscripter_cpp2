@@ -3,8 +3,7 @@
 //  NSFont 相当。字形の実体は GlyphProvider（プラットフォーム／バックエンド）が
 //  供給し、本クラスはフォント指定とメトリクス問い合わせを担う。
 // =============================================================================
-#ifndef TY_FOUNDATION_FONT_H
-#define TY_FOUNDATION_FONT_H
+#pragma once //TY_FOUNDATION_FONT_H
 
 #include <memory>
 #include <string>
@@ -12,8 +11,6 @@
 #include "foundation/Color.h"
 #include "foundation/Object.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 class Bitmap;
 
@@ -85,6 +82,3 @@ Ptr<GlyphProvider> glyphProvider();
 void setGlyphProvider(Ptr<GlyphProvider> provider);
 Ptr<GlyphProvider> makeHeadlessGlyphProvider();
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_FONT_H

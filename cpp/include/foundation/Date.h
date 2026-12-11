@@ -2,13 +2,10 @@
 //  ty/foundation/Date.h
 //  NSDate / NSCalendarDate 相当。待ち時間計測とログのタイムスタンプに使う。
 // =============================================================================
-#ifndef TY_FOUNDATION_DATE_H
-#define TY_FOUNDATION_DATE_H
+#pragma once //TY_FOUNDATION_DATE_H
 
 #include <chrono>
 #include <string>
-
-namespace ty {
 
 class Date {
 public:
@@ -51,6 +48,3 @@ double monotonicNow();
 void advanceVirtualClock(double seconds);  // テスト用
 void resetVirtualClock();
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_DATE_H

@@ -23,8 +23,6 @@
 
 #include "foundation/Log.h"
 
-namespace ty {
-
 namespace {
 
 // 無頭バックエンドにはモーダルループが無いので、アラートの応答と
@@ -176,4 +174,3 @@ void abortModal() {
     ty::log("abortModal (headless: no modal loop)", LogLevel::Debug);
 }
 
-}  // namespace ty

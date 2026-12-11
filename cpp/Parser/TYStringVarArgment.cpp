@@ -30,7 +30,6 @@
 #include "TYStringVarArgment.h"
 #include "TYScriptEngine.h"
 
-namespace ty {
 
 TYStringVarArgment::TYStringVarArgment(Value varID) : varID_(std::move(varID)) {}
 

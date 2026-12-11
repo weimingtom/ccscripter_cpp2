@@ -2,16 +2,13 @@
 //  ty/platform/Menu.h
 //  NSMenu / NSMenuItem 相当。nib を使わずコードでメニューモデルを構築する。
 // =============================================================================
-#ifndef TY_PLATFORM_MENU_H
-#define TY_PLATFORM_MENU_H
+#pragma once //TY_PLATFORM_MENU_H
 
 #include <functional>
 #include <string>
 #include <vector>
 
 #include "foundation/Object.h"
-
-namespace ty {
 
 class Menu;
 
@@ -91,6 +88,3 @@ private:
     std::vector<Ptr<MenuItem>> items_;
 };
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_MENU_H

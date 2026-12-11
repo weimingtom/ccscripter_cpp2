@@ -20,8 +20,6 @@
 
 #include "platform/Movie.h"
 
-namespace ty {
-
 namespace {
 
 // NSMovie + QuickTime の代わりに状態だけを保持する無頭プレイヤー。
@@ -110,5 +108,3 @@ private:
 Ptr<MoviePlayer> makeNullMoviePlayer() {
     return make<NullMoviePlayer>();
 }
-
-}  // namespace ty

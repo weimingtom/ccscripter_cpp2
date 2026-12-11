@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYWaveBooster.cpp
-//  移植元：source/TYWaveBooster.m
 //
 //  TYWaveBooster.m
 //  Tukuyomi
 //
 //  Created by toveta on Wed Jul 03 2002.
 //  Copyright (c) 2002 toveta All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -18,30 +15,18 @@
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
  *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
- * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-// -----------------------------------------------------------------------------
-//  移植メモ
-//
-//  * WAV データ（リニア PCM 8bit / 16bit）の音量だけを変更する。AIFF 変換はしない。
-//  * 元コードはバイトスワップしてから *(short*)ptr でホストオーダーとして読み、
-//    減算後にまたバイトスワップして書き戻していた。これはビッグエンディアンの
-//    PowerPC Mac で「リトルエンディアンの WAV サンプル」を正しく読むための処理で、
-//    算術そのものは「実サンプル値 * volume / 256」（8bit は (値-128)*volume >> 7）。
-//    移植後はリトルエンディアンの明示的な読み書きで同じ値を得る。
-//  * 元コードは範囲検査をしない（壊れた入力で落ちる）。移植後は読み出し前に
-//    残りバイト数を確認し、足りなければログを出して元データを返す。
-// -----------------------------------------------------------------------------
 #include "TYWaveBooster.h"
 
 #include <cstdint>
@@ -49,8 +34,6 @@
 #include <string>
 
 #include "foundation/Log.h"
-
-namespace ty {
 
 namespace {
 
@@ -224,4 +207,3 @@ Data TYWaveBoost(const Data& sourceData, int volume) {
     return copyData;
 }
 
-}  // namespace ty

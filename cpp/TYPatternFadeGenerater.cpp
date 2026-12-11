@@ -1,20 +1,32 @@
-// =============================================================================
-//  ty/TYPatternFadeGenerater.cpp
-//  移植元：source/TYPatternFadeGenerater.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  マスクパターンによるフェード（TYEffectFadeWithMask）。
-//  パターン（TYEffectPatternMap の R 成分を 1 画素 1 バイトで詰めた表）の値を
-//  しきい値にして、before / after のどちらを見せるかを切り替える。
-//      patternptr[patternWide * ph + pw] < phase  → after
-//      それ以外                                    → before
-//  パターンは画面全体にタイル状に繰り返される（pw / ph は端で 0 に戻る）。
+//  TYPatternFadeGenerater.m
+//  Tukuyomi
 //
-//  パターン画像が読めないとき原実装の init は nil を返していた。C++ の
-//  コンストラクタは失敗を返せないので isValid() で照会し、ファクトリ
-//  （TYEffectGenerater::createWithBeforeImage）が TYCrossFadeGenerater へ
-//  フォールバックする。この場合コンストラクタは最初のフレームを予約しない。
-// =============================================================================
+//  Created by toveta on Mon Nov 04 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYPatternFadeGenerater.h"
 
 #include <algorithm>
@@ -25,7 +37,6 @@
 #include "TYResourceServer.h"
 #include "TYStageManager.h"
 
-namespace ty {
 namespace {
 
 // 開始時刻の記録（原 startDate = [ [ NSDate alloc ] init ]）。
@@ -175,5 +186,3 @@ void TYPatternFadeGenerater::drawEffect() {
 
     changeEffectionImage(nowImage.get());
 }
-
-}  // namespace ty

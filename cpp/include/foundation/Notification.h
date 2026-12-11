@@ -3,8 +3,7 @@
 //  NSNotification / NSNotificationCenter 相当。
 //  文字列セレクタを使わないため、ハンドラは std::function で受け取る。
 // =============================================================================
-#ifndef TY_FOUNDATION_NOTIFICATION_H
-#define TY_FOUNDATION_NOTIFICATION_H
+#pragma once //TY_FOUNDATION_NOTIFICATION_H
 
 #include <functional>
 #include <memory>
@@ -13,8 +12,6 @@
 
 #include "foundation/Containers.h"
 #include "foundation/Object.h"
-
-namespace ty {
 
 class Notification : public Object {
 public:
@@ -69,6 +66,3 @@ private:
     std::vector<Entry> entries_;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_NOTIFICATION_H

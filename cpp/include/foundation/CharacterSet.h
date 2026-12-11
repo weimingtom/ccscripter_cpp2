@@ -2,14 +2,11 @@
 //  ty/foundation/CharacterSet.h
 //  NSCharacterSet 相当。禁則処理やクリック待ち文字の判定に使う。
 // =============================================================================
-#ifndef TY_FOUNDATION_CHARACTERSET_H
-#define TY_FOUNDATION_CHARACTERSET_H
+#pragma once //TY_FOUNDATION_CHARACTERSET_H
 
 #include <cstdint>
 #include <set>
 #include <string>
-
-namespace ty {
 
 class CharacterSet {
 public:
@@ -46,6 +43,3 @@ private:
     std::set<char32_t> chars_;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_CHARACTERSET_H

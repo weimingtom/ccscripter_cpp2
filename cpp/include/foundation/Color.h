@@ -3,14 +3,11 @@
 //  NSColor 相当（RGB/alpha は 0.0-1.0 の実数、内部計算用に 0-255 も提供）。
 //  値型として扱う（原コードの NSColor* は Color 値へ写像する）。
 // =============================================================================
-#ifndef TY_FOUNDATION_COLOR_H
-#define TY_FOUNDATION_COLOR_H
+#pragma once //TY_FOUNDATION_COLOR_H
 
 #include <string>
 
 #include "foundation/Types.h"
-
-namespace ty {
 
 class Color {
 public:
@@ -68,6 +65,3 @@ public:
     std::string description() const;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_COLOR_H

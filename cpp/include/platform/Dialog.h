@@ -3,15 +3,12 @@
 //  NSOpenPanel / NSSavePanel / NSRunAlertPanel 相当。
 //  無頭バックエンドでは「既定の応答」を返す（テストでは setAutoResponse で指定）。
 // =============================================================================
-#ifndef TY_PLATFORM_DIALOG_H
-#define TY_PLATFORM_DIALOG_H
+#pragma once //TY_PLATFORM_DIALOG_H
 
 #include <string>
 #include <vector>
 
 #include "foundation/Object.h"
-
-namespace ty {
 
 // 原 NSAlertButtonReturn / NSOKButton / NSCancelButton
 inline constexpr int NSOKButton = 1;
@@ -87,6 +84,3 @@ void clearAutoAlertResponses();
 void stopModalWithCode(int code);
 void abortModal();
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_DIALOG_H

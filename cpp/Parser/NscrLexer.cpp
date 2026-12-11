@@ -26,8 +26,6 @@
 #include "TYScriptEngine.h"
 #include "foundation/Log.h"
 
-namespace ty {
-
 namespace {
 
 // -----------------------------------------------------------------------------
@@ -651,4 +649,3 @@ unsigned nscrLexerPredictedLine(const NscrLexer& lexer) {
     return g_lexerRuntime.predictedLine;
 }
 
-}  // namespace ty

@@ -1,6 +1,3 @@
-// =============================================================================
-//  ty/TYLIBSNDFileDecorder.cpp
-//  移植元：source/TYLIBSNDFileDecorder.m
 //
 //  TYLIBSNDFileDecorder.m
 //  Tukuyomi
@@ -8,27 +5,7 @@
 //  Created by toveta on Sat Sep 28 2002.
 //  Copyright (c) 2002 toveta All rights reserved.
 //
-//  （原ファイルには BSD ライセンスブロックは無い。ここでも追加しない）
-// =============================================================================
-//  移植メモ
-//
-//  元実装は「NSData を一時ファイル（tempPath）へ書き出し、libsndfile の
-//  sf_open() / sf_readf_short() / sf_close() で short 列に展開する」だけの薄い
-//  ラッパだった。libsndfile は移植先に存在しないため、同じ 2 段階（
-//  initWithData で一時ファイル作成 + 形式判定、getSamples で読み出し）を保ったまま、
-//  標準ライブラリだけでデコードできる形式を自前で処理する。
-//
-//  対応形式（この実装でデコードできるもの）:
-//    * WAVE  リニア PCM 8bit(unsigned) / 16bit(little endian)
-//    * AIFF  リニア PCM 8bit(signed)  / 16bit(big endian)
-//    * AU    リニア PCM 8bit(signed)  / 16bit(big endian)
-//
-//  非対応（initWithData が false を返し、呼び出し側が次のデコーダへフォールバック）:
-//    * ADPCM / µ-law / A-law / float / 24bit 以上
-//    * MP3 / FLAC / その他 libsndfile 固有形式
-//  → これらは libsndfile 等の音声バックエンドが必要。差し替え点は
-//     decodeWave() の先頭にある「バックエンド挿入点」コメントを参照。
-// =============================================================================
+
 #include "TYLIBSNDFileDecorder.h"
 
 #include <cmath>
@@ -41,8 +18,6 @@
 #include "foundation/FileManager.h"
 #include "foundation/Log.h"
 #include "foundation/StringUtil.h"
-
-namespace ty {
 
 namespace {
 
@@ -593,5 +568,3 @@ bool TYLIBSNDFileDecorder::getSamples(short** samplesPtr, int* frames, int* chan
 
     return true;
 }
-
-}  // namespace ty

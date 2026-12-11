@@ -10,8 +10,7 @@
 //          }
 //      };
 // =============================================================================
-#ifndef TY_FOUNDATION_COMMANDRECEIVER_H
-#define TY_FOUNDATION_COMMANDRECEIVER_H
+#pragma once //TY_FOUNDATION_COMMANDRECEIVER_H
 
 #include <functional>
 #include <string>
@@ -20,8 +19,6 @@
 
 #include "foundation/Containers.h"
 #include "foundation/Object.h"
-
-namespace ty {
 
 class CommandReceiver {
 public:
@@ -43,6 +40,3 @@ private:
     std::unordered_map<std::string, CommandFunction> commands_;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_COMMANDRECEIVER_H

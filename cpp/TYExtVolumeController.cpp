@@ -1,25 +1,3 @@
-// =============================================================================
-//  ty/TYExtVolumeController.cpp
-//  移植元：source/TYExtVolumeController.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-//
-//  原実装（source/TYExtVolumeController.m）は TYBGMVolumeController を継承し、
-//  nib（ExtVolume.nib）の SESlider / VoiceSlider と 3 系統の既定音量を持つ。
-//  mode_ext（NScripter の拡張モード）で BGM・ボイス・効果音の音量を個別に設定する。
-// =============================================================================
-//  移植メモ
-//
-//  * nib は使わず、3 系統（BGM / Voice / SE）のスライダーを持つダイアログを
-//    コードで組む。基底クラスが 1 系統分のダイアログを作るので、ここでは
-//      「基底の内容ビューを捨てて 3 系統用に組み直す」
-//    という形で ExtVolume.nib 相当を再現する（BGMSlider はそのまま再利用する）。
-//  * 基底のウインドウは TYBGMVolumeController.cpp が所有している。ここでは
-//    BGMSlider->window() で同じウインドウを参照して組み替える
-//    （ヘッダに window メンバが無いため）。
-//  * 環境設定の保存は、原実装では delegate（TYMainController::closeBGMVolumeDialog:）が
-//    mode_ext のとき TYVoiceVolumeEnviroment / TYSEVolumeEnviroment を書いていた。
-//    移植後は確定（OK）時にこのパネルからも同じキー・同じ値で保存する。
-// -----------------------------------------------------------------------------
 #include "TYExtVolumeController.h"
 
 #include <string>
@@ -28,8 +6,6 @@
 #include "foundation/Log.h"
 #include "platform/Controls.h"
 #include "platform/Window.h"
-
-namespace ty {
 
 namespace {
 
@@ -189,4 +165,3 @@ float TYExtVolumeController::seVolume() const {
     return SESlider ? static_cast<float>(SESlider->floatValue()) : defaultSEVolume;
 }
 
-}  // namespace ty

@@ -18,8 +18,6 @@
 #include "foundation/Log.h"
 #include "foundation/StringUtil.h"
 
-namespace ty {
-
 namespace {
 
 // 登録された追加デコーダ
@@ -385,4 +383,3 @@ bool ImageCodec::canDecodePath(const std::string& path) {
     return !decoderRegistry().empty();
 }
 
-}  // namespace ty

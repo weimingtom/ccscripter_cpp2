@@ -22,7 +22,6 @@
 #include <utility>
 #include <vector>
 
-namespace ty {
 namespace {
 
 // コマンド名の正規化。原 NScript は命令名の大小文字を区別しないため、
@@ -74,5 +73,3 @@ std::vector<std::string> CommandReceiver::commandNames() const {
     std::sort(names.begin(), names.end());
     return names;
 }
-
-}  // namespace ty

@@ -1,23 +1,36 @@
-// =============================================================================
-//  ty/TYEffectPatternMap.cpp
-//  移植元：source/TYEffectPatternMap.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  マスクパターン（エフェクト用）。パターンはビットマップファイルで、
-//  各画素の R 成分だけを 1 画素 1 バイトに詰め直した表にする。
-//  原実装は NSBitmapImageRep をそのまま読み、24bit / 32bit 以外なら
-//  NSImage 経由で 32bit に描き直してから取り出していた。移植後の Bitmap は
-//  常に RGBA8（32bit）なので本来この分岐は通らないが、原実装と同じ手順を
-//  防御的に残してある（Image への描き直し＝Bitmap::blit の Copy）。
+//  TYEffectPatternMap.m
+//  Tukuyomi
 //
-//  パターン表の使い方は TYPatternFadeGenerater / TYPatternCrossFadeGenerater
-//  を参照（patternptr[pixelsWide * ph + pw]）。
-// =============================================================================
+//  Created by toveta on Mon Nov 04 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYEffectPatternMap.h"
 
 #include <cstddef>
 
-namespace ty {
 
 // -----------------------------------------------------------------------------
 // 原 -(id)initWithBitmap:(NSBitmapImageRep*)bitmap
@@ -63,5 +76,3 @@ TYEffectPatternMap::TYEffectPatternMap(Ptr<Bitmap> bitmap) {
 // 原 -(const unsigned char*)patternMapData
 // -----------------------------------------------------------------------------
 const unsigned char* TYEffectPatternMap::patternMapData() const { return mapData.bytes(); }
-
-}  // namespace ty

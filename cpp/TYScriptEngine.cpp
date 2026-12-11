@@ -1,29 +1,32 @@
-// =============================================================================
-//  ty/TYScriptEngine.cpp
-//  移植元：source/TYScriptEngine.m
 //
 //  TYScriptEngine.m
 //  Tukuyomi
 //
 //  Created by toveta on Thu Jun 07 2001.
 //  Copyright (c) 2001 toveta. All rights reserved.
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  移植メモ：
-//   - 原実装はコマンド名から "ty_<cmd>:" セレクタを組み立てて
-//     -respondsToSelector: / -performSelector: で自分 → stageManager →
-//     controller の順に投げていた。移植後は CommandReceiver のコマンド表で
-//     同じ順序のディスパッチを行う（eval 参照）。
-//   - 原実装の NSMutableArray *argments は Argments（= Array、要素は Value で
-//     中に ArgmentPtr を保持）に、NSString は std::string（UTF-8）になった。
-//   - 原実装は Shift_JIS の char* バッファ上で引数解析を行っていた。移植後は
-//     「NUL 終端した UTF-8 バイト列」を同じ char* バッファとして扱う。
-//     区切り文字（':' '"' ',' ' ' 等）はすべて ASCII であり、UTF-8 の
-//     マルチバイト列には現れないため、バイト単位の走査で原実装と等価になる。
-//     文字数が必要な箇所だけ charCount()/cSJISStringLength() を使う。
-//   - SEL/performSelector:afterDelay: は performLater()/cancelPerformRequests()
-//     に、NSException は ty::raise() に置き換えた（@try/@catch は原実装にも無い）。
-// =============================================================================
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYScriptEngine.h"
 
 #include <algorithm>
@@ -51,8 +54,6 @@
 #include "TYStringVarArgment.h"
 #include "foundation/Encoding.h"
 #include "foundation/StringUtil.h"
-
-namespace ty {
 
 // =============================================================================
 //  原ファイル内の static 定義・マクロ相当（ファイル内限定）
@@ -2566,4 +2567,4 @@ Ptr<Object> makeSaveDataDictionary(Dictionary dict) {
     return make<SaveDataDictionary>(std::move(dict));
 }
 
-}  // namespace ty
+

@@ -24,8 +24,6 @@
 #include "foundation/ImageCodec.h"
 #include "platform/Platform.h"
 
-namespace ty {
-
 namespace {
 
 // 既定の内容サイズ（原 VSCREEN の既定値に合わせる）。
@@ -357,4 +355,3 @@ Rect Window::screenRect() const {
     return Rect{Point{0.0, 0.0}, screen};
 }
 
-}  // namespace ty

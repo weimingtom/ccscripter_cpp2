@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYOggVorbisDecoder.cpp
-//  移植元：source/TYOggVorbisDecoder.m
 //
 //  TYOggVorbisDecoder.m
 //  Tukuyomi
 //
 //  Created by toveta on Fri Oct 03 2003.
 //  Copyright (c) 2003 toveta All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -18,30 +15,18 @@
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
  *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
- * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-// -----------------------------------------------------------------------------
-//  移植メモ
-//
-//  元実装は vorbisfile（ov_open_callbacks / ov_info / ov_pcm_total / ov_read）で
-//  Ogg Vorbis を 16bit PCM へ展開していた。移植先には libvorbis が無いため、
-//  **デコードは非対応（false / 空）** とし、明確なログを出す。
-//
-//  クラスのデータフローと寿命管理（ovData が入力データを保持し、ovPtr がその
-//  読み出しカーソル、sampleData がデコード結果の蓄積先）は元実装のまま残してある。
-//  実バックエンドを差し込む場所は getSamples() の「バックエンド挿入点」コメント。
-//  そのバックエンドは、ここに移植済みの TYOVRead / TYOVSeek / TYOVClose / TYOVTell
-//  をそのまま ov_callbacks として使える。
-// -----------------------------------------------------------------------------
+
 #include "TYOggVorbisDecoder.h"
 
 #include <cstdio>
@@ -49,8 +34,6 @@
 #include <string>
 
 #include "foundation/Log.h"
-
-namespace ty {
 
 namespace {
 
@@ -238,4 +221,3 @@ bool TYOggVorbisDecoder::getSamples(short** samplesPtr, int* frames, int* channe
     return false;
 }
 
-}  // namespace ty

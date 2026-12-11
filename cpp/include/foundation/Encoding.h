@@ -5,8 +5,7 @@
 //  NScripter の nscript.dat / .sar / .nsa は Shift_JIS で書かれているため、
 //  ファイル入出力の境界で本ヘッダの変換を使う。内部表現は常に UTF-8。
 // =============================================================================
-#ifndef TY_FOUNDATION_ENCODING_H
-#define TY_FOUNDATION_ENCODING_H
+#pragma once //TY_FOUNDATION_ENCODING_H
 
 #include <cstdint>
 #include <string>
@@ -15,7 +14,6 @@
 #include "foundation/Data.h"
 #include "foundation/Types.h"
 
-namespace ty {
 
 // -----------------------------------------------------------------------------
 // Shift_JIS <-> UTF-8
@@ -78,6 +76,3 @@ std::string decodeText(const Data& data, TextEncoding encoding = TextEncoding::A
 // 文字列を指定エンコーディングのバイト列にする
 Data encodeText(const std::string& utf8, TextEncoding encoding);
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_ENCODING_H

@@ -21,8 +21,6 @@
 #include <cstddef>
 #include <utility>
 
-namespace ty {
-
 // -----------------------------------------------------------------------------
 // MenuItem（原 NSMenuItem）
 // -----------------------------------------------------------------------------
@@ -128,4 +126,3 @@ Ptr<MenuItem> Menu::itemWithTitle(const std::string& title) const {
     return nullptr;
 }
 
-}  // namespace ty

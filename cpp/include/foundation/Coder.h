@@ -6,8 +6,7 @@
 //  位置ベース API を主に用意する。加えてキー付き API も提供する。
 //  実際のバイト列化は Plist/独自バイナリで行い、移植後は属性リスト形式で保存する。
 // =============================================================================
-#ifndef TY_FOUNDATION_CODER_H
-#define TY_FOUNDATION_CODER_H
+#pragma once //TY_FOUNDATION_CODER_H
 
 #include <cstring>
 #include <string>
@@ -15,8 +14,6 @@
 #include "foundation/Containers.h"
 #include "foundation/Data.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 class Coder {
 public:
@@ -121,6 +118,3 @@ private:
 bool writeCoderToFile(const DictionaryCoder& coder, const std::string& path);
 DictionaryCoder readCoderFromFile(const std::string& path);
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_CODER_H

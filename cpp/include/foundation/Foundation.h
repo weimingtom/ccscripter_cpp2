@@ -7,8 +7,7 @@
 //
 //  移植コードは原則これを 1 つインクルードすればよい。
 // =============================================================================
-#ifndef TY_FOUNDATION_H
-#define TY_FOUNDATION_H
+#pragma once //TY_FOUNDATION_H
 
 // --- 基本 -------------------------------------------------------------------
 #include "foundation/Types.h"
@@ -60,4 +59,3 @@
 #include "platform/Movie.h"
 #include "platform/Application.h"
 
-#endif  // TY_FOUNDATION_H

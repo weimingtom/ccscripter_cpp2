@@ -3,13 +3,10 @@
 //  NSLog / NSLog2 相当のログ出力。無頭（headless）実行でも観測できるよう
 //  標準エラー出力と任意のログシンクに書き出す。
 // =============================================================================
-#ifndef TY_FOUNDATION_LOG_H
-#define TY_FOUNDATION_LOG_H
+#pragma once //TY_FOUNDATION_LOG_H
 
 #include <functional>
 #include <string>
-
-namespace ty {
 
 // ログレベル（原コードには無いが、移植後の切り分け用に用意）
 enum class LogLevel { Debug, Info, Warning, Error };
@@ -28,7 +25,3 @@ bool isLogEnabled();
 // 出力する最小レベル（既定は Info。Debug は --verbose 時などに下げる）
 void setMinimumLogLevel(LogLevel level);
 LogLevel minimumLogLevel();
-
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_LOG_H

@@ -1,23 +1,38 @@
-// =============================================================================
-//  ty/TYQuakeEffectGenerater.cpp
-//  移植元：source/TYQuakeEffectGenerater.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  quake 効果（旧実装）。afterImage を余白ぶん（SHAKE_SIZE * times）広い
-//  unionImage の中央に置き、1 振動を 4 分割した時点に応じて切り出し位置を
-//  左右（または上下）へずらす。時間の管理はすべて ms 単位の整数。
+//  TYQuakeEffectGenerater.m
+//  Tukuyomi
 //
-//  原 TYEffectGenerater (TYQuakeExtension) カテゴリの -quakeFinished は
-//  C++ にカテゴリが無いため、本体 TYEffectGenerater の宣言に対して
-//  このファイルで定義する（ヘッダ TYQuakeEffectGenerater.h の指示）。
-// =============================================================================
+//  Created by toveta on Tue Dec 11 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYQuakeEffectGenerater.h"
 
 #include <chrono>
 
 #include "TYStageManager.h"
 
-namespace ty {
 namespace {
 
 // 原 #define SHAKE_SIZE 12
@@ -167,4 +182,3 @@ void TYEffectGenerater::quakeFinished() {
     }
 }
 
-}  // namespace ty

@@ -31,7 +31,6 @@
 #  include <windows.h>
 #endif
 
-namespace ty {
 namespace {
 
 // 読み出しの 1 回あたりのバイト数（原 -readDataOfLength: のチャンク読み）
@@ -227,4 +226,3 @@ Data FileHandle::readDataOffset(long long offset, size_t length) {
     return readDataOfLength(length);
 }
 
-}  // namespace ty

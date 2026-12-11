@@ -15,8 +15,7 @@
 //  Python 3.12.14 / codec "cp932" / 2 バイト 9604 件 /
 //  1 バイト 191 件 / Windows 拡張 無効
 // =============================================================================
-#ifndef TY_FOUNDATION_SJIS_TABLE_INC
-#define TY_FOUNDATION_SJIS_TABLE_INC
+#pragma once //TY_FOUNDATION_SJIS_TABLE_INC
 
 // 1 バイト / 2 バイト共通の (SJIS コード, Unicode コードポイント) 対
 struct SjisPair {
@@ -2470,4 +2469,3 @@ static const unsigned short kSjisSingle[256] = {
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-#endif  // TY_FOUNDATION_SJIS_TABLE_INC

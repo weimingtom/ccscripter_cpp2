@@ -1,13 +1,32 @@
-// =============================================================================
-//  ty/TYExtraButtonManager.cpp
-//  移植元：source/TYExtraButtonManager.m
 //
-//  ボタン／スプライトボタン／カスタム選択肢を扱うモード制御クラス。
-//  btnArray には TYButton（画像ボタン）、TYSpriteButton（スプライトボタン）、
-//  TYCselButton（カスタム選択肢）が混在する。
-//  原実装は respondsToSelector: / isMemberOfClass: で動的に判定していたため、
-//  移植後は dynamic_cast で判定する（cpp/include/ty/TYRespondRectManager.h 参照）。
-// =============================================================================
+//  TYExtraButtonManager.m
+//  Tukuyomi
+//
+//  Created by toveta on Tue Jun 18 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYExtraButtonManager.h"
 
 #include <string>
@@ -15,8 +34,6 @@
 #include "TYCellImage.h"
 #include "TYNScrSprite.h"
 #include "TYStageManager.h"
-
-namespace ty {
 
 namespace {
 
@@ -280,5 +297,3 @@ void TYCselButton::drawWithSelect(bool aBool) {
     strImage->changeCell(aBool ? 1 : 0);
     strImage->compositeToPoint(drawPoint, CompositingOperation::SourceOver);
 }
-
-}  // namespace ty

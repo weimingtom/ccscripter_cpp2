@@ -50,8 +50,6 @@
 #include <utility>
 #include <vector>
 
-namespace ty {
-
 // 原: 静的プラグイン機構の唯一のレジストリ（プロセス内で 1 個）。
 TYPluginRegistry& TYPluginRegistry::shared() {
     static TYPluginRegistry instance;
@@ -104,4 +102,3 @@ std::vector<std::string> TYPluginRegistry::pluginNames() const {
 // 原: なし（移植後の追加 API）。
 void TYPluginRegistry::removeAllPlugins() { factories_.clear(); }
 
-}  // namespace ty

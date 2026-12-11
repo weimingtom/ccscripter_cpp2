@@ -20,7 +20,6 @@
 
 #include "foundation/StringUtil.h"  // charCount / charAtIndex / byteOffsetOfChar / codepoints
 
-namespace ty {
 namespace {
 
 // スキャン時に読み飛ばす空白（CharacterSet::whitespaceAndNewlineCharacterSet と同じ）
@@ -258,4 +257,3 @@ std::string Scanner::remainingString() const {
     return charsFromIndex(string_, clampedCharLocation(string_, scanLocation_));
 }
 
-}  // namespace ty

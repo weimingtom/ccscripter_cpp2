@@ -22,8 +22,6 @@
 #include "foundation/FileManager.h"
 #include "foundation/Plist.h"
 
-namespace ty {
-
 // 原 +dictionaryWithContentsOfFile:
 // 読めない／辞書でない場合は空の辞書を返す（原実装の nil 相当）。
 Dictionary Dictionary::dictionaryWithContentsOfFile(const std::string& path) {
@@ -37,5 +35,3 @@ bool Dictionary::writeToFile(const std::string& path, bool atomically) const {
     const Data data(text.data(), text.size());
     return file::writeData(data, path, atomically);
 }
-
-}  // namespace ty

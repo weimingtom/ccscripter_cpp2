@@ -22,8 +22,6 @@
 #include "platform/Dialog.h"
 #include "platform/Platform.h"
 
-namespace ty {
-
 namespace {
 
 // 原 VSCREEN の既定画面サイズ（バックエンドが応答しない場合の保険）。
@@ -187,4 +185,3 @@ int Application::runModalForWindow(Ptr<Window> window) {
     return NSOKButton;
 }
 
-}  // namespace ty

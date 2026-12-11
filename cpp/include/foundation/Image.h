@@ -3,8 +3,7 @@
 //  NSImage 相当。内部に 1 枚の Bitmap を持ち、"現在の描画先"（lockFocus）へ
 //  自身を合成する Cocoa の描画セマンティクスを再現する。
 // =============================================================================
-#ifndef TY_FOUNDATION_IMAGE_H
-#define TY_FOUNDATION_IMAGE_H
+#pragma once //TY_FOUNDATION_IMAGE_H
 
 #include <string>
 
@@ -13,8 +12,6 @@
 #include "foundation/Data.h"
 #include "foundation/Object.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 class Image : public Object {
 public:
@@ -116,6 +113,3 @@ inline void fillRect(Rect rect) { graphics::fillRect(rect); }
 inline void eraseRect(Rect rect) { graphics::eraseRect(rect); }
 inline void setCurrentColor(const Color& color) { graphics::setCurrentColor(color); }
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_IMAGE_H

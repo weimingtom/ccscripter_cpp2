@@ -3,14 +3,11 @@
 //  NSObject 相当。移植コードの全クラスの基底。
 //  参照カウント（retain/release）は持たず、所有権は std::shared_ptr (Ptr<T>) で表す。
 // =============================================================================
-#ifndef TY_FOUNDATION_OBJECT_H
-#define TY_FOUNDATION_OBJECT_H
+#pragma once //TY_FOUNDATION_OBJECT_H
 
 #include <memory>
 #include <string>
 #include <utility>
-
-namespace ty {
 
 template <class T>
 using Ptr = std::shared_ptr<T>;
@@ -40,6 +37,3 @@ public:
     virtual bool isCommandReceiver() const { return false; }
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_OBJECT_H

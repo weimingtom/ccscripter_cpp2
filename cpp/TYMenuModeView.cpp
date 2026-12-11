@@ -1,27 +1,32 @@
-// =============================================================================
-//  src/TYMenuModeView.cpp
-//  移植元：source/TYMenuModeView.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  右クリックメニュー／セーブロードメニュー／Yes-No メニューの基底ビュー。
+//  TYMenuModeView.m
+//  Tukuyomi
 //
-//  移植メモ（トラッキングレクトのエミュレーション）：
-//    原実装は -addTrackingRect:owner:userData:assumeInside: でボタン矩形を
-//    登録し、AppKit が送出する -mouseEntered: / -mouseExited: の
-//    -trackingNumber からボタンを引いていた（btnDict はタグ→ボタンの表）。
-//    移植後の View にはトラッキングレクト API が無いため、
-//      ／ updatesTrackingRect() は「タグ番号 → ボタン」の表（btnDict）を作るだけ
-//      ／ ホバー判定は mouseMoved() でイベント位置を hitTest して行い、
-//        変化があったときに mouseEntered:/mouseExited: 相当の処理を呼ぶ
-//    という形で同じ観測結果（選択中のボタンだけセル 1）を作る。
-//    btnDict のキーは原実装と同じ「追跡番号の文字列」（"1"〜"n"）。
+//  Created by toveta on Thu Feb 06 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
 //
-//  Redistribution and use in source and binary forms, with or without
-//  modification, are permitted provided that the following conditions are met:
-//  1. Redistributions of source code must retain the above copyright notice.
-//  2. Redistributions in binary form must reproduce the above copyright notice.
-//  THIS SOFTWARE IS PROVIDED ``AS IS'' WITHOUT ANY WARRANTY.
-// =============================================================================
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYMenuModeView.h"
 
 #include <string>
@@ -29,8 +34,6 @@
 #include "TYControllButton.h"
 #include "TYKeyBind.h"
 #include "TYMainController.h"
-
-namespace ty {
 
 namespace {
 
@@ -432,4 +435,3 @@ void TYMenuModeView::endMode() {
     removeFromSuperview();
 }
 
-}  // namespace ty

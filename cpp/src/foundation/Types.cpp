@@ -6,8 +6,6 @@
 
 #include <cstdio>
 
-namespace ty {
-
 namespace {
 std::string formatDouble(double value) {
     char buffer[64];
@@ -28,5 +26,3 @@ std::string stringFromSize(const Size& s) {
 std::string stringFromRect(const Rect& r) {
     return "{" + stringFromPoint(r.origin) + ", " + stringFromSize(r.size) + "}";
 }
-
-}  // namespace ty

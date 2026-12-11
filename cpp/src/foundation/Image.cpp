@@ -14,8 +14,6 @@
 
 #include "foundation/ImageCodec.h"
 
-namespace ty {
-
 // -----------------------------------------------------------------------------
 // グローバル描画状態
 // -----------------------------------------------------------------------------
@@ -262,4 +260,3 @@ void Image::fillWithColor(const Color& color) {
     bitmap_->fillRect(Rect{Point{0.0, 0.0}, bitmap_->size()}, color, CompositingOperation::Copy);
 }
 
-}  // namespace ty

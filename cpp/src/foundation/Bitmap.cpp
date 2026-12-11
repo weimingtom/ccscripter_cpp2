@@ -19,8 +19,6 @@
 #include "foundation/ImageCodec.h"
 #include "foundation/Log.h"
 
-namespace ty {
-
 namespace {
 
 // 左下原点の y を内部行番号へ変換する
@@ -378,4 +376,3 @@ Ptr<Bitmap> Bitmap::copy() const {
     return result;
 }
 
-}  // namespace ty

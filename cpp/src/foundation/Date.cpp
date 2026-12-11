@@ -18,7 +18,6 @@
 #include <ctime>
 #include <string>
 
-namespace ty {
 namespace {
 
 // localtime に渡せる安全な範囲。distantPast()/distantFuture() は time_point の
@@ -188,4 +187,3 @@ void resetVirtualClock() {
     virtualClockOffset().store(0.0, std::memory_order_relaxed);
 }
 
-}  // namespace ty

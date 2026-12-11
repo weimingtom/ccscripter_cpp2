@@ -6,8 +6,7 @@
 //  [str substringWithRange:] を charsInRange(str, r) に置き換えること。
 //  （std::string::size() はバイト数なので文字数と一致しない）
 // =============================================================================
-#ifndef TY_FOUNDATION_STRINGUTIL_H
-#define TY_FOUNDATION_STRINGUTIL_H
+#pragma once //TY_FOUNDATION_STRINGUTIL_H
 
 #include <cstdarg>
 #include <ostream>
@@ -16,8 +15,6 @@
 
 #include "foundation/Types.h"
 #include "foundation/Value.h"
-
-namespace ty {
 
 // -----------------------------------------------------------------------------
 // 文字（コードポイント）単位の操作
@@ -144,6 +141,3 @@ std::ostream& operator<<(std::ostream& os, const Rect& v);
 bool equalsIgnoreCase(const std::string& a, const std::string& b);
 bool endsWithIgnoreCase(const std::string& s, const std::string& suffix);
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_STRINGUTIL_H

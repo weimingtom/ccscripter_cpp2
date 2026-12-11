@@ -1,27 +1,32 @@
-// =============================================================================
-//  src/TYScreenManager.cpp
-//  移植元：source/TYScreenManager.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
-//
-//  原実装は Carbon の CGDisplay API（CGDisplayAvailableModes /
-//  CGDisplaySwitchToMode）で画面モードを切り替えていた。移植後は
-//  platform 抽象（Application::mainScreenSize）に委譲し、
-//   ・「minWidth x minHeight 以上で最小のモードを選ぶ」という選択規則
-//   ・「切り替え前のモードを覚えておき、TYEndFullScreen で戻す」という状態管理
-//  はそのまま保持する。
-//
-//  既知の差異（docs/STATUS.md に記載）：
-//    移植後のプラットフォーム抽象は画面モードの列挙／切り替え API を持たないため、
-//    候補モードの一覧は「メインスクリーンの現在サイズ 1 件」として扱い、
-//    切り替えはログ出力のみ（実バックエンドが現れたら services() に
-//    display 用のフックを足してここから呼ぶ）。
-//
-//  Redistribution and use in source and binary forms, with or without
-//  modification, are permitted provided that the following conditions are met:
-//  1. Redistributions of source code must retain the above copyright notice.
-//  2. Redistributions in binary form must reproduce the above copyright notice.
-//  THIS SOFTWARE IS PROVIDED ``AS IS'' WITHOUT ANY WARRANTY.
-// =============================================================================
+/*
+ *  TYScreenManager.m
+ *  Tukuyomi
+ *
+ *  Created by toveta on Wed Mar 12 2003.
+ *  Copyright (c) 2003 toveta All rights reserved.
+ *
+ */
+ /*
+  * Redistribution and use in source and binary forms, with or without
+  * modification, are permitted provided that the following conditions
+  * are met:
+  * 1. Redistributions of source code must retain the above copyright
+  *    notice, this list of conditions and the following disclaimer.
+  * 2. Redistributions in binary form must reproduce the above copyright
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+  * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+  * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+  * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+  * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
 #include "TYScreenManager.h"
 
 #include <climits>
@@ -29,8 +34,6 @@
 
 #include "platform/Application.h"
 #include "platform/Platform.h"
-
-namespace ty {
 
 namespace {
 
@@ -143,4 +146,3 @@ void TYEndFullScreen() {
     displayModeState().originalSize = Size{0.0, 0.0};
 }
 
-}  // namespace ty

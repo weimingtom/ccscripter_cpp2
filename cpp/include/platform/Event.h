@@ -2,15 +2,12 @@
 //  ty/platform/Event.h
 //  NSEvent / NSCursor 相当。
 // =============================================================================
-#ifndef TY_PLATFORM_EVENT_H
-#define TY_PLATFORM_EVENT_H
+#pragma once //TY_PLATFORM_EVENT_H
 
 #include <string>
 
 #include "foundation/Object.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 // NSEventModifierFlags 相当（値は Cocoa に合わせる）
 enum ModifierFlags : unsigned int {
@@ -94,6 +91,3 @@ public:
     static bool isHidden();
 };
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_EVENT_H

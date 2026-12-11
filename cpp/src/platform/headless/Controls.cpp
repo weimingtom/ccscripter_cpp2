@@ -20,8 +20,6 @@
 
 #include "foundation/Image.h"
 
-namespace ty {
-
 namespace {
 
 // 点列の範囲計算用の小さなヘルパ（ファイル内に閉じる）
@@ -138,4 +136,3 @@ Rect BezierPath::bounds() const {
     return Rect{Point{minX, minY}, Size{maxX - minX, maxY - minY}};
 }
 
-}  // namespace ty

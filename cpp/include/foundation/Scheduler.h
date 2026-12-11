@@ -6,16 +6,13 @@
 //  移植後は performLater(this, delay, [this]{ method(); }) と書き、
 //  キャンセルは cancelPerformRequests(this) で行う。
 // =============================================================================
-#ifndef TY_FOUNDATION_SCHEDULER_H
-#define TY_FOUNDATION_SCHEDULER_H
+#pragma once //TY_FOUNDATION_SCHEDULER_H
 
 #include <cstdint>
 #include <functional>
 #include <string>
 
 #include "foundation/Object.h"
-
-namespace ty {
 
 using TimerToken = std::uint64_t;
 
@@ -62,6 +59,3 @@ void waitForDetachedThreads();
 // テスト用：時間を進めずにタイマーを発火させる
 void flushDueTimers();
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_SCHEDULER_H

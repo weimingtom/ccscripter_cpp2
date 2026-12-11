@@ -3,8 +3,7 @@
 //  NSData / NSMutableData 相当。内部は共有バッファ（コピー＝エイリアス）で、
 //  原コードの参照セマンティクスを保つ。
 // =============================================================================
-#ifndef TY_FOUNDATION_DATA_H
-#define TY_FOUNDATION_DATA_H
+#pragma once //TY_FOUNDATION_DATA_H
 
 #include <cstdint>
 #include <cstring>
@@ -13,8 +12,6 @@
 #include <vector>
 
 #include "foundation/Types.h"
-
-namespace ty {
 
 class Data {
 public:
@@ -127,6 +124,3 @@ private:
     std::shared_ptr<Buffer> body_;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_DATA_H

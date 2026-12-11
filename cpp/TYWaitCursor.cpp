@@ -1,18 +1,32 @@
-// =============================================================================
-//  ty/TYWaitCursor.cpp
-//  移植元：source/TYWaitCursor.m
 //
-//  クリック待ちカーソル／改頁待ちカーソル。
-//  カーソル画像は TYResourceServer から透過・アニメーション指定で取得し、
-//  アニメーション画像なら delegate（= TYStageManager）の compositeLayer 上に
-//  合成したものを targetView へ直接描画する。
+//  TYWaitCursor.m
+//  Tukuyomi
 //
-//  移植メモ：
-//    ・id delegate は実体が TYStageManager。ヘッダでは Object* のため、
-//      .cpp 側で static_cast<TYStageManager*> する（cpp/include/ty/TYWaitCursor.h 参照）。
-//    ・原 -clear の [ targetView setImage: ] は View に該当 API が無いため、
-//      ビューの裏画面（backingImage）へ合成する形に置き換える。
-// =============================================================================
+//  Created by toveta on Sat Mar 09 2002.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYWaitCursor.h"
 
 #include <string>
@@ -20,8 +34,6 @@
 #include "TYCellImage.h"
 #include "TYResourceServer.h"
 #include "TYStageManager.h"
-
-namespace ty {
 
 namespace {
 
@@ -220,4 +232,3 @@ bool TYWaitCursor::decodeWithCoder(Coder& coder) {
     return true;
 }
 
-}  // namespace ty

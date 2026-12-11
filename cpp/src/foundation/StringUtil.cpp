@@ -21,7 +21,6 @@
 #include <string>
 #include <vector>
 
-namespace ty {
 namespace {
 
 constexpr char32_t kReplacementChar = 0xFFFD;
@@ -782,4 +781,3 @@ bool endsWithIgnoreCase(const std::string& s, const std::string& suffix) {
     return equalsIgnoreCase(s.substr(s.size() - suffix.size()), suffix);
 }
 
-}  // namespace ty

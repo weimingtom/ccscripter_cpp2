@@ -1,18 +1,32 @@
-// =============================================================================
-//  ty/TYEffectGenerater.cpp
-//  移植元：source/TYEffectGenerater.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  エフェクト効果をかけたイメージを作成するオブジェクトのクラスクラスター。
-//  原実装は -initWithBeforeImage:afterImage:effect: の中で def.type を見て
-//  alloc するサブクラスを決めていた（クラスクラスタ）。C++ のコンストラクタは
-//  別の型のオブジェクトを返せないため、同じディスパッチを静的ファクトリ
-//  createWithBeforeImage() / createWithImage() に移した。
+//  TYEffectGenerater.m
+//  Tukuyomi
 //
-//  タイマは原 -performSelector:withObject:afterDelay: を ty::performLater() で
-//  置き換える。this を owner にして登録するので、デストラクタで
-//  ty::cancelPerformRequests(this) を呼べば破棄後の発火を確実に止められる。
-// =============================================================================
+//  Created by toveta on Sun Nov 11 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYEffectGenerater.h"
 
 #include "TYCartainEffectGenerater.h"
@@ -24,8 +38,6 @@
 #include "TYQuakeEffectGenerater.h"
 #include "TYScrollEffectGenerater.h"
 #include "TYShutterEffectGenerater.h"
-
-namespace ty {
 
 TYEffectGenerater::TYEffectGenerater() = default;
 
@@ -156,5 +168,3 @@ void TYEffectGenerater::effectFinished() {
 // 原 -(void)drawEffect（サブクラスで上書きされない場合の既定動作）
 //   何も描かずに終了を通知する。
 void TYEffectGenerater::drawEffect() { effectFinished(); }
-
-}  // namespace ty

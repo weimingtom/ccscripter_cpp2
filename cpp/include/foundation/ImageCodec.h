@@ -3,8 +3,7 @@
 //  画像ファイル⇔ Bitmap の変換。NScripter の主形式は BMP のため BMP は内蔵。
 //  PNG/JPEG などは registerDecoder() でバックエンドから追加する。
 // =============================================================================
-#ifndef TY_FOUNDATION_IMAGECODEC_H
-#define TY_FOUNDATION_IMAGECODEC_H
+#pragma once //TY_FOUNDATION_IMAGECODEC_H
 
 #include <functional>
 #include <string>
@@ -13,8 +12,6 @@
 #include "foundation/Bitmap.h"
 #include "foundation/Data.h"
 #include "foundation/Object.h"
-
-namespace ty {
 
 class ImageCodec {
 public:
@@ -38,7 +35,3 @@ public:
 private:
     static Ptr<Bitmap> decodeBMP(const Data& data);
 };
-
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_IMAGECODEC_H

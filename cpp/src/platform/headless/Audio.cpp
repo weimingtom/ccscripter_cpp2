@@ -18,8 +18,6 @@
 
 #include "platform/Audio.h"
 
-namespace ty {
-
 namespace {
 
 // NSSound の代わりに状態だけを保持する無頭プレイヤー。
@@ -104,4 +102,3 @@ Ptr<AudioPlayer> makeNullAudioPlayer() {
     return make<NullAudioPlayer>();
 }
 
-}  // namespace ty

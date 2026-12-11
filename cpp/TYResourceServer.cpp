@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYResourceServer.cpp
-//  移植元：source/TYResourceServer.m
 //
 //  TYResourceServer.m
 //  Tukuyomi
 //
 //  Created by toveta on Thu Jun 14 2001.
 //  Copyright (c) 2001 toveta. All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -18,39 +15,19 @@
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
  *
- * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
- * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-// -----------------------------------------------------------------------------
-//  移植メモ
-//
-//  * 原 -init は「アーカイバ配列（NSMutableArray）を用意し、effectPatternDict を
-//    作り、defaultTransmode = DEFAULT_TRANSMODE を設定し、みずいろ DVD 版用に
-//    NBZ サウンドプレスプラグインを先読みする」だけだった。
-//    移植ヘッダにはコンストラクタが宣言されていない（TYResourceServer は
-//    Object を継承するだけの既定コンストラクタで生成される）ため、
-//    唯一の生成経路である sharedServer() の中で同じ初期化を行う
-//    （ヘッダ未変更。docs/SHIM_REQUESTS.md 行きの差分として報告）。
-//    メンバはどれも値ハンドル（std::vector / Dictionary / std::map / std::string）
-//    なので、既定コンストラクタのままで未初期化状態にはならない。
-//  * 原 NSString* を返すメソッドの nil は空文字列で、NSData* の nil は空の Data で、
-//    NSImage* / NSBitmapImageRep* の nil は空の Ptr で表す。
-//  * 原 -getBitmap: の「NSData なら NSBitmapImageRep を作る」分岐は、
-//    移植後は ImageCodec::decode() に一本化した（NSA の SPB 圧縮 BMP も
-//    BG-LZSS/NBZ も、アーカイバが返すのは画像 *バイト列* のため）。
-//  * スレッドセーフは原実装と同じく保証しない（単一スレッド前提）が、
-//    見つからないデータ・壊れたタグで落ちないようにはしてある。
-// -----------------------------------------------------------------------------
-#include "TYResourceServer.h"
 
+#include "TYResourceServer.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -75,8 +52,6 @@
 #include "foundation/Log.h"
 #include "foundation/Scheduler.h"
 #include "foundation/StringUtil.h"
-
-namespace ty {
 
 namespace {
 
@@ -715,5 +690,3 @@ void TYResourceServer::executeBundle(const std::string& pathAndArg) {
 
     plugin->execPlugin(TYCCSProxy::proxy(), argStr);
 }
-
-}  // namespace ty

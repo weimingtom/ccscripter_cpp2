@@ -1,33 +1,36 @@
-// =============================================================================
-//  src/TYLookbackLayer.cpp
-//  移植元：source/TYLookbackLayer.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  回想（lookback）1 ページ分のレイヤー。TYNovelLayer を継承し、
-//  「文字列の配列」から作られる点だけが本編レイヤーと異なる。
+//  TYLookbackLayer.m
+//  Tukuyomi
 //
-//  移植メモ：
-//    原実装は -recache で共用の NSImage（lookBackBuffer）を作り直し、
-//    -forwardInvocation: でその NSImage へ描画メッセージを転送していた。
-//    移植後は TYNovelLayer（＝Image 派生）の自分のビットマップが
-//    そのバッファの役割を果たすため、専用の recache は持たない
-//    （原 TYLookbackView でも recache 呼び出しはコメントアウトされていた）。
-//    ページの描画は TYLookbackView::drawRect が drawImage() を呼び、
-//    基底の drawImage が「回想レイヤー」を判別して nowRow/nowColumn を
-//    更新しない経路を通る（TYNovelLayer.cpp 参照）。
+//  Created by toveta on Thu Mar 06 2003.
+//  Copyright (c) 2003 toveta All rights reserved.
 //
-//  Redistribution and use in source and binary forms, with or without
-//  modification, are permitted provided that the following conditions are met:
-//  1. Redistributions of source code must retain the above copyright notice.
-//  2. Redistributions in binary form must reproduce the above copyright notice.
-//  THIS SOFTWARE IS PROVIDED ``AS IS'' WITHOUT ANY WARRANTY.
-// =============================================================================
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYLookbackLayer.h"
 
 #include <string>
 #include <vector>
-
-namespace ty {
 
 // 原 -(id)initWithStrings:(NSArray*)aArray voices:(NSArray*)vArray
 TYLookbackLayer::TYLookbackLayer(const Array& aArray, const Array& vArray) : TYNovelLayer() {
@@ -78,5 +81,3 @@ void TYLookbackLayer::setAttribute(const Dictionary& aDict) {
     // （原実装でも needRefresh は初期化直後の YES のまま）
     needRefresh = true;
 }
-
-}  // namespace ty

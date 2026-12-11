@@ -1,18 +1,32 @@
-// =============================================================================
-//  ty/TYEnviroment.cpp
-//  移植元：source/TYEnviroment.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  パッケージ内の定義ファイル（Settings.plist）と、アプリのディレクトリ内の
-//  環境設定保存ファイル（envdata.plist）を読み書きするクラス。
+//  TYEnviroment.m
+//  Tukuyomi
 //
-//  原実装は +initialize で 2 つの辞書を static 変数に読み込んでいた。
-//  移植後も同じ構成（ファイルスコープの static）だが、+initialize に
-//  相当する処理は最初のアクセス時に遅延実行する（ensureInitialized）。
+//  Created by toveta on Thu Jan 17 2002.
+//  Copyright (c) 2001 toveta All rights reserved.
 //
-//  原 getNScrRootDirectory() はアプリケーションバンドルのディレクトリだったので、
-//  移植後は ty::file::applicationDirectory() を使う。
-// =============================================================================
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYEnviroment.h"
 
 #include <string>
@@ -20,8 +34,6 @@
 #include "foundation/FileManager.h"
 #include "foundation/Plist.h"
 #include "foundation/StringUtil.h"
-
-namespace ty {
 
 // 原 NSString* const TYFooEnviroment=@"..."; の定義（文字列値は原文どおり）
 const std::string TYFontNameEnviroment = "DefaultFontName";
@@ -156,5 +168,3 @@ void TYEnviroment::save() {
 
     writePlistFile(Value(sUserDict), userDataPath());
 }
-
-}  // namespace ty

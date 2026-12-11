@@ -22,8 +22,6 @@
 #include "foundation/Log.h"
 #include "platform/Application.h"
 
-namespace ty {
-
 namespace {
 
 // カーソル非表示状態（プロセス全体で 1 個）。
@@ -143,4 +141,3 @@ void Cursor::setHiddenUntilMouseMoves(bool hidden) {
 
 bool Cursor::isHidden() { return gCursorHidden.load(); }
 
-}  // namespace ty

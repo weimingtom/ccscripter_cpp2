@@ -7,8 +7,7 @@
 //    内部バッファの先頭行が画面最下行（y == height-1）に対応する。
 //    BMP の走査順（ボトムアップ）とも一致する。
 // =============================================================================
-#ifndef TY_FOUNDATION_BITMAP_H
-#define TY_FOUNDATION_BITMAP_H
+#pragma once //TY_FOUNDATION_BITMAP_H
 
 #include <cstdint>
 #include <memory>
@@ -18,8 +17,6 @@
 #include "foundation/Data.h"
 #include "foundation/Object.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 // NSCompositingOperation 相当
 enum class CompositingOperation {
@@ -112,6 +109,3 @@ private:
     Pixels pixels_;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_BITMAP_H

@@ -5,8 +5,7 @@
 //  原エンジンは「1 文字ずつ座標を計算して描画する」方式（NScripter の文字グリッド）
 //  なので、LayoutManager も文字＝グリフの 1:1 対応で実装する。
 // =============================================================================
-#ifndef TY_FOUNDATION_TEXTLAYOUT_H
-#define TY_FOUNDATION_TEXTLAYOUT_H
+#pragma once //TY_FOUNDATION_TEXTLAYOUT_H
 
 #include <string>
 #include <vector>
@@ -16,8 +15,6 @@
 #include "foundation/Font.h"
 #include "foundation/Object.h"
 #include "foundation/Types.h"
-
-namespace ty {
 
 // NSFontAttributeName 等に相当する属性キー（文字列として残しておく）
 extern const std::string NSFontAttributeName;
@@ -151,6 +148,3 @@ private:
     TextAttributes defaultAttributes_;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_TEXTLAYOUT_H

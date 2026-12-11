@@ -18,8 +18,6 @@
 #include "foundation/Image.h"
 #include "foundation/StringUtil.h"
 
-namespace ty {
-
 // 原 NSFontAttributeName 等に相当するキー
 const std::string NSFontAttributeName = "NSFont";
 const std::string NSForegroundColorAttributeName = "NSColor";
@@ -279,5 +277,3 @@ Rect LayoutManager::boundingRectForGlyphRange(Range glyphRange, Point atPoint) c
     return Rect{Point{atPoint.x, atPoint.y - attributes.font.descent()},
                 Size{total, attributes.font.lineHeight()}};
 }
-
-}  // namespace ty

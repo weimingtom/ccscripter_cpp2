@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYSoundController.cpp
-//  移植元：source/TYSoundController.m
 //
 //  TYSoundController.m
 //  Tukuyomi
 //
 //  Created by toveta on Sun Oct 07 2001.
 //  Copyright (c) 2001 toveta. All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -18,39 +15,18 @@
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
  *
- * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
- * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-// -----------------------------------------------------------------------------
-//  移植メモ
-//
-//  * 原実装は NSSound を 1 つ保持し、WAVE を TYWave2Aiff で音量スケーリングしつつ
-//    AIFF へ変換してから -initWithData: していた。移植後は
-//      「データを保持する NSSound 相当（SoundDataPlayer）」
-//    を AudioPlayer（ty/platform/Audio.h）の実装として用意し、実際の発音だけを
-//    バックエンドへ委譲する。これで音量・ループ・再生状態の管理は元実装のまま。
-//
-//  * 原実装は NSDistributedNotificationCenter で TYSoundStartNotification /
-//    TYSoundFinishNotification を投げていた。移植後は
-//    NotificationCenter::distributedCenter()（プロセス内）へ送る。
-//    （移植ガイド §11-6：分散通知はプロセス内通知に退化する）
-//
-//  * ダイレクトウェーブのチャンネル管理（DIRECT_WAVE_MAX = 51、
-//    DIRECT_WAVE_REPLAY = 50、usingDirectWaveCannelSet）は元実装では
-//    TYMainController::playWaveChannel:path:loop: が持っていた。このクラスは
-//    「1 チャンネル分の音」（原 TYSoundController）であり、チャンネル表は
-//    TYMainController 側の責務のままである。
-//
-//  * 音声バックエンドの差し替え点は createAudioPlayerBackend()。
-// -----------------------------------------------------------------------------
+
 #include "TYSoundController.h"
 
 #include <string>
@@ -61,8 +37,6 @@
 #include "foundation/Log.h"
 #include "foundation/Notification.h"
 #include "platform/Audio.h"
-
-namespace ty {
 
 // 原 NSString* const TYSoundStartNotification / TYSoundFinishNotification
 const std::string TYSoundStartNotification = "TYSoundStartNotification";
@@ -331,5 +305,3 @@ void TYSoundController::soundDidFinishPlaying(AudioPlayer* sound, bool aBool) {
         }
     }
 }
-
-}  // namespace ty

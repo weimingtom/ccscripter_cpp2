@@ -3,14 +3,11 @@
 //  NSScanner 相当。引数解析・数値読み取りに使う。
 //  文字インデックス（バイトではない）でスキャン位置を持つ。
 // =============================================================================
-#ifndef TY_FOUNDATION_SCANNER_H
-#define TY_FOUNDATION_SCANNER_H
+#pragma once //TY_FOUNDATION_SCANNER_H
 
 #include <string>
 
 #include "foundation/CharacterSet.h"
-
-namespace ty {
 
 class Scanner {
 public:
@@ -46,6 +43,3 @@ private:
     int scanLocation_ = 0;
 };
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_SCANNER_H

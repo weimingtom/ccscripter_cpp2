@@ -15,8 +15,6 @@
 #include "foundation/Data.h"
 #include "foundation/FileManager.h"
 
-namespace ty {
-
 // 原 +dataWithContentsOfFile:
 //  読み込みに失敗した場合（存在しない／開けない）は「未設定の Data」を返す。
 //  原コードの nil 判定（if (!data) ...）は isNone() で置き換えられる。
@@ -32,5 +30,3 @@ Data Data::withContentsOfFile(const std::string& path) {
 bool Data::writeToFile(const std::string& path, bool atomically) const {
     return file::writeData(*this, path, atomically);
 }
-
-}  // namespace ty

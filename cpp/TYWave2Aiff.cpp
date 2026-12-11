@@ -1,13 +1,10 @@
-// =============================================================================
-//  ty/TYWave2Aiff.cpp
-//  移植元：source/TYWave2Aiff.m
 //
 //  TYWave2Aiff.m
 //  Tukuyomi
 //
 //  Created by toveta on Sun Aug 25 2002.
 //  Copyright (c) 2002 toveta All rights reserved.
-// =============================================================================
+//
 /*
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -18,39 +15,18 @@
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
  *
- * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
- * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
- * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
  * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
  * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
- * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
- * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-// -----------------------------------------------------------------------------
-//  移植メモ
-//
-//  * このユニットは完全に可搬な「WAVE → AIFF 変換 + 音量スケーリング」処理で、
-//    元の算術（サンプル範囲・16bit PCM 処理・11.025kHz の 2 倍補間）をそのまま保つ。
-//
-//  * 元コードは *(unsigned short*)ptr のような非アラインメントな読み書きを直接
-//    行っていた。移植後は明示的なバイト操作ヘルパに置き換える（同じ値になる）。
-//
-//  * 元コードのサンプル書き込みは「ホストオーダー」だった（`*(short*)cnvptr = ...`）。
-//    原著者はビッグエンディアンの PowerPC Mac を対象にしていたため、それは AIFF の
-//    ビッグエンディアンと一致していた。移植後はプラットフォーム非依存にするため、
-//    AIFF の規定どおり **明示的にビッグエンディアン** で書く（8bit 経路が使っていた
-//    NSSwapHostShortToBig と同じ結果）。
-//
-//  * 元コードは Ogg / 非 PCM を外部バンドル（OggDecoder.bundle / WaveExtra.bundle）に
-//    デコードさせていた。移植後はプラグイン機構が無いため、組み込みの
-//    TYOggVorbisDecoder / TYLIBSNDFileDecorder に同じプロトコル（TYWaveDecorder）で
-//    問い合わせる。どちらもバックエンド未接続の現状では false を返すので、元実装で
-//    「プラグインが見つからない」場合と同じく sourceData をそのまま返す。
-// -----------------------------------------------------------------------------
 #include "TYWave2Aiff.h"
 
 #include <cstdint>
@@ -60,8 +36,6 @@
 #include "TYLIBSNDFileDecorder.h"
 #include "TYOggVorbisDecoder.h"
 #include "foundation/Log.h"
-
-namespace ty {
 
 namespace {
 
@@ -682,4 +656,3 @@ Data TYVerifyAiff(const Data& data) {
     return data;
 }
 
-}  // namespace ty

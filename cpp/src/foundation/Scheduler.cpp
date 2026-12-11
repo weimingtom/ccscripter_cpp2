@@ -36,7 +36,6 @@
 #include "foundation/Date.h"
 #include "foundation/Log.h"
 
-namespace ty {
 namespace {
 
 // 一度のバッチで実行する上限。アクションが「締切 0 のタイマ」を登録し続ける
@@ -416,4 +415,3 @@ void waitForDetachedThreads() {
     }
 }
 
-}  // namespace ty

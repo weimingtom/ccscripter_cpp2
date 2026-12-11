@@ -3,16 +3,13 @@
 //  NSSound / QuickTime / libsndfile 相当の音声再生インターフェース。
 //  デコード（WAVE/AIFF/Ogg）は移植コード側、再生はバックエンド側の責務。
 // =============================================================================
-#ifndef TY_PLATFORM_AUDIO_H
-#define TY_PLATFORM_AUDIO_H
+#pragma once //TY_PLATFORM_AUDIO_H
 
 #include <functional>
 #include <string>
 
 #include "foundation/Data.h"
 #include "foundation/Object.h"
-
-namespace ty {
 
 class AudioPlayer : public Object {
 public:
@@ -44,7 +41,3 @@ protected:
 
 // 無頭実装（再生はせず状態のみ保持。テストで検証可能）
 Ptr<AudioPlayer> makeNullAudioPlayer();
-
-}  // namespace ty
-
-#endif  // TY_PLATFORM_AUDIO_H

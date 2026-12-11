@@ -1,24 +1,32 @@
-// =============================================================================
-//  ty/TYStageManager.cpp
-//  移植元：source/TYStageManager.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  オフスクリーンバッファの変更を行うクラス。テキスト表示中の制御も兼ねてる。
+//  TYStageManager.m
+//  Tukuyomi
 //
-//  移植方針（docs/PORTING_GUIDE.md）：
-//   * 座標系は原実装（Cocoa 左下原点）のまま。Image/Bitmap も左下原点なので
-//     矩形・点の計算は原文のまま移せる。
-//   * [img lockFocus] … [img unlockFocus] → img->lockFocus()/unlockFocus()。
-//     現在の描画先（graphics::currentTarget）へ合成するセマンティクスも同じ。
-//   * [self performSelector:@selector(x) withObject:nil afterDelay:t]
-//     → performLater(this, t, [this]{ x(); })
-//     [NSObject cancelPreviousPerformRequestsWithTarget:self]
-//     → cancelPerformRequests(this)
-//   * 文字描画は NSTextStorage/NSLayoutManager → TextStorage/LayoutManager。
-//   * セーブデータは原実装と同じく NSCoding オブジェクト（DictionaryCoder で
-//     辞書化）として保存する。テキストレイヤーは画素ではなくテキストを保存する
-//     （理由は encodeCodedLayer のコメントを参照）。
-// =============================================================================
+//  Created by toveta on Sun Aug 19 2001.
+//  Copyright (c) 2001 toveta. All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYStageManager.h"
 
 #include <algorithm>
@@ -50,8 +58,6 @@
 #include "TYStandingChar.h"
 #include "TYStringImage.h"
 #include "TYWaitCursor.h"
-
-namespace ty {
 
 // 原：int VSCREEN_WIDTH=640; int VSCREEN_HEIGHT=480;
 // 画面モードにより 640x480 / 800x600 が入る（setModeSVGA）。
@@ -3630,4 +3636,3 @@ bool TYStageManager::isPossibleEnterSystemMode() {
     }
 }
 
-}  // namespace ty

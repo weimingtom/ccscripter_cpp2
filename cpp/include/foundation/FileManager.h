@@ -2,15 +2,13 @@
 //  ty/foundation/FileManager.h
 //  NSFileManager 相当の自由関数群。
 // =============================================================================
-#ifndef TY_FOUNDATION_FILEMANAGER_H
-#define TY_FOUNDATION_FILEMANAGER_H
+#pragma once //TY_FOUNDATION_FILEMANAGER_H
 
 #include <string>
 #include <vector>
 
 #include "foundation/Data.h"
 
-namespace ty {
 namespace file {
 
 bool exists(const std::string& path);
@@ -66,6 +64,4 @@ bool writeString(const std::string& text, const std::string& path);
 std::string readString(const std::string& path);
 
 }  // namespace file
-}  // namespace ty
 
-#endif  // TY_FOUNDATION_FILEMANAGER_H

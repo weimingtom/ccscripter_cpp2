@@ -3,8 +3,7 @@
 //  NSApplication / NSApp 相当。無頭バックエンドではイベントループを
 //  スケジューラ駆動で回す（スクリプトの時間待ち・アニメーションが動作する）。
 // =============================================================================
-#ifndef TY_PLATFORM_APPLICATION_H
-#define TY_PLATFORM_APPLICATION_H
+#pragma once //TY_PLATFORM_APPLICATION_H
 
 #include <string>
 #include <vector>
@@ -13,8 +12,6 @@
 #include "foundation/Types.h"
 #include "platform/Menu.h"
 #include "platform/Window.h"
-
-namespace ty {
 
 class Application : public Object {
 public:
@@ -79,6 +76,3 @@ private:
 // 原 NSBeep
 void beep();
 
-}  // namespace ty
-
-#endif  // TY_PLATFORM_APPLICATION_H

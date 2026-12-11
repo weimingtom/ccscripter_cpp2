@@ -3,13 +3,10 @@
 //  NSException 相当。原コードの [NSException raise:@"NAME" format:@"..."] を
 //  ty::raise(name, reason) に置き換える。
 // =============================================================================
-#ifndef TY_FOUNDATION_EXCEPTION_H
-#define TY_FOUNDATION_EXCEPTION_H
+#pragma once //TY_FOUNDATION_EXCEPTION_H
 
 #include <stdexcept>
 #include <string>
-
-namespace ty {
 
 class Exception : public std::runtime_error {
 public:
@@ -52,6 +49,3 @@ extern const char* const TYNSCRInvalidContextException;
 extern const char* const TYNSRangeException;
 extern const char* const TYNSInvalidArgumentException;
 
-}  // namespace ty
-
-#endif  // TY_FOUNDATION_EXCEPTION_H

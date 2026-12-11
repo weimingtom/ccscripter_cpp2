@@ -18,8 +18,6 @@
 
 #include "foundation/StringUtil.h"
 
-namespace ty {
-
 // -----------------------------------------------------------------------------
 //  変換表（tools/gen_sjis_table.py の生成物）
 //  .inc 自体がインクルードガードを持つので、ここで一度だけ取り込む。
@@ -558,4 +556,3 @@ Data encodeText(const std::string& utf8, TextEncoding encoding) {
     return Data(utf8.data(), utf8.size());
 }
 
-}  // namespace ty

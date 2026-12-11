@@ -1,22 +1,33 @@
-// =============================================================================
-//  ty/TYSaveDataCoding.cpp
-//  移植元：source/TYSaveDataCoding.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  セーブデータのキー定数の定義。原ファイルの
-//      NSString* const TYFooSaveData = @"TYFooSaveData";
-//  を
-//      const std::string TYFooSaveData = "TYFooSaveData";
-//  に置き換えただけ。文字列値は原ファイルと完全に同一
-//  （"TYEraseTextWindowSavedata" の語尾が小文字 "data" なのも原文どおり）。
+//  TYSaveDataCoding.m
+//  Tukuyomi
 //
-//  併せてヘッダには SaveDataDictionary（原実装の「NSDictionary をそのまま
-//  受け渡す」を Object* で運ぶための薄いラッパー）が宣言されているが、
-//  その実装は cpp/src/SaveDataDictionary.cpp にある（本ファイルでは定義しない）。
-// =============================================================================
-#include "TYSaveDataCoding.h"
+//  Created by toveta on Tue Dec 25 2001.
+//  Copyright (c) 2001 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY toveta ``AS IS'' AND ANY EXPRESS OR
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ * IN NO EVENT SHALL toveta OR CONTRIBUTORS BE LIABLE FOR ANY
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+    * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
 
-namespace ty {
+#include "TYSaveDataCoding.h"
 
 const std::string TYDataTypeSaveData = "TYDataTypeSaveData";
 const std::string TYVersionSaveData = "TYVersionSaveData";
@@ -61,5 +72,3 @@ const std::string TYIspageSaveData = "TYIspageSaveData";
 const std::string TYCustomSelectInfoSaveData = "TYCustomSelectInfoSaveData";
 // from ver2.5
 const std::string TYLookbackBufferSaveData = "TYLookbackBufferSaveData";
-
-}  // namespace ty

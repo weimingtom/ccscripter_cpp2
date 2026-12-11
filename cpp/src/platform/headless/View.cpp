@@ -26,8 +26,6 @@
 
 #include "foundation/Image.h"
 
-namespace ty {
-
 namespace {
 
 // lockFocus / unlockFocus の対応関係を守るための深さカウンタ。
@@ -442,4 +440,3 @@ void View::directDrawImage(Ptr<Image> image, Rect inRect, Rect fromRect) {
     setNeedsDisplayInRect(inRect);
 }
 
-}  // namespace ty

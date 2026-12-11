@@ -20,9 +20,6 @@
 //  含めなくてもビルドは通るが、実装の所在を明示するために
 //  ContainersIO.cpp からインクルードしている。
 // =============================================================================
-#ifndef TY_FOUNDATION_CONTAINERSIO_H
-#define TY_FOUNDATION_CONTAINERSIO_H
+#pragma once //TY_FOUNDATION_CONTAINERSIO_H
 
 // 宣言は ty/foundation/Containers.h にある（本ヘッダは意図的に空）。
-
-#endif  // TY_FOUNDATION_CONTAINERSIO_H

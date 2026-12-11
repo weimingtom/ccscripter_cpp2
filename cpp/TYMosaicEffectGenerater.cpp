@@ -1,19 +1,32 @@
-// =============================================================================
-//  ty/TYMosaicEffectGenerater.cpp
-//  移植元：source/TYMosaicEffectGenerater.m
-//  著作権表示は cpp/COPYRIGHT.txt を参照。
 //
-//  モザイクアウト／モザイクイン（TYEffectMosaicOut / TYEffectMosaicIn）。
-//  時計ではなく位相（phase 0..PHASE_NUM）で進む。ブロックサイズは
-//  blockSizeTable で与えられ、ブロック内の平均色で塗りつぶす。
-//      for h, w を blockSize 刻みで走査
-//          total = ブロック内の RGB 合計
-//          total /= (blockSize * blockSize)
-//          ブロック内を total で塗る
-//  原実装は画面サイズ固定のバッファを前提にしていたので、移植後は
-//  ブロックを画像内へクリップし、実際に覆った面積で割る（画像が仮想画面より
-//  小さいときの範囲外読み書きを避けるため。画面サイズなら原式と一致する）。
-// =============================================================================
+//  TYMosaicEffectGenerater.m
+//  Tukuyomi
+//
+//  Created by toveta on Wed Nov 06 2002.
+//  Copyright (c) 2002 toveta All rights reserved.
+//
+/*
+ * Redistribution and use in source and binary forms, with or without
+ * modification, are permitted provided that the following conditions
+ * are met:
+ * 1. Redistributions of source code must retain the above copyright
+ *    notice, this list of conditions and the following disclaimer.
+ * 2. Redistributions in binary form must reproduce the above copyright
+ *    notice, this list of conditions and the following disclaimer in the
+ *    documentation and/or other materials provided with the distribution.
+ *
+ * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR 
+ * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. 
+ * IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE FOR ANY 
+ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND 
+ * &ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF 
+ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+
 #include "TYMosaicEffectGenerater.h"
 
 #include <algorithm>
@@ -21,7 +34,6 @@
 #include "TYImageUtil.h"
 #include "TYStageManager.h"
 
-namespace ty {
 namespace {
 
 // 原 #define PHASE_NUM 6
@@ -169,5 +181,3 @@ void TYMosaicEffectGenerater::drawEffect() {
 
     changeEffectionImage(nowImage.get());
 }
-
-}  // namespace ty

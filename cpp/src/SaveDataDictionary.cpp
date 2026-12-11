@@ -6,8 +6,6 @@
 // =============================================================================
 #include "TYSaveDataCoding.h"
 
-namespace ty {
-
 // Object* から辞書を取り出す（型が違えば空辞書）
 Dictionary SaveDataDictionary::dictionaryOf(Object* object) {
     if (auto* carrier = dynamic_cast<SaveDataDictionary*>(object)) {
@@ -23,5 +21,3 @@ Value SaveDataDictionary::valueOf(const Dictionary& dict) { return Value(dict); 
 Dictionary SaveDataDictionary::dictionaryOfValue(const Value& value) {
     return value.isDict() ? value.dictValue() : Dictionary();
 }
-
-}  // namespace ty

@@ -13,7 +13,6 @@
 
 #include "foundation/StringUtil.h"  // ty::codepoints()
 
-namespace ty {
 namespace {
 
 // 集合に [from, to] を追加する（from > to のときは入れ替える）
@@ -162,4 +161,3 @@ void CharacterSet::invert() {
     chars_.swap(flipped);
 }
 
-}  // namespace ty
