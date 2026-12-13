@@ -141,13 +141,15 @@ protected:
     Rect textWindowRect_;
     //NSPoint textWindowPoint;
     //NSSize textWindowSize;
-    
+
+public:
     enum TYTPStatus { // テキスト表示状態時のステータス
         TYTPOff,
         TYTPPrinting,
         TYTPClickWait,
         TYTPTimeWait,
     }; TYTPStatus tpStatus = TYTPOff;
+protected:
     bool waitNewPage = false;      // 改頁待ちフラグ
     bool forceClickWait = false;   // 強制クリック待ちフラグ
     bool forceWaitNewPage = false;  // 強制改ページ待ちフラグ
@@ -307,18 +309,19 @@ public:
 //#define VSCREEN_WIDTH 640
 //#define VSCREEN_HEIGHT 480
 
-extern int VSCREEN_WIDTH;
-extern int VSCREEN_HEIGHT;
-inline constexpr char LD_LOCATE_LEFT[] = "l";
-inline constexpr char LD_LOCATE_CENTER[] = "c";
-inline constexpr char LD_LOCATE_RIGHT[] = "r";
-inline constexpr char CL_LOCATE_ALL[] = "a";
-inline constexpr int WINDOW_EFFECT_NO = -2;
-inline constexpr int SHADOW_TICKNESS = 1;
-inline constexpr int SPRITE_MAX = 255;
-inline constexpr char DEFAULT_TEXTWINDOW[] = "#999999";
-inline constexpr int CSEL_SPRITE_NO = 500;
-extern const std::string CSEL_LABEL;
+//extern int VSCREEN_WIDTH;
+//extern int VSCREEN_HEIGHT;
+
+//inline constexpr char LD_LOCATE_LEFT[] = "l";
+//inline constexpr char LD_LOCATE_CENTER[] = "c";
+//inline constexpr char LD_LOCATE_RIGHT[] = "r";
+//inline constexpr char CL_LOCATE_ALL[] = "a";
+//inline constexpr int WINDOW_EFFECT_NO = -2;
+//inline constexpr int SHADOW_TICKNESS = 1;
+//inline constexpr int SPRITE_MAX = 255;
+//inline constexpr char DEFAULT_TEXTWINDOW[] = "#999999";
+//inline constexpr int CSEL_SPRITE_NO = 500;
+//extern const std::string CSEL_LABEL;
 
 
 
@@ -430,3 +433,21 @@ inline constexpr TYStageManager::TYTPStatus TYTPOff = TYStageManager::TYTPOff; /
 inline constexpr TYStageManager::TYTPStatus TYTPPrinting = TYStageManager::TYTPPrinting;
 inline constexpr TYStageManager::TYTPStatus TYTPClickWait = TYStageManager::TYTPClickWait;
 inline constexpr TYStageManager::TYTPStatus TYTPTimeWait = TYStageManager::TYTPTimeWait;
+
+
+
+extern int VSCREEN_WIDTH;
+extern int VSCREEN_HEIGHT;
+inline constexpr char LD_LOCATE_LEFT[] = "l";
+inline constexpr char LD_LOCATE_CENTER[] = "c";
+inline constexpr char LD_LOCATE_RIGHT[] = "r";
+inline constexpr char CL_LOCATE_ALL[] = "a";
+inline constexpr int WINDOW_EFFECT_NO = -2;
+inline constexpr int SHADOW_TICKNESS = 1;
+inline constexpr int SPRITE_MAX = 255;
+inline constexpr char DEFAULT_TEXTWINDOW[] = "#999999";
+inline constexpr int CSEL_SPRITE_NO = 500;
+extern const std::string CSEL_LABEL;
+
+
+

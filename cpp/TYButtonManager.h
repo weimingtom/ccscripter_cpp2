@@ -35,14 +35,14 @@
 
 
 class TYStageManager;
-class TYButton； //TYButtonManager originally below TYButton
+class TYButton; //TYButtonManager originally below TYButton
 class TYButtonManager : public Object {
 protected:
     TYStageManager* stageManager = nullptr;
     Ptr<Image> sourceImage_;
     std::vector<Ptr<TYButton>> btnArray;
     Ptr<Image> drawBuffer;
-    int beforeSelection = TYButtonUnInitialize;
+    int beforeSelection = 0;//FIXME:???, =TYButtonUnInitialize;
     Data rectMap_;
 public:
     explicit TYButtonManager(Ptr<Image> srcImage);

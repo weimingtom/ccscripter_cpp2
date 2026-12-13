@@ -475,7 +475,7 @@ std::string makeTempPath() {
 TYLIBSNDFileDecorder::~TYLIBSNDFileDecorder() {
     if (!tempPath.empty()) {
         if (!file::removeFile(tempPath)) {
-            ty::log("TYLIBSNDFileDecorder: can't remove temp file = " + tempPath, LogLevel::Debug);
+            log("TYLIBSNDFileDecorder: can't remove temp file = " + tempPath, LogLevel::Debug);
         }
         tempPath.clear();
     }
@@ -490,13 +490,13 @@ TYLIBSNDFileDecorder::~TYLIBSNDFileDecorder() {
 bool TYLIBSNDFileDecorder::initWithData(const Data& sourceData) {
     // 原: [sourceData writeToFile:tempPath atomically:NO];
     if (sourceData.length() == 0) {
-        ty::log("TYLIBSNDFileDecorder: source data is empty", LogLevel::Warning);
+        log("TYLIBSNDFileDecorder: source data is empty", LogLevel::Warning);
         return false;
     }
 
     tempPath = makeTempPath();
     if (!sourceData.writeToFile(tempPath, false)) {
-        ty::log("TYLIBSNDFileDecorder: can't write temp file = " + tempPath, LogLevel::Warning);
+        log("TYLIBSNDFileDecorder: can't write temp file = " + tempPath, LogLevel::Warning);
         tempPath.clear();
         return false;
     }
@@ -505,7 +505,7 @@ bool TYLIBSNDFileDecorder::initWithData(const Data& sourceData) {
     WaveFormatInfo info;
     std::string error;
     if (!decodeWave(sourceData, &info, nullptr, &error)) {
-        ty::log("TYLIBSNDFileDecorder: " + error, LogLevel::Warning);
+        log("TYLIBSNDFileDecorder: " + error, LogLevel::Warning);
         // デコードできないので一時ファイルは残さない
         file::removeFile(tempPath);
         tempPath.clear();
@@ -519,13 +519,13 @@ bool TYLIBSNDFileDecorder::initWithData(const Data& sourceData) {
 //  一時ファイルを読み直して short 列へ展開する。バッファはこのオブジェクトが所有する。
 bool TYLIBSNDFileDecorder::getSamples(short** samplesPtr, int* frames, int* channels, int* rate) {
     if (tempPath.empty()) {
-        ty::log("TYLIBSNDFileDecorder: initWithData is not called or failed", LogLevel::Warning);
+        log("TYLIBSNDFileDecorder: initWithData is not called or failed", LogLevel::Warning);
         return false;
     }
 
     const Data sourceData = Data::withContentsOfFile(tempPath);
     if (sourceData.length() == 0) {
-        ty::log("TYLIBSNDFileDecorder: can't read temp file = " + tempPath, LogLevel::Warning);
+        log("TYLIBSNDFileDecorder: can't read temp file = " + tempPath, LogLevel::Warning);
         return false;
     }
 
@@ -533,11 +533,11 @@ bool TYLIBSNDFileDecorder::getSamples(short** samplesPtr, int* frames, int* chan
     std::vector<short> decoded;
     std::string error;
     if (!decodeWave(sourceData, &info, &decoded, &error)) {
-        ty::log("TYLIBSNDFileDecorder: " + error, LogLevel::Warning);
+        log("TYLIBSNDFileDecorder: " + error, LogLevel::Warning);
         return false;
     }
     if (decoded.empty()) {
-        ty::log("TYLIBSNDFileDecorder: decoded data is empty", LogLevel::Warning);
+        log("TYLIBSNDFileDecorder: decoded data is empty", LogLevel::Warning);
         return false;
     }
 
@@ -548,7 +548,7 @@ bool TYLIBSNDFileDecorder::getSamples(short** samplesPtr, int* frames, int* chan
     try {
         samples = new short[decoded.size()];
     } catch (const std::bad_alloc&) {
-        ty::log("TYLIBSNDFileDecorder: can't allocate sample buffer", LogLevel::Error);
+        log("TYLIBSNDFileDecorder: can't allocate sample buffer", LogLevel::Error);
         return false;
     }
     std::memcpy(samples, decoded.data(), decoded.size() * sizeof(short));

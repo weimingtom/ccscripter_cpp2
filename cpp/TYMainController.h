@@ -34,6 +34,18 @@
 #include "TYArgment.h" //originally no
 #include "TYSaveDataCoding.h"
 
+enum {
+    TYScriptRunningStatus = 1,  // スクリプト動作中
+    //TYEffectStatus,  // エフェクトの表示処理中(スクリプト動作中と同義なので統合）
+    TYClickWaitStatus = 2,  // クリック待ち
+    TYTimeWaitStatus = 3,   // 時間待ちイベント
+    //TYClickAndTimeWaitStatus,  // 時間、クリックのどちらも受け付ける(クリック待ちと統合）
+    TYSelectStatus = 4,     // 選択肢を待つ
+    TYButtonWaitStatus = 5, // ボタン選択を待つ
+    TYPrinting = 6,         // 文字列表示中
+    TYRmodeStatusMask = 8,
+};  
+
 inline constexpr char SAVEDATA_NAME[] = "save%d.msav";
 inline constexpr char REGISTRY_NAME[] = "REGISTRY.plist";
 inline constexpr char AUDIO_TEMP[] = ".temp";
@@ -100,17 +112,18 @@ protected:
     int autoclickTimer_ = 0;
     
     // 状態定義定数
-enum {
-    TYScriptRunningStatus = 1,  // スクリプト動作中
-    //TYEffectStatus,  // エフェクトの表示処理中(スクリプト動作中と同義なので統合）
-    TYClickWaitStatus = 2,  // クリック待ち
-    TYTimeWaitStatus = 3,   // 時間待ちイベント
-    //TYClickAndTimeWaitStatus,  // 時間、クリックのどちらも受け付ける(クリック待ちと統合）
-    TYSelectStatus = 4,     // 選択肢を待つ
-    TYButtonWaitStatus = 5, // ボタン選択を待つ
-    TYPrinting = 6,         // 文字列表示中
-    TYRmodeStatusMask = 8,
-};  int TYStatus = TYScriptRunningStatus;
+//enum {
+//    TYScriptRunningStatus = 1,  // スクリプト動作中
+//    //TYEffectStatus,  // エフェクトの表示処理中(スクリプト動作中と同義なので統合）
+//    TYClickWaitStatus = 2,  // クリック待ち
+//    TYTimeWaitStatus = 3,   // 時間待ちイベント
+//    //TYClickAndTimeWaitStatus,  // 時間、クリックのどちらも受け付ける(クリック待ちと統合）
+//    TYSelectStatus = 4,     // 選択肢を待つ
+//    TYButtonWaitStatus = 5, // ボタン選択を待つ
+//    TYPrinting = 6,         // 文字列表示中
+//    TYRmodeStatusMask = 8,
+//};  
+    int TYStatus = TYScriptRunningStatus;
 
     std::string scriptVersionStr;
 

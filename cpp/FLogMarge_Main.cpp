@@ -52,8 +52,8 @@ int main (int argc, const char * argv[])
     const std::string path2 = argv[2];
     const std::string path3 = argv[3];
 
-    ty::TYFileLog log1(path1);
-    ty::TYFileLog log2(path2);
+    TYFileLog log1(path1);
+    TYFileLog log2(path2);
 
     log1.addTYFileLog(&log2);
 

@@ -31,7 +31,7 @@
 
 #include <string>
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYMainController.h"
 #include "TYMiscUtil.h"
 

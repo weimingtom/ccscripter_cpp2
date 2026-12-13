@@ -67,7 +67,7 @@ TYAudioPathController::TYAudioPathController() {
 
     Ptr<View> content = window->contentView();
     if (!content) {
-        ty::log("TYAudioPathController: can't create dialog content view", LogLevel::Warning);
+        log("TYAudioPathController: can't create dialog content view", LogLevel::Warning);
         return;
     }
 
@@ -135,7 +135,7 @@ void TYAudioPathController::dialogOk(Object* sender) {
     (void)sender;
 
     if (!directory || !filename || !errorField) {
-        ty::log("TYAudioPathController: dialog is not built", LogLevel::Warning);
+        log("TYAudioPathController: dialog is not built", LogLevel::Warning);
         return;
     }
 

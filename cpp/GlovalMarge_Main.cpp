@@ -31,7 +31,7 @@
 #include <memory>
 #include <string>
 
-#include <foudation/Foundation.h>
+#include <foundation/Foundation.h>
 #include "TYScripterValues.h"
 
 /*
@@ -56,8 +56,8 @@ int main (int argc, const char * argv[])
     const std::string path2 = argv[2];
     const std::string path3 = argv[3];
 
-    auto val1 = std::make_shared<ty::TYScripterValues>();
-    auto val2 = std::make_shared<ty::TYScripterValues>();
+    auto val1 = std::make_shared<TYScripterValues>();
+    auto val2 = std::make_shared<TYScripterValues>();
     if (!val1->loadGlobalValues(path1)) {std::fprintf(stderr, "GlovalMarge: cannot read base file %s\n", path1.c_str()); return 1;}
     if (!val2->loadGlobalValues(path2)) {std::fprintf(stderr, "GlovalMarge: cannot read support file %s\n", path2.c_str()); return 1;}
 

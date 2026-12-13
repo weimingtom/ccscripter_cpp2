@@ -2,12 +2,12 @@
 [Very WIP, DO NOT USE ME] my second ccscripter cpp port by DSH and DeepSeek-v4.1-Flash
 
 ## How to build and run under Xubuntu 20.04 64bit
-* cd src/cpp  
+* cd cpp  
 * mkdir build  
 * cd build  
 * cmake ..  
 * make -j8  
-* ./ccscripter_headless ~/onscripter_jp_test/  
+* ./ccscripter_headless ../../onscripter_jp_test/  
 
 # CCScripter / Tukuyomi — C++17 移植版
 

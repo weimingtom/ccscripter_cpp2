@@ -29,7 +29,7 @@
 
 #include "TYAutoModeController.h"
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 
 // 原 +(id)dialog（毎回新しいインスタンスを返す）
 Ptr<TYAutoModeController> TYAutoModeController::dialog() {

@@ -30,7 +30,7 @@
 #pragma once //TY_TYSOUNDCONTROLLER_H
 
 #include <string>
-#include <foudation/Foundation.h>
+#include <foundation/Foundation.h>
 
 inline constexpr int TYSOUND_VOLUME_MAX = 256;
 

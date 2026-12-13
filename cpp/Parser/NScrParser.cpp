@@ -112,7 +112,7 @@ const char* tokenName(NscrTokenType type) {
 }
 
 void logSyntaxError(unsigned line, const std::string& message) {
-    ty::log(ty::str("NscrParser: 構文エラー [", line + 1, " 行目] ", message), LogLevel::Warning);
+    log(str("NscrParser: 構文エラー [", line + 1, " 行目] ", message), LogLevel::Warning);
 }
 
 // 原 string 規則の先頭になり得るトークンか
@@ -178,7 +178,7 @@ Value resolveNumberValue(const ArgmentPtr& argment, unsigned line) {
     try {
         return argment->intNumber();
     } catch (const std::exception& exception) {
-        ty::log(ty::str("NscrParser: 引数を数値として評価できません [", line + 1,
+        log(str("NscrParser: 引数を数値として評価できません [", line + 1,
                         " 行目] ", exception.what()),
                 LogLevel::Warning);
         return Value(0);
@@ -194,7 +194,7 @@ int resolveIntValue(const ArgmentPtr& argment, unsigned line) {
     try {
         return argment->intNumber().intValue();
     } catch (const std::exception& exception) {
-        ty::log(ty::str("NscrParser: 引数を数値として評価できません [", line + 1,
+        log(str("NscrParser: 引数を数値として評価できません [", line + 1,
                         " 行目] ", exception.what()),
                 LogLevel::Warning);
         return 0;
@@ -209,7 +209,7 @@ std::string resolveStringValue(const ArgmentPtr& argment, unsigned line) {
     try {
         return argment->stringObj();
     } catch (const std::exception& exception) {
-        ty::log(ty::str("NscrParser: 引数を文字列として評価できません [", line + 1,
+        log(str("NscrParser: 引数を文字列として評価できません [", line + 1,
                         " 行目] ", exception.what()),
                 LogLevel::Warning);
         return std::string();
@@ -263,7 +263,7 @@ bool NscrParser::parse() {
 
     if (!hasSource_) {
         currentLine_ = static_cast<unsigned>(engine_.runLine() < 0 ? 0 : engine_.runLine());
-        ty::log("NscrParser: setSource() が呼ばれていないため解析できません", LogLevel::Error);
+        log("NscrParser: setSource() が呼ばれていないため解析できません", LogLevel::Error);
         return false;
     }
     // 1 行分のテキストは parse() で消費する（二重実行を防ぐ）
@@ -327,7 +327,7 @@ bool NscrParser::parseStatement() {
         //   文は完成しているが後ろに余分なトークンがある場合、原実装は
         //   エラー回復で列を進めて文を実行する。
         logSyntaxError(currentLine_,
-                       ty::str("解釈できないトークンです: ", tokenName(current_.type)));
+                       str("解釈できないトークンです: ", tokenName(current_.type)));
         engine_.incRunColumn();
         if (g_parse.hasArgs) engine_.eval(g_parse.args);
         g_parse.hasArgs = false;
@@ -408,7 +408,7 @@ bool NscrParser::parseExecStatement() {
         default:
             break;
     }
-    error(ty::str("文の先頭に置けないトークンです: ", tokenName(current_.type)));
+    error(str("文の先頭に置けないトークンです: ", tokenName(current_.type)));
     return false;
 }
 
@@ -421,7 +421,7 @@ bool NscrParser::parseExecStatement() {
 // =============================================================================
 bool NscrParser::parseCommandStatement() {
     if (current_.type != NscrTokCOMMAND && current_.type != NscrTokALNUM) {
-        error(ty::str("コマンドが期待されますが ", tokenName(current_.type), " でした"));
+        error(str("コマンドが期待されますが ", tokenName(current_.type), " でした"));
         return false;
     }
     const std::string word = current_.text;
@@ -446,7 +446,7 @@ bool NscrParser::parseCommandStatement() {
     Argments args = parseArgments();
     if (g_parse.fatalError) return false;
     if (args.count() == 0) {
-        error(ty::str("コマンド '", word, "' の引数がありません"));
+        error(str("コマンド '", word, "' の引数がありません"));
         return false;
     }
     args.insertObject(commandValue(command), 0);
@@ -488,7 +488,7 @@ bool NscrParser::parseIfStatement() {
         ArgmentPtr left = parseArg();
         if (!left) return false;
         if (current_.type != NscrTokOP_CMP) {
-            error(ty::str("条件に比較演算子がありません（", tokenName(current_.type), "）"));
+            error(str("条件に比較演算子がありません（", tokenName(current_.type), "）"));
             return false;
         }
         const TYOpType op = current_.op;
@@ -498,7 +498,7 @@ bool NscrParser::parseIfStatement() {
         try {
             result = TYCompareArgment(*left, *right, op);
         } catch (const std::exception& exception) {
-            error(ty::str("条件を評価できません: ", exception.what()));
+            error(str("条件を評価できません: ", exception.what()));
             return false;
         } catch (...) {
             error("条件を評価できません");
@@ -540,7 +540,7 @@ bool NscrParser::parseIfStatement() {
 // =============================================================================
 bool NscrParser::parseForArgments() {
     if (current_.type != NscrTokPercent) {
-        error(ty::str("for 文には '%' が必要です（", tokenName(current_.type), "）"));
+        error(str("for 文には '%' が必要です（", tokenName(current_.type), "）"));
         return false;
     }
     current_ = lexer_.nextToken();
@@ -550,7 +550,7 @@ bool NscrParser::parseForArgments() {
         TYIntVarArgment::argmentWithVarID(resolveNumberValue(bindNumber, currentLine_));
 
     if (current_.type != NscrTokOP_CMP) {
-        error(ty::str("for 文に比較演算子がありません（", tokenName(current_.type), "）"));
+        error(str("for 文に比較演算子がありません（", tokenName(current_.type), "）"));
         return false;
     }
     const TYOpType op = current_.op;
@@ -562,7 +562,7 @@ bool NscrParser::parseForArgments() {
 
     // to 句
     if (current_.type != NscrTokALNUM) {
-        error(ty::str("for 文に 'to' がありません（", tokenName(current_.type), "）"));
+        error(str("for 文に 'to' がありません（", tokenName(current_.type), "）"));
         return false;
     }
     ArgmentPtr toToken = TYAliasArgment::argmentWithString(lowercase(current_.text));
@@ -602,7 +602,7 @@ bool NscrParser::parseForArgments() {
     try {
         varID = loopVar->varID();
     } catch (const std::exception& exception) {
-        error(ty::str("for 文の変数番号を取得できません: ", exception.what()));
+        error(str("for 文の変数番号を取得できません: ", exception.what()));
         return false;
     } catch (...) {
         error("for 文の変数番号を取得できません");
@@ -695,7 +695,7 @@ ArgmentPtr NscrParser::parseString() {
             ArgmentPtr fileName = parseString();
             if (!fileName) return nullptr;
             if (current_.type != NscrTokRParen) {
-                error(ty::str("')' がありません（", tokenName(current_.type), "）"));
+                error(str("')' がありません（", tokenName(current_.type), "）"));
                 return nullptr;
             }
             current_ = lexer_.nextToken();
@@ -708,7 +708,7 @@ ArgmentPtr NscrParser::parseString() {
         default:
             break;
     }
-    error(ty::str("文字列引数が期待されますが ", tokenName(current_.type), " でした"));
+    error(str("文字列引数が期待されますが ", tokenName(current_.type), " でした"));
     return nullptr;
 }
 
@@ -805,7 +805,7 @@ ArgmentPtr NscrParser::parseExpression() {
                 }
                 if (!inner) return nullptr;
                 if (current_.type != NscrTokRParen) {
-                    error(ty::str("')' がありません（", tokenName(current_.type), "）"));
+                    error(str("')' がありません（", tokenName(current_.type), "）"));
                     return nullptr;
                 }
                 current_ = lexer_.nextToken();
@@ -910,7 +910,7 @@ ArgmentPtr NscrParser::parseNumber() {
         default:
             break;
     }
-    error(ty::str("数値が期待されますが ", tokenName(current_.type), " でした"));
+    error(str("数値が期待されますが ", tokenName(current_.type), " でした"));
     return nullptr;
 }
 
@@ -928,14 +928,14 @@ std::vector<Value> NscrParser::parseArrayIndex() {
         ArgmentPtr expression = parseExpression();
         if (!expression) return std::vector<Value>();
         if (current_.type != NscrTokRBracket) {
-            error(ty::str("']' がありません（", tokenName(current_.type), "）"));
+            error(str("']' がありません（", tokenName(current_.type), "）"));
             return std::vector<Value>();
         }
         current_ = lexer_.nextToken();
         indexes.push_back(Value(resolveIntValue(expression, currentLine_)));
     }
     if (indexes.empty()) {
-        error(ty::str("配列の添字がありません（", tokenName(current_.type), "）"));
+        error(str("配列の添字がありません（", tokenName(current_.type), "）"));
     }
     return indexes;
 }
@@ -974,7 +974,7 @@ std::string NscrParser::parsePrintStatement() {
                 if (!number) return std::string();
                 ArgmentPtr intVar =
                     TYIntVarArgment::argmentWithVarID(resolveNumberValue(number, currentLine_));
-                text += ty::str(resolveIntValue(intVar, currentLine_));
+                text += str(resolveIntValue(intVar, currentLine_));
                 any = true;
                 break;
             }
@@ -999,7 +999,7 @@ std::string NscrParser::parsePrintStatement() {
 Argments NscrParser::arrayIfNotArray(ArgmentPtr receiver) {
     Argments result;
     if (!receiver) {
-        ty::log("NscrParser: 引数がありません（配列化できません）", LogLevel::Warning);
+        log("NscrParser: 引数がありません（配列化できません）", LogLevel::Warning);
         return result;
     }
     // 原実装は「配列でなければ 1 要素の配列にする」。ここに来るのは cmd の

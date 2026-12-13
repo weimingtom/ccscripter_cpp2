@@ -243,7 +243,7 @@ void TYButton::drawWithSelect(bool aBool) {
 // 原 -(NSString*)description
 // -----------------------------------------------------------------------------
 std::string TYButton::description() const {
-    return ty::str("ID=", idno, ",Rect=", drawRect,
+    return str("ID=", idno, ",Rect=", drawRect,
                    ",unselImage=", unselectedImage ? "yes" : "nil",
                    ",selectedImage=", selectedImage ? "yes" : "nil");
 }

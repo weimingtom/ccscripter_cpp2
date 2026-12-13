@@ -296,7 +296,7 @@ NscrToken NscrLexer::nextToken() {
         // 原規則 18（<INITIAL,PRINTING> のマルチバイト列）
         if (byte >= 0x80) {
             if (runtime.condition != NscrSearchArgCondition) return lexPrintChunk();
-            ty::log(ty::str("NscrLexer: 引数部にマルチバイト文字があります（行 ", line_ + 1, "）"),
+            log(str("NscrLexer: 引数部にマルチバイト文字があります（行 ", line_ + 1, "）"),
                     LogLevel::Warning);
             offset_ += utf8RunLength(source_, offset_);
             abortLineOnLexerError();
@@ -341,7 +341,7 @@ NscrToken NscrLexer::lexString() {
     while (offset_ < source_.size() && source_[offset_] != '"') ++offset_;
     if (offset_ >= source_.size()) {
         // 閉じクォートが無い。原実装では 1 文字トークンになり構文エラーになる。
-        ty::log(ty::str("NscrLexer: 文字列リテラルの終端がありません（行 ", line_ + 1, "）"),
+        log(str("NscrLexer: 文字列リテラルの終端がありません（行 ", line_ + 1, "）"),
                 LogLevel::Warning);
         abortLineOnLexerError();
         column_ = 0;
@@ -425,7 +425,7 @@ NscrToken NscrLexer::lexPrintChunk() {
         offset_ += length;
     } else if (byte == '#') {
         if (!matchColorTag(source_, offset_)) {
-            ty::log(ty::str("NscrLexer: 色指定 '#……' の書式が不正です（行 ", line_ + 1, "）"),
+            log(str("NscrLexer: 色指定 '#……' の書式が不正です（行 ", line_ + 1, "）"),
                     LogLevel::Warning);
             ++offset_;
             abortLineOnLexerError();
@@ -436,7 +436,7 @@ NscrToken NscrLexer::lexPrintChunk() {
     } else if (byte == '!') {
         const size_t length = matchPrintTag(source_, offset_);
         if (length == 0) {
-            ty::log(ty::str("NscrLexer: 表示タグ '!……' の書式が不正です（行 ", line_ + 1, "）"),
+            log(str("NscrLexer: 表示タグ '!……' の書式が不正です（行 ", line_ + 1, "）"),
                     LogLevel::Warning);
             ++offset_;
             abortLineOnLexerError();
@@ -472,7 +472,7 @@ NscrToken NscrLexer::lexSymbol() {
 
     // 文法に無い文字。原実装では 1 文字トークンとして構文エラーになる。
     auto unknown = [this](char ch) -> NscrToken {
-        ty::log(ty::str("NscrLexer: 解釈できない文字 '", ch, "' がありました"), LogLevel::Warning);
+        log(str("NscrLexer: 解釈できない文字 '", ch, "' がありました"), LogLevel::Warning);
         ++offset_;
         abortLineOnLexerError();
         column_ = 0;

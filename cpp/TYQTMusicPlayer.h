@@ -30,7 +30,7 @@
 #pragma once //TY_TYQTMUSICPLAYER_H
 
 #include <string>
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 
 class TYQTMusicPlayer : public View {
 public:

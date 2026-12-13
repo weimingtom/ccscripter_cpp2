@@ -31,7 +31,7 @@
 
 #include <cmath>
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYEnviroment.h"
 #include "TYKeyBind.h"
 

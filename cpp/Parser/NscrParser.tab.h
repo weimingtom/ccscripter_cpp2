@@ -2,7 +2,7 @@
 
 #include <string>
 #include <vector>
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYArgment.h"  // TYOpType / Argments / ArgmentPtr
 
 class TYScriptEngine;

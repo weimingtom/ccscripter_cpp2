@@ -78,13 +78,13 @@ long modeValue(double value) {
 // -----------------------------------------------------------------------------
 void TYGetDisplayInfo() {
     const std::vector<Size> modeList = availableDisplayModes();
-    ty::logf("TYGetDisplayInfo: %d display mode(s)", static_cast<int>(modeList.size()));
+    logf("TYGetDisplayInfo: %d display mode(s)", static_cast<int>(modeList.size()));
     for (const Size& mode : modeList) {
-        ty::logf("  %dx%d", static_cast<int>(mode.width), static_cast<int>(mode.height));
+        logf("  %dx%d", static_cast<int>(mode.width), static_cast<int>(mode.height));
     }
     // 原実装は CFDictionary を丸ごとログに流していた。移植後は
     // バックエンド名も併せて出す（どの実装で動いているか分かるように）。
-    ty::logf("  platform: %s", platform::platformName().c_str());
+    logf("  platform: %s", platform::platformName().c_str());
 }
 
 // -----------------------------------------------------------------------------
@@ -115,7 +115,7 @@ Size TYStartFullScreen(int minWidth, int minHeight) {
         }
     }
 
-    ty::logf("TYStartFullScreen: %dx%d -> %dx%d", minWidth, minHeight,
+    logf("TYStartFullScreen: %dx%d -> %dx%d", minWidth, minHeight,
              static_cast<int>(bestMode.width), static_cast<int>(bestMode.height));
 
     if (!found) {
@@ -136,7 +136,7 @@ Size TYStartFullScreen(int minWidth, int minHeight) {
 void TYEndFullScreen() {
     if (displayModeState().captured) {
         // 原：CGDisplaySwitchToMode(kCGDirectMainDisplay, originalMode);
-        ty::logf("TYEndFullScreen: restore %dx%d",
+        logf("TYEndFullScreen: restore %dx%d",
                  static_cast<int>(displayModeState().originalSize.width),
                  static_cast<int>(displayModeState().originalSize.height));
     }

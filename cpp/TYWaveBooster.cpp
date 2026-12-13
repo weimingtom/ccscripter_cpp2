@@ -70,7 +70,7 @@ Data TYWaveBoost(const Data& sourceData, int volume) {
 
     // 原 if(!sourceData) return nil;
     if (base == nullptr || length < 12) {
-        ty::log("TYWaveBoost: source data is empty or too short", LogLevel::Warning);
+        log("TYWaveBoost: source data is empty or too short", LogLevel::Warning);
         return Data();
     }
 
@@ -80,7 +80,7 @@ Data TYWaveBoost(const Data& sourceData, int volume) {
     Data copyData(base, length);
     uint8_t* const copyBase = copyData.mutableBytes();
     if (copyBase == nullptr) {
-        ty::log("TYWaveBoost: can't allocate copy buffer", LogLevel::Warning);
+        log("TYWaveBoost: can't allocate copy buffer", LogLevel::Warning);
         return Data();
     }
 
@@ -98,14 +98,14 @@ Data TYWaveBoost(const Data& sourceData, int volume) {
 
     // RIFF ヘッダチェック
     if (std::memcmp(ptr, "RIFF", 4) != 0) {
-        ty::log("TYWaveBoost: ileagal RIFF header", LogLevel::Warning);
+        log("TYWaveBoost: ileagal RIFF header", LogLevel::Warning);
         return sourceData;
     }
     ptr += 8;
 
     // WAVE ヘッダチェック
     if (!enough(4) || std::memcmp(ptr, "WAVE", 4) != 0) {
-        ty::log("TYWaveBoost: this data is not WAVE FILE", LogLevel::Warning);
+        log("TYWaveBoost: this data is not WAVE FILE", LogLevel::Warning);
         return sourceData;
     }
     ptr += 4;
@@ -115,23 +115,23 @@ Data TYWaveBoost(const Data& sourceData, int volume) {
 
     // フォーマット ID のチェック
     if (!enough(2)) {
-        ty::log("TYWaveBoost: wave header is too short (format)", LogLevel::Warning);
+        log("TYWaveBoost: wave header is too short (format)", LogLevel::Warning);
         return sourceData;
     }
     if (readLittleShort(ptr) != WAVE_FORMAT_PCM) {
-        ty::log("not supported type WAVE File(supported only lenier PCM)", LogLevel::Warning);
+        log("not supported type WAVE File(supported only lenier PCM)", LogLevel::Warning);
         return sourceData;
     }
     // format(2) + channels(2) + rate(4) + byte/sec(4) + block align(2)
     if (!enough(14)) {
-        ty::log("TYWaveBoost: wave header is too short (fmt chunk)", LogLevel::Warning);
+        log("TYWaveBoost: wave header is too short (fmt chunk)", LogLevel::Warning);
         return sourceData;
     }
     ptr += 14;
 
     // bit サイズ取得
     if (!enough(2)) {
-        ty::log("TYWaveBoost: wave header is too short (bits)", LogLevel::Warning);
+        log("TYWaveBoost: wave header is too short (bits)", LogLevel::Warning);
         return sourceData;
     }
     bytesOfData = readLittleShort(ptr) / 8;
@@ -139,14 +139,14 @@ Data TYWaveBoost(const Data& sourceData, int volume) {
 
     // data ヘッダチェック(ヘッダ拡張部サイズや fact チャンクがあれば飛ばす)
     if (!enough(4)) {
-        ty::log("TYWaveBoost: wave header is too short (chunk id)", LogLevel::Warning);
+        log("TYWaveBoost: wave header is too short (chunk id)", LogLevel::Warning);
         return sourceData;
     }
     if (std::memcmp(ptr, "data", 4) == 0) {
         ptr += 4;
     } else if (std::memcmp(ptr, "fact", 4) == 0) {
         if (!enough(16)) {
-            ty::log("TYWaveBoost: wave header is too short (fact chunk)", LogLevel::Warning);
+            log("TYWaveBoost: wave header is too short (fact chunk)", LogLevel::Warning);
             return sourceData;
         }
         ptr += 16;
@@ -154,38 +154,38 @@ Data TYWaveBoost(const Data& sourceData, int volume) {
         // 原: ptr += NSSwapLittleShortToHost(*(unsigned short*)ptr) + 2;
         const size_t skip = static_cast<size_t>(readLittleShort(ptr)) + 2;
         if (!enough(skip)) {
-            ty::log("TYWaveBoost: wave header is too short (extra header)", LogLevel::Warning);
+            log("TYWaveBoost: wave header is too short (extra header)", LogLevel::Warning);
             return sourceData;
         }
         ptr += skip;
         if (!enough(4)) {
-            ty::log("TYWaveBoost: can't find data chunk", LogLevel::Warning);
+            log("TYWaveBoost: can't find data chunk", LogLevel::Warning);
             return sourceData;
         }
         if (std::memcmp(ptr, "data", 4) == 0) {
             ptr += 4;
         } else if (std::memcmp(ptr, "fact", 4) == 0) {
             if (!enough(16)) {
-                ty::log("TYWaveBoost: wave header is too short (fact chunk)", LogLevel::Warning);
+                log("TYWaveBoost: wave header is too short (fact chunk)", LogLevel::Warning);
                 return sourceData;
             }
             ptr += 16;
         } else {
-            ty::log("TYWaveBoost: can't find data or fact chunk", LogLevel::Warning);
+            log("TYWaveBoost: can't find data or fact chunk", LogLevel::Warning);
             return sourceData;
         }
     }
 
     // data サイズ取得
     if (!enough(4)) {
-        ty::log("TYWaveBoost: wave header is too short (data size)", LogLevel::Warning);
+        log("TYWaveBoost: wave header is too short (data size)", LogLevel::Warning);
         return sourceData;
     }
     dataSize = static_cast<int>(readLittleInt(ptr));
     ptr += 4;
 
     if (dataSize < 0 || !enough(static_cast<size_t>(dataSize))) {
-        ty::log("TYWaveBoost: wave data is shorter than the size written in the header",
+        log("TYWaveBoost: wave data is shorter than the size written in the header",
                 LogLevel::Warning);
         return sourceData;
     }

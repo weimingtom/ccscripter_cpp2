@@ -49,7 +49,7 @@ void initializeMovieToolbox() {
         return;
     }
     initialized = true;
-    ty::log("TYQTMusicPlayer: movie backend initialized", LogLevel::Debug);
+    log("TYQTMusicPlayer: movie backend initialized", LogLevel::Debug);
 }
 
 }  // namespace

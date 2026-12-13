@@ -35,7 +35,7 @@ inline void assertFailed(const char* expr, const char* file, int line, const std
 #define TY_ASSERT(cond, msg) \
     do {                     \
         if (!(cond)) {       \
-            ::ty::assertFailed(#cond, __FILE__, __LINE__, (msg)); \
+            ::assertFailed(#cond, __FILE__, __LINE__, (msg)); \
         }                    \
     } while (0)
 

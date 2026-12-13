@@ -3,7 +3,7 @@
 #include <iostream>
 #include <string>
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYMainController.h"
 #include "TYScriptEngine.h"
 #include "TYEnviroment.h"
@@ -87,15 +87,15 @@ bool parseOptions(int argc, char** argv, Options* options) {
 // 指定ディレクトリへ移動し、リソース探索の基準を設定する
 bool enterDirectory(const std::string& directory) {
     if (directory.empty()) return true;
-    if (!ty::file::isDirectory(directory)) {
+    if (!file::isDirectory(directory)) {
         std::cerr << "not a directory: " << directory << "\n";
         return false;
     }
-    if (!ty::file::changeCurrentDirectoryPath(directory)) {
+    if (!file::changeCurrentDirectoryPath(directory)) {
         std::cerr << "cannot enter directory: " << directory << "\n";
         return false;
     }
-    ty::setNScrRootDirectory(ty::file::currentDirectoryPath());
+    setNScrRootDirectory(file::currentDirectoryPath());
     return true;
 }
 
@@ -112,11 +112,11 @@ int main(int argc, char** argv) {
         return 0;
     }
 
-    ty::platform::installHeadlessServices();
-    ty::setLogEnabled(true);
+    platform::installHeadlessServices();
+    setLogEnabled(true);
     if (options.verbose) {
         // コマンド 1 行ごとのトレース（原 NSLog2 相当）も出す
-        ty::setMinimumLogLevel(ty::LogLevel::Debug);
+        setMinimumLogLevel(LogLevel::Debug);
     }
 
     if (!enterDirectory(options.directory)) {
@@ -124,9 +124,9 @@ int main(int argc, char** argv) {
     }
 
     // アプリケーション（NSApp 相当）とメインコントローラを用意する
-    ty::Application& app = ty::Application::shared();
+    Application& app = Application::shared();
 
-    ty::TYMainController* controller = ty::TYMainController::controller();
+    TYMainController* controller = TYMainController::controller();
     if (!controller) {
         std::cerr << "failed to create TYMainController\n";
         return 1;
@@ -152,17 +152,17 @@ int main(int argc, char** argv) {
         app.stepEventLoop(0.016);
         ++steps;
 
-        if (ty::hasScheduledWork()) {
+        if (hasScheduledWork()) {
             continue;
         }
 
         const int status = controller->status();
-        if (status == ty::TYClickWaitStatus) {
+        if (status == TYClickWaitStatus) {
             // 原実装のクリックに相当（自動で 1 回進める）
             controller->select_action();
             continue;
         }
-        if (status == ty::TYSelectStatus) {
+        if (status == TYSelectStatus) {
             // 選択肢待ち：--auto-select が指定されていればその番号、
             // 無指定なら 0 番目を選ぶ。
             controller->select_action();
@@ -176,7 +176,7 @@ int main(int argc, char** argv) {
         // 1) メインウインドウの裏画面（無頭バックエンドが合成した最終フレーム）
         // 2) 無ければ MainView が保持している画像（ステージの合成結果）
         // の順に試す。
-        ty::Ptr<ty::Image> screenImage;
+        Ptr<Image> screenImage;
         if (auto* window = app.mainWindow()) {
             if (window->isVisible()) {
                 window->display();
@@ -189,9 +189,9 @@ int main(int argc, char** argv) {
             screenImage = controller->image();
         }
 
-        ty::Data bmp;
+        Data bmp;
         if (screenImage && screenImage->bitmap() && screenImage->bitmap()->isValid()) {
-            bmp = ty::ImageCodec::encodeBMP(*screenImage->bitmap());
+            bmp = ImageCodec::encodeBMP(*screenImage->bitmap());
         }
 
         if (bmp.length() > 0 && bmp.writeToFile(options.screenshotPath, true)) {
@@ -206,7 +206,7 @@ int main(int argc, char** argv) {
     }
 
     if (options.verbose) {
-        ty::logf("headless run finished: steps=%d exitCode=%d", steps, app.exitCode());
+        logf("headless run finished: steps=%d exitCode=%d", steps, app.exitCode());
     }
     return app.exitCode();
 }

@@ -262,7 +262,7 @@ public:
 private:
     // 原実装は objectAtIndex: の範囲外で例外になっていた。移植後はログを残す。
     void reportMissing(int index) const {
-        ty::logf("ty_%s: argument %d is missing", commandName_, index);
+        logf("ty_%s: argument %d is missing", commandName_, index);
     }
 
     TYScriptEngine* engine_ = nullptr;
@@ -559,7 +559,7 @@ void TYMainController::applicationDidFinishLaunching(Notification* aNote) {
 
     // SVGAモードかチェック
     if (ScriptEngine && ScriptEngine->isModeSVGA()) {
-        ty::logf("Boot With 800 x 600 mode");
+        logf("Boot With 800 x 600 mode");
         TYStageManager::setModeSVGA();
         MainWindow->setContentSize(TYVirtualScreenSize());
         if (MainView) {
@@ -1132,7 +1132,7 @@ void TYMainController::playSound(const std::string& argment, bool aBool, bool sa
             gMyTimer = 0;
         }
         if (bgmMovie) bgmMovie->stop();
-        ty::logf("can't play audio file = %s", path.c_str());
+        logf("can't play audio file = %s", path.c_str());
         return;
     }
 
@@ -1146,7 +1146,7 @@ void TYMainController::playSound(const std::string& argment, bool aBool, bool sa
     // （メンバ qtMovie / gMyTimer / idleTimer はヘッダどおり残す）
 
     bgmMovie->play();
-    ty::logf("playing=%d", bgmMovie->isPlaying() ? 1 : 0);
+    logf("playing=%d", bgmMovie->isPlaying() ? 1 : 0);
 }
 
 // 原 -(void)ty_playstop:(NSMutableArray *)argments

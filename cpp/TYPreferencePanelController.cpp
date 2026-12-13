@@ -29,7 +29,7 @@
 
 #include "TYPreferencePanelController.h"
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYEnviroment.h"
 
 namespace {

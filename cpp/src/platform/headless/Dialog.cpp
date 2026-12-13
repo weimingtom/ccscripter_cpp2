@@ -53,10 +53,10 @@ constexpr const char kFilePanelAutoPathEnv[] = "TY_FILEPANEL_AUTO_PATH";
 void logAlert(const char* kind, const std::string& title, const std::string& message,
               LogLevel level, const std::string& defaultButton,
               const std::string& alternateButton, const std::string& otherButton) {
-    ty::log(std::string(kind) + ": " + title + " - " + message, level);
+    log(std::string(kind) + ": " + title + " - " + message, level);
 
     if (!defaultButton.empty() || !alternateButton.empty() || !otherButton.empty()) {
-        ty::log(std::string(kind) + " buttons: [" + defaultButton + "][" + alternateButton +
+        log(std::string(kind) + " buttons: [" + defaultButton + "][" + alternateButton +
                     "][" + otherButton + "]",
                 LogLevel::Debug);
     }
@@ -77,7 +77,7 @@ int FilePanel::runModal() {
     filenames_.clear();
 
     // パネルのタイトルはデバッグレベルで記録する（無頭では画面が無いため）。
-    ty::log("FilePanel: " + title_, LogLevel::Debug);
+    log("FilePanel: " + title_, LogLevel::Debug);
 
     if (autoResponseSet_) {
         if (!autoResponseOk_ || autoResponsePath_.empty()) {
@@ -165,12 +165,12 @@ void clearAutoAlertResponses() {
 // 無頭ではモーダルループが無いため何も起きないが、コードだけは保持する。
 void stopModalWithCode(int code) {
     lastModalCodeStorage() = code;
-    ty::log("stopModalWithCode: " + std::to_string(code), LogLevel::Debug);
+    log("stopModalWithCode: " + std::to_string(code), LogLevel::Debug);
 }
 
 // 原 -abortModal。無頭ではキャンセルコードを記録するだけ。
 void abortModal() {
     lastModalCodeStorage() = NSCancelButton;
-    ty::log("abortModal (headless: no modal loop)", LogLevel::Debug);
+    log("abortModal (headless: no modal loop)", LogLevel::Debug);
 }
 

@@ -76,7 +76,7 @@ SchedulerState& state() {
 }
 
 double now() {
-    return ty::monotonicNow();
+    return monotonicNow();
 }
 
 // 締切＝now + delay。delay <= 0 でも「次のループ実行で」発火する。
@@ -129,10 +129,10 @@ int executeOneDueTimer() {
             action();
         }
     } catch (const std::exception& e) {
-        ty::log(std::string("Scheduler: タイマ処理で例外が発生しました: ") + e.what(),
+        log(std::string("Scheduler: タイマ処理で例外が発生しました: ") + e.what(),
                 LogLevel::Error);
     } catch (...) {
-        ty::log("Scheduler: タイマ処理で不明な例外が発生しました", LogLevel::Error);
+        log("Scheduler: タイマ処理で不明な例外が発生しました", LogLevel::Error);
     }
 
     {
@@ -161,7 +161,7 @@ int flushDueBatch() {
     while (executeOneDueTimer() > 0) {
         ++executed;
         if (executed >= kMaxBatchExecutions) {
-            ty::log("Scheduler: 1 回のバッチで実行できるタイマ数の上限に達しました"
+            log("Scheduler: 1 回のバッチで実行できるタイマ数の上限に達しました"
                     "（締切 0 のタイマが連鎖している可能性があります）",
                     LogLevel::Warning);
             break;
@@ -362,7 +362,7 @@ void RunLoop::stop() {
 int RunLoop::step(double deltaSeconds) {
     // 仮想時計を進めてから、期限の来たものをまとめて実行する。
     if (deltaSeconds > 0.0) {
-        ty::advanceVirtualClock(deltaSeconds);
+        advanceVirtualClock(deltaSeconds);
     }
     return flushDueBatch();
 }
@@ -385,10 +385,10 @@ void detachThread(std::function<void()> work) {
                     work();
                 }
             } catch (const std::exception& e) {
-                ty::log(std::string("detachThread: スレッド処理で例外が発生しました: ") + e.what(),
+                log(std::string("detachThread: スレッド処理で例外が発生しました: ") + e.what(),
                         LogLevel::Error);
             } catch (...) {
-                ty::log("detachThread: スレッド処理で不明な例外が発生しました", LogLevel::Error);
+                log("detachThread: スレッド処理で不明な例外が発生しました", LogLevel::Error);
             }
             finished->store(true);
         });
@@ -396,7 +396,7 @@ void detachThread(std::function<void()> work) {
     } catch (const std::exception& e) {
         // スレッドを作れない環境でも呼び出し側を落とさない。
         finished->store(true);
-        ty::log(std::string("detachThread: スレッドを作成できません: ") + e.what(),
+        log(std::string("detachThread: スレッドを作成できません: ") + e.what(),
                 LogLevel::Error);
     }
 }

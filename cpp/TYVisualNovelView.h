@@ -29,7 +29,7 @@
 
 #pragma once //TY_TYVISUALNOVELVIEW_H
 
-#include <cocoa/Cococa.h>
+#include <cocoa/Cocoa.h>
 
 #include "TYMainController.h"
 

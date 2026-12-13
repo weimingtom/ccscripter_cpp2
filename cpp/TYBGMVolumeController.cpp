@@ -88,7 +88,7 @@ TYBGMVolumeController::TYBGMVolumeController(float volume) {
 
     Ptr<View> content = newWindow->contentView();
     if (!content) {
-        ty::log("TYBGMVolumeController: can't create dialog content view", LogLevel::Warning);
+        log("TYBGMVolumeController: can't create dialog content view", LogLevel::Warning);
         return;
     }
 
@@ -169,7 +169,7 @@ void TYBGMVolumeController::setDelegate(TYMainController* aObj) { delegate = aOb
 void TYBGMVolumeController::showDialog() {
     Ptr<Window> dialog = dialogWindow(this);
     if (!dialog) {
-        ty::log("TYBGMVolumeController: dialog is not built", LogLevel::Warning);
+        log("TYBGMVolumeController: dialog is not built", LogLevel::Warning);
         return;
     }
 

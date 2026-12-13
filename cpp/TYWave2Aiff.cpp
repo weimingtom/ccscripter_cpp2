@@ -108,7 +108,7 @@ bool loadExtra() {
     static bool initialized = false;
     if (!initialized) {
         initialized = true;
-        ty::log("loading WaveExtra (built-in TYLIBSNDFileDecorder)", LogLevel::Debug);
+        log("loading WaveExtra (built-in TYLIBSNDFileDecorder)", LogLevel::Debug);
     }
     return true;
 }
@@ -121,7 +121,7 @@ void loadOggDecoder() {
         return;
     }
     initialized = true;
-    ty::log("loading OggDecoder (built-in TYOggVorbisDecoder)", LogLevel::Debug);
+    log("loading OggDecoder (built-in TYOggVorbisDecoder)", LogLevel::Debug);
 }
 
 }  // namespace
@@ -141,7 +141,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
     // 原 if(!sourceData) return nil;
     if (base == nullptr || sourceLength < 4) {
-        ty::log("TYWave2Aiff: source data is empty", LogLevel::Warning);
+        log("TYWave2Aiff: source data is empty", LogLevel::Warning);
         return Data();
     }
 
@@ -202,7 +202,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
             // WAVE ヘッダチェック
             if (!enough(4) || std::memcmp(ptr, "WAVE", 4) != 0) {
-                ty::log("TYWave2Aiff: this data is not WAVE FILE", LogLevel::Warning);
+                log("TYWave2Aiff: this data is not WAVE FILE", LogLevel::Warning);
                 return Data();
             }
             ptr += 4;
@@ -212,14 +212,14 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
             // フォーマット ID のチェック
             if (!enough(2)) {
-                ty::log("TYWave2Aiff: wave header is too short", LogLevel::Warning);
+                log("TYWave2Aiff: wave header is too short", LogLevel::Warning);
                 return sourceData;
             }
             format = readLittleShort(ptr);
             ptr += 2;
         } else {
             // 原 NSCAssert((0),@"illegal file header(RIFF or ogg)"); return nil;
-            ty::log("TYWave2Aiff: illegal file header(RIFF or ogg)", LogLevel::Warning);
+            log("TYWave2Aiff: illegal file header(RIFF or ogg)", LogLevel::Warning);
             return Data();
         }
 
@@ -227,7 +227,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
             case WAVE_FORMAT_PCM: {
                 // チャンネル数の取得
                 if (!enough(2)) {
-                    ty::log("TYWave2Aiff: wave header is too short (channels)", LogLevel::Warning);
+                    log("TYWave2Aiff: wave header is too short (channels)", LogLevel::Warning);
                     return sourceData;
                 }
                 channel = readLittleShort(ptr);
@@ -235,12 +235,12 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
                 // サンプルレートの取得
                 if (!enough(8)) {
-                    ty::log("TYWave2Aiff: wave header is too short (rate)", LogLevel::Warning);
+                    log("TYWave2Aiff: wave header is too short (rate)", LogLevel::Warning);
                     return sourceData;
                 }
                 rate = static_cast<int>(readLittleInt(ptr));
                 if ((rate != 22050) && (rate != 44100) && (rate != 11025)) {
-                    ty::log("not supported sampling rate(supported only 22.05Khz or 44.1Khz or 11.025Khz)",
+                    log("not supported sampling rate(supported only 22.05Khz or 44.1Khz or 11.025Khz)",
                             LogLevel::Warning);
                     return sourceData;
                 }
@@ -252,7 +252,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
                 // block align(1frame あたりのバイト数) の取得
                 if (!enough(2)) {
-                    ty::log("TYWave2Aiff: wave header is too short (block align)", LogLevel::Warning);
+                    log("TYWave2Aiff: wave header is too short (block align)", LogLevel::Warning);
                     return sourceData;
                 }
                 block_align = readLittleShort(ptr);
@@ -260,7 +260,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
                 // bit サイズ取得
                 if (!enough(2)) {
-                    ty::log("TYWave2Aiff: wave header is too short (bits)", LogLevel::Warning);
+                    log("TYWave2Aiff: wave header is too short (bits)", LogLevel::Warning);
                     return sourceData;
                 }
                 bytesOfData = readLittleShort(ptr) / 8;
@@ -271,14 +271,14 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
                 // data ヘッダチェック(ヘッダ拡張部サイズや fact チャンクがあれば飛ばす)
                 if (!enough(4)) {
-                    ty::log("TYWave2Aiff: wave header is too short (chunk id)", LogLevel::Warning);
+                    log("TYWave2Aiff: wave header is too short (chunk id)", LogLevel::Warning);
                     return sourceData;
                 }
                 if (std::memcmp(ptr, "data", 4) == 0) {
                     ptr += 4;
                 } else if (std::memcmp(ptr, "fact", 4) == 0) {
                     if (!enough(16)) {
-                        ty::log("TYWave2Aiff: wave header is too short (fact chunk)",
+                        log("TYWave2Aiff: wave header is too short (fact chunk)",
                                 LogLevel::Warning);
                         return sourceData;
                     }
@@ -288,20 +288,20 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
                     ptr += 2;
                     //ptr+=NSSwapLittleShortToHost(*(unsigned short *)ptr) +2;
                     if (!enough(4)) {
-                        ty::log("TYWave2Aiff: can't find data chunk", LogLevel::Warning);
+                        log("TYWave2Aiff: can't find data chunk", LogLevel::Warning);
                         return sourceData;
                     }
                     if (std::memcmp(ptr, "data", 4) == 0) {
                         ptr += 4;
                     } else if (std::memcmp(ptr, "fact", 4) == 0) {
                         if (!enough(16)) {
-                            ty::log("TYWave2Aiff: wave header is too short (fact chunk)",
+                            log("TYWave2Aiff: wave header is too short (fact chunk)",
                                     LogLevel::Warning);
                             return sourceData;
                         }
                         ptr += 16;
                     } else {
-                        ty::log("this wave data have extra header size, and can't find data or fact chunk.",
+                        log("this wave data have extra header size, and can't find data or fact chunk.",
                                 LogLevel::Warning);
                         return sourceData;
                     }
@@ -309,7 +309,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
                 // data サイズ取得、変換。8bit および 11.025Khz ならそれぞれ 2 倍
                 if (!enough(4)) {
-                    ty::log("TYWave2Aiff: wave header is too short (data size)", LogLevel::Warning);
+                    log("TYWave2Aiff: wave header is too short (data size)", LogLevel::Warning);
                     return sourceData;
                 }
                 dataSize = static_cast<int>(readLittleInt(ptr));
@@ -317,7 +317,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
                 ptr += 4;
 
                 if (block_align <= 0 || dataSize < 0) {
-                    ty::log("TYWave2Aiff: illegal block align", LogLevel::Warning);
+                    log("TYWave2Aiff: illegal block align", LogLevel::Warning);
                     return sourceData;
                 }
                 frame = dataSize / block_align;
@@ -358,14 +358,14 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
 
     // 元データの残りが変換に足りるか（原コードは無検査）
     if (dataSize < 0) {
-        ty::log("TYWave2Aiff: illegal data size wave data", LogLevel::Warning);
+        log("TYWave2Aiff: illegal data size wave data", LogLevel::Warning);
         return sourceData;
     }
     {
         const int sourceFactor = (bytesOfData == 1) ? (extendData ? 4 : 2) : (extendData ? 2 : 1);
         const size_t sourceNeeded = static_cast<size_t>(dataSize) / static_cast<size_t>(sourceFactor);
         if (!enough(sourceNeeded)) {
-            ty::log("TYWave2Aiff: wave data is shorter than the size written in the header",
+            log("TYWave2Aiff: wave data is shorter than the size written in the header",
                     LogLevel::Warning);
             return sourceData;
         }
@@ -375,7 +375,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
     Data convData(static_cast<size_t>(dataSize) + static_cast<size_t>(AIFF_HEADER_SIZE));
     uint8_t* cnvBase = convData.mutableBytes();
     if (cnvBase == nullptr) {
-        ty::log("TYWave2Aiff: can't allocate output buffer", LogLevel::Warning);
+        log("TYWave2Aiff: can't allocate output buffer", LogLevel::Warning);
         return Data();
     }
     uint8_t* cnvptr = cnvBase;
@@ -416,7 +416,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
             }
         } else {
             if (dataSize % 2) {
-                ty::log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
+                log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
                 return sourceData;
             }
 
@@ -437,7 +437,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
             if (channel == 1) {
                 // mono
                 if (dataSize == 0) {
-                    ty::log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
+                    log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
                     return sourceData;
                 }
                 writeBigShort(cnvptr, (*ptr - 128) * volume);
@@ -453,7 +453,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
             } else {
                 // stereo
                 if (dataSize % 2) {
-                    ty::log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
+                    log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
                     return sourceData;
                 }
 
@@ -483,7 +483,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
             if (channel == 1) {
                 // mono
                 if (dataSize % 2) {
-                    ty::log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
+                    log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
                     return sourceData;
                 }
 
@@ -515,7 +515,7 @@ Data TYWave2Aiff(const Data& sourceData, int volume) {
             } else {
                 // stereo
                 if (dataSize % 4) {
-                    ty::log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
+                    log("TYWave2Aiff: ileagal data size wave data", LogLevel::Warning);
                     return sourceData;
                 }
 
@@ -596,60 +596,60 @@ Data TYVerifyAiff(const Data& data) {
     // 原 NSCAssert(([data length] > 46), @"not enought data size");
     // ただし後続の検査は offset 50 まで読むので、ヘッダ全体（54 バイト）を要求する。
     if (aiffPtr == nullptr || length < static_cast<size_t>(AIFF_HEADER_SIZE)) {
-        ty::log("TYVerifyAiff: not enought data size", LogLevel::Warning);
+        log("TYVerifyAiff: not enought data size", LogLevel::Warning);
         return data;
     }
 
     if (std::memcmp(aiffPtr, "FORM", 4) != 0) {
-        ty::log("TYVerifyAiff: not exists FORM Header", LogLevel::Warning);
+        log("TYVerifyAiff: not exists FORM Header", LogLevel::Warning);
         return data;
     }
     if (readBigInt(aiffPtr + 4) != length - 8) {
-        ty::log("TYVerifyAiff: no match file size", LogLevel::Warning);
+        log("TYVerifyAiff: no match file size", LogLevel::Warning);
     }
     if (std::memcmp(aiffPtr + 8, "AIFF", 4) != 0) {
-        ty::log("TYVerifyAiff: not exists AIFF Header", LogLevel::Warning);
+        log("TYVerifyAiff: not exists AIFF Header", LogLevel::Warning);
         return data;
     }
     if (std::memcmp(aiffPtr + 12, "COMM", 4) != 0) {
-        ty::log("TYVerifyAiff: not exists COMM Header", LogLevel::Warning);
+        log("TYVerifyAiff: not exists COMM Header", LogLevel::Warning);
         return data;
     }
     if (readBigInt(aiffPtr + 16) != 18) {
-        ty::log("TYVerifyAiff: no match comm size", LogLevel::Warning);
+        log("TYVerifyAiff: no match comm size", LogLevel::Warning);
     }
 
     const int channels = readBigShort(aiffPtr + 20);
     if ((channels != 1) && (channels != 2)) {
-        ty::log("TYVerifyAiff: NSSound support only mono or streo", LogLevel::Warning);
+        log("TYVerifyAiff: NSSound support only mono or streo", LogLevel::Warning);
     }
     if (readBigShort(aiffPtr + 26) != 16) {
-        ty::log("TYVerifyAiff: NSSound support only 16-bits", LogLevel::Warning);
+        log("TYVerifyAiff: NSSound support only 16-bits", LogLevel::Warning);
     }
 
     if (!((std::memcmp(aiffPtr + 28, SAMPLE_RATE_44100, 10) == 0) ||
           (std::memcmp(aiffPtr + 28, SAMPLE_RATE_22050, 10) == 0))) {
-        ty::log("TYVerifyAiff: not sampleRate 44100 or 22500", LogLevel::Warning);
+        log("TYVerifyAiff: not sampleRate 44100 or 22500", LogLevel::Warning);
     }
 
     if (std::memcmp(aiffPtr + 38, "SSND", 4) != 0) {
-        ty::log("TYVerifyAiff: not exists SSND Header", LogLevel::Warning);
+        log("TYVerifyAiff: not exists SSND Header", LogLevel::Warning);
         return data;
     }
 
     const uint32_t chunkSize = readBigInt(aiffPtr + 42);
     const int frames = static_cast<int>(readBigInt(aiffPtr + 22));
     if (static_cast<int>(chunkSize) - 8 != channels * frames * 2) {
-        ty::logf("TYVerifyAiff: no match chunk size [%u] [%d] [%d]", chunkSize, channels, frames);
+        logf("TYVerifyAiff: no match chunk size [%u] [%d] [%d]", chunkSize, channels, frames);
     }
     if (readBigInt(aiffPtr + 46) != 0) {
-        ty::log("TYVerifyAiff: illegal offset size", LogLevel::Warning);
+        log("TYVerifyAiff: illegal offset size", LogLevel::Warning);
     }
     if (readBigInt(aiffPtr + 50) != 0) {
-        ty::log("TYVerifyAiff: illegal block size", LogLevel::Warning);
+        log("TYVerifyAiff: illegal block size", LogLevel::Warning);
     }
     if (static_cast<size_t>(chunkSize) + 46 != length) {
-        ty::log("TYVerifyAiff: no mutch file size to chunkSize", LogLevel::Warning);
+        log("TYVerifyAiff: no mutch file size to chunkSize", LogLevel::Warning);
     }
 
     // 原実装は補正を行わない（検証のみ）。

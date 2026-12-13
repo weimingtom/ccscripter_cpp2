@@ -29,7 +29,7 @@
 
 #include "TYSaveLoadDialogController.h"
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 
 
 // 原 Localizable.strings（Japanese）の SaveDateFormat

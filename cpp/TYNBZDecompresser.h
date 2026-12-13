@@ -26,7 +26,7 @@
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
-#prgma once //TY_TYNBZDECOMPRESSER_H
+#pragma once //TY_TYNBZDECOMPRESSER_H
 
 #include <foundation/Foundation.h> //originally no
 #include "TYDecompresser.h"

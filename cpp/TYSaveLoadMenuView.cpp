@@ -187,7 +187,7 @@ TYSaveLoadMenuView::TYSaveLoadMenuView(Rect aFrame, TYMainController* aObj,
             button->setTag(tag++);
             buttonArray.addObject(Value::fromObject(raw));
             // 原：[NSString stringWithFormat:(doLoad) ? @"_qload%d" : @"_qsave%d", idx]
-            actionArray.addObject(Value(ty::str(doLoad ? "_qload" : "_qsave", idx)));
+            actionArray.addObject(Value(str(doLoad ? "_qload" : "_qsave", idx)));
         }
 
         addSubview(button);

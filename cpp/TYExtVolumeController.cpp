@@ -63,7 +63,7 @@ TYExtVolumeController::TYExtVolumeController(float defBGMVol, float bgmVol, floa
     //  → 3 系統のスライダーを持つダイアログへ組み替える。
     Window* dialog = BGMSlider ? BGMSlider->window() : nullptr;
     if (dialog == nullptr) {
-        ty::log("TYExtVolumeController: dialog is not built", LogLevel::Warning);
+        log("TYExtVolumeController: dialog is not built", LogLevel::Warning);
         return;
     }
 
@@ -79,7 +79,7 @@ TYExtVolumeController::TYExtVolumeController(float defBGMVol, float bgmVol, floa
         make<View>(makeRect(0.0, 0.0, kExtDialogWidth, kExtDialogHeight)));
     Ptr<View> content = dialog->contentView();
     if (!content) {
-        ty::log("TYExtVolumeController: can't create dialog content view", LogLevel::Warning);
+        log("TYExtVolumeController: can't create dialog content view", LogLevel::Warning);
         return;
     }
 

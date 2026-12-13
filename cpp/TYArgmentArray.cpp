@@ -247,7 +247,7 @@ Value argumentValueOfContext(int context, const std::string& token) {
                 // 数値変数。名前 → 変数番号の対応はエンジンが持つので名前で運ぶ。
                 return Value::fromOwnedObject(TYAliasArgment::argmentWithString(token.substr(1)));
             }
-            return Value::fromOwnedObject(TYDigitArgment::argmentWithInt(ty::intValue(token)));
+            return Value::fromOwnedObject(TYDigitArgment::argmentWithInt(intValue(token)));
         case TYStringArgContext:
             if (token[0] == '$') {
                 // 文字列変数

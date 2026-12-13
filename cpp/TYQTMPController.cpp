@@ -18,11 +18,11 @@ void TYQTMPController::applicationDidFinishLaunching(Notification* aNote) {
     //                               byReference:YES];
     Ptr<MoviePlayer> aMovie = makeNullMoviePlayer();
     if (!aMovie) {
-        ty::log("TYQTMPController: movie backend is not available", LogLevel::Warning);
+        log("TYQTMPController: movie backend is not available", LogLevel::Warning);
         return;
     }
     if (!aMovie->open(SAMPLE_MOVIE_PATH)) {
-        ty::log(std::string("TYQTMPController: can't open movie = ") + SAMPLE_MOVIE_PATH,
+        log(std::string("TYQTMPController: can't open movie = ") + SAMPLE_MOVIE_PATH,
                 LogLevel::Warning);
         return;
     }

@@ -26,12 +26,12 @@
 // 読めない／辞書でない場合は空の辞書を返す（原実装の nil 相当）。
 Dictionary Dictionary::dictionaryWithContentsOfFile(const std::string& path) {
     // メンバ名と自由関数名が同じため、名前空間修飾で自由関数を呼ぶ
-    return ::ty::dictionaryWithContentsOfFile(path);
+    return ::dictionaryWithContentsOfFile(path);
 }
 
 // 原 -writeToFile:atomically:
 bool Dictionary::writeToFile(const std::string& path, bool atomically) const {
-    const std::string text = ::ty::plistToString(Value(*this));
+    const std::string text = ::plistToString(Value(*this));
     const Data data(text.data(), text.size());
     return file::writeData(data, path, atomically);
 }

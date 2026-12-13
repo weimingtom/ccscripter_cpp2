@@ -27,6 +27,8 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+#include "TYArrayVarArgment.h"
+
 namespace {
 
 // 原実装と同じく、変数番号を先頭に置いた添字配列を作る。

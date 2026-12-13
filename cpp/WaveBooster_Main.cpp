@@ -31,7 +31,7 @@
 #include <cstdlib>
 #include <string>
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYWaveBooster.h"
 
 int main(int argc, const char* argv[]) {
@@ -42,16 +42,16 @@ int main(int argc, const char* argv[]) {
 
     const int volume = std::atoi(argv[1]);
 
-    const std::string inPath = ty::expandingTildeInPath(argv[2]);
+    const std::string inPath = expandingTildeInPath(argv[2]);
     const std::string outPath = argv[3];
 
-    const ty::Data waveData = ty::Data::withContentsOfFile(inPath);
+    const Data waveData = Data::withContentsOfFile(inPath);
     if (waveData.isNone()) {
         std::fprintf(stderr, "WaveBooster: cannot read %s\n", inPath.c_str());
         return 1;
     }
 
-    const ty::Data convData = ty::TYWaveBoost(waveData, volume);
+    const Data convData = TYWaveBoost(waveData, volume);
     if (convData.length() == 0) {
         std::fprintf(stderr, "WaveBooster: unsupported wave data\n");
         return 1;

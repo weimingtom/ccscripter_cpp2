@@ -139,12 +139,12 @@ bool TYOggVorbisDecoder::initWithData(const Data& sourceData) {
     sampleData = Data();
 
     if (ovPtr == nullptr || ovData.length() < 4) {
-        ty::log("TYOggVorbisDecoder: source data is empty", LogLevel::Warning);
+        log("TYOggVorbisDecoder: source data is empty", LogLevel::Warning);
         return false;
     }
 
     if (std::memcmp(ovPtr, "OggS", 4) != 0) {
-        ty::log("TYOggVorbisDecoder: this data is not Ogg bitstream", LogLevel::Warning);
+        log("TYOggVorbisDecoder: this data is not Ogg bitstream", LogLevel::Warning);
         return false;
     }
 
@@ -158,16 +158,16 @@ bool TYOggVorbisDecoder::initWithData(const Data& sourceData) {
 
     char pageHeader[OGG_PAGE_HEADER_SIZE] = {0};
     if (TYOVRead(pageHeader, 1, sizeof(pageHeader), &fileData) != sizeof(pageHeader)) {
-        ty::log("TYOggVorbisDecoder: can't open ogg vorbis file!", LogLevel::Warning);
+        log("TYOggVorbisDecoder: can't open ogg vorbis file!", LogLevel::Warning);
         return false;
     }
     if (std::memcmp(pageHeader, "OggS", 4) != 0 || pageHeader[4] != 0) {
         // pageHeader[4] はストリーム構造のバージョン（現行は 0 のみ）
-        ty::log("TYOggVorbisDecoder: unsupported ogg bitstream version", LogLevel::Warning);
+        log("TYOggVorbisDecoder: unsupported ogg bitstream version", LogLevel::Warning);
         return false;
     }
     if (TYOVSeek(&fileData, 0, SEEK_SET) != 0 || TYOVTell(&fileData) != 0) {
-        ty::log("TYOggVorbisDecoder: can't seek ogg bitstream", LogLevel::Warning);
+        log("TYOggVorbisDecoder: can't seek ogg bitstream", LogLevel::Warning);
         return false;
     }
     TYOVClose(&fileData);
@@ -199,7 +199,7 @@ bool TYOggVorbisDecoder::getSamples(short** samplesPtr, int* frames, int* channe
     //      *frames / *channels / *rate を埋めて true を返す
     //  失敗時は false を返す（呼び出し側は WAVE のまま再生を諦める）。
     // -------------------------------------------------------------------------
-    ty::log("TYOggVorbisDecoder: Ogg Vorbis decoding is not available in this build "
+    log("TYOggVorbisDecoder: Ogg Vorbis decoding is not available in this build "
             "(a vorbisfile backend is required). file is skipped.",
             LogLevel::Warning);
 

@@ -33,7 +33,7 @@
 #include <cstring>
 #include <string>
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 #include "TYResourceServer.h"
 
 // 移植元：void getRGBWithHTMLFormat(NSString* formatstr,int* r,int* g,int* b)

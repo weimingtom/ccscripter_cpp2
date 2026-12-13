@@ -8,7 +8,7 @@
 
 #include "TYFullScreenContentView.h"
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 
 TYFullScreenContentView::TYFullScreenContentView() = default;
 

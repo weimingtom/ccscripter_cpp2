@@ -29,7 +29,7 @@
 
 #pragma once //TY_TYSCRIPTDATA_H
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 class TYScriptData : public Object {
 
 public:

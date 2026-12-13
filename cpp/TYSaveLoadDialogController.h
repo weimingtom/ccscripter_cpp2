@@ -74,7 +74,7 @@ public:
 
     void awakeFromNib();
     int numberOfRowsInTableView(TableView* aTableView);
-    std::string tableViewObjectValueForTableColumn(TableView* aTableView,
+    std::string tableViewObjectValueForTableColumn(TableView* aTableView, const std::string& identifier, int row);
     void tableViewSelectionDidChange(Notification* aNotification);
     bool showWindow();
     void closeWindow();

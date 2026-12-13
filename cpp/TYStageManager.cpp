@@ -196,7 +196,7 @@ public:
 
 private:
     void reportMissing(int index) const {
-        ty::log(str("TYStageManager: ", commandName_, " の第 ", index, " 引数が不足しています（引数 ",
+        log(str("TYStageManager: ", commandName_, " の第 ", index, " 引数が不足しています（引数 ",
                     static_cast<int>(argments_.count()), " 個）"),
                 LogLevel::Warning);
     }
@@ -679,7 +679,7 @@ void TYStageManager::decodeWithSaveData(Object* object) {
 
     const Dictionary aObject = SaveDataDictionary::dictionaryOf(object);
     if (aObject.count() == 0) {
-        ty::log("TYStageManager: decodeWithSaveData に辞書以外のオブジェクトが渡されました",
+        log("TYStageManager: decodeWithSaveData に辞書以外のオブジェクトが渡されました",
                 LogLevel::Warning);
         return;
     }
@@ -937,7 +937,7 @@ void TYStageManager::decodeWithSaveData(Object* object) {
         }
     }
 
-    ty::logf("click_cur %s , page_cur %s", clickWaitCursor ? "yes" : "nil",
+    logf("click_cur %s , page_cur %s", clickWaitCursor ? "yes" : "nil",
              pageWaitCursor ? "yes" : "nil");
 }
 
@@ -1048,7 +1048,7 @@ void TYStageManager::ty_effect(Argments& argments) {
     }
 
     if (effectNo.isNone()) {
-        ty::log("TYStageManager: effect の引数が不足しています", LogLevel::Warning);
+        log("TYStageManager: effect の引数が不足しています", LogLevel::Warning);
         return;
     }
 
@@ -1281,7 +1281,7 @@ void TYStageManager::ty_ld(Argments& argments) {
         targetImage = &rightCharImage;
     } else {
         // 例外をあげるべき
-        ty::log(str("TYStageManager: ld の位置指定 '", locate, "' は不正です"), LogLevel::Warning);
+        log(str("TYStageManager: ld の位置指定 '", locate, "' は不正です"), LogLevel::Warning);
         return;
     }
 
@@ -1316,7 +1316,7 @@ void TYStageManager::ty_cl(Argments& argments) {
         targetImage = &rightCharImage;
     } else {
         // 例外をあげるべき
-        ty::log(str("TYStageManager: cl の位置指定 '", locate, "' は不正です"), LogLevel::Warning);
+        log(str("TYStageManager: cl の位置指定 '", locate, "' は不正です"), LogLevel::Warning);
         return;
     }
 
@@ -1524,20 +1524,20 @@ void TYStageManager::ty_spstr(Argments& argments) {
     while (scanner.scanCharactersFromSet(set, &strOp)) {
         scanner.scanCharactersFromSet(digitSet, &strId);
         if (strOp == "C") {
-            setSprite(ty::intValue(strId), false);
+            setSprite(intValue(strId), false);
         } else if (strOp == "P") {
             if (scanner.scanString(",")) {
                 scanner.scanCharactersFromSet(digitSet, &strCell);
-                setSprite(ty::intValue(strId), ty::intValue(strCell));
+                setSprite(intValue(strId), intValue(strCell));
             } else {
-                setSprite(ty::intValue(strId), true);
+                setSprite(intValue(strId), true);
             }
         } else if (strOp == "S") {
             std::string fileName;
             scanner.scanString(",(");
             scanner.scanUpToString(")", &fileName);
 
-            Argments waveArgments{Value(std::string("dwave")), Value(ty::intValue(strId))};
+            Argments waveArgments{Value(std::string("dwave")), Value(intValue(strId))};
             addArgment(waveArgments, TYConstStringArgment::argmentWithString(fileName));
             if (controller) controller->ty_dwave(waveArgments);
 
@@ -1583,7 +1583,7 @@ void TYStageManager::ty_bar(Argments& argments) {
     if (now != 0) {
         width *= max / now;
     } else {
-        ty::log("TYStageManager: bar の now が 0 のため幅の計算をスキップします",
+        log("TYStageManager: bar の now が 0 のため幅の計算をスキップします",
                 LogLevel::Warning);
     }
 
@@ -1797,7 +1797,7 @@ void TYStageManager::startButtonWait(const Argments& argments, bool aBool) {
             buttonTargetValue = argmentText(argment);
         }
     } else {
-        ty::log("TYStageManager: btnwait の書き込み先変数が指定されていません",
+        log("TYStageManager: btnwait の書き込み先変数が指定されていません",
                 LogLevel::Warning);
     }
 
@@ -1842,7 +1842,7 @@ void TYStageManager::ty_blt(Argments& argments) {
 
     const Ptr<Image> aImage = buttonManager ? buttonManager->sourceImage() : nullptr;
     if (!aImage) {
-        ty::log("TYStageManager: blt のボタン画像がありません", LogLevel::Warning);
+        log("TYStageManager: blt のボタン画像がありません", LogLevel::Warning);
         return;
     }
 
@@ -1881,7 +1881,7 @@ void TYStageManager::ty_ofscpy(Argments& argments) {
     const Ptr<Image> image = controller->makeImageFromMainView();
 
     if (!image) {
-        ty::log("can't make image from MainView ", LogLevel::Warning);
+        log("can't make image from MainView ", LogLevel::Warning);
         return;
     }
 
@@ -1917,7 +1917,7 @@ void TYStageManager::ty_csel(Argments& argments) {
             continue;
         }
         if (index + 1 >= argments.count()) {
-            ty::log("TYStageManager: csel の選択肢に対応するコマンドがありません",
+            log("TYStageManager: csel の選択肢に対応するコマンドがありません",
                     LogLevel::Warning);
             break;
         }
@@ -1970,7 +1970,7 @@ void TYStageManager::ty_cselbtn(Argments& argments) {
 
     if (!buttonManager) return;
     if (sNo < 0 || static_cast<size_t>(sNo) >= cselImage.size()) {
-        ty::log(str("TYStageManager: cselbtn の選択肢番号 ", sNo, " が範囲外です"),
+        log(str("TYStageManager: cselbtn の選択肢番号 ", sNo, " が範囲外です"),
                 LogLevel::Warning);
         return;
     }
@@ -1987,7 +1987,7 @@ void TYStageManager::ty_cselgoto(Argments& argments) {
     const int sNo = args.intValue(1);
 
     if (sNo < 0 || static_cast<size_t>(sNo * 2 + 1) >= cselInfo.count()) {
-        ty::log(str("TYStageManager: cselgoto の選択肢番号 ", sNo, " が範囲外です"),
+        log(str("TYStageManager: cselgoto の選択肢番号 ", sNo, " が範囲外です"),
                 LogLevel::Warning);
         return;
     }
@@ -2021,7 +2021,7 @@ void TYStageManager::ty_select(Argments& argments) {
             continue;
         }
         if (index + 1 >= argments.count()) {
-            ty::log("TYStageManager: select の選択肢に対応するコマンドがありません",
+            log("TYStageManager: select の選択肢に対応するコマンドがありません",
                     LogLevel::Warning);
             break;
         }
@@ -2049,7 +2049,7 @@ void TYStageManager::ty_selgosub(Argments& argments) {
             continue;
         }
         if (index + 1 >= argments.count()) {
-            ty::log("TYStageManager: selgosub の選択肢に対応するコマンドがありません",
+            log("TYStageManager: selgosub の選択肢に対応するコマンドがありません",
                     LogLevel::Warning);
             break;
         }
@@ -2254,7 +2254,7 @@ void TYStageManager::ty_defaultspeed(Argments& argments) {
     int tag = controller ? controller->selectedSpeedTag() : selectedSpeedTag;
     // 原実装は範囲チェック無しで objectAtIndex していた。移植後はクランプする。
     if (tag < 0 || static_cast<size_t>(tag) >= defaultSpeed.count()) {
-        ty::log(str("TYStageManager: defaultspeed のスピード指定 ", tag, " が範囲外です"),
+        log(str("TYStageManager: defaultspeed のスピード指定 ", tag, " が範囲外です"),
                 LogLevel::Warning);
         tag = 0;
     }
@@ -3290,7 +3290,7 @@ void TYStageManager::stopWaveSound(Notification* aNotification) {
 void TYStageManager::changeFont(Object* fontManager) {
     if (fontManager) {
         // 原：NSLog(@"font Name = %@",[ newFont fontName ]);
-        ty::logf("font Name = %s", textFontName.c_str());
+        logf("font Name = %s", textFontName.c_str());
     }
     TYEnviroment::setObject(Value(textFontName), Value(TYFontNameEnviroment));
 
@@ -3302,7 +3302,7 @@ void TYStageManager::changeFont(Object* fontManager) {
 // -----------------------------------------------------------------------------
 void TYStageManager::changeTextSpeed(int index) {
     if (index < 0 || static_cast<size_t>(index) >= defaultSpeed.count()) {
-        ty::log(str("TYStageManager: changeTextSpeed の index ", index, " が範囲外です"),
+        log(str("TYStageManager: changeTextSpeed の index ", index, " が範囲外です"),
                 LogLevel::Warning);
         return;
     }
@@ -3338,7 +3338,7 @@ void TYStageManager::responseButton(int result) {
     argments.addObject(Value());  // 原 [ NSNull null ]
     // 原実装は引数オブジェクト（変数参照）をそのまま保持していた。
     // ヘッダの都合で文字列として保持しているため、数値変数引数として再構築する。
-    addArgment(argments, TYIntVarArgment::argmentWithVarID(Value(ty::intValue(buttonTargetValue))));
+    addArgment(argments, TYIntVarArgment::argmentWithVarID(Value(intValue(buttonTargetValue))));
     argments.addObject(Value((result < 0) ? result : (buttonManager ? buttonManager->selectedButtonID() : 0)));
     if (engine) engine->ty_mov(argments);
 

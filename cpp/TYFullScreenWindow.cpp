@@ -29,7 +29,7 @@
 
 #include "TYFullScreenWindow.h"
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 
 // 原 -initWithContentRect:styleMask:backing:defer:
 //   styleMask は無視し、ボーダーレス・defer:NO で初期化する。

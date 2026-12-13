@@ -29,7 +29,7 @@
 
 #include "TYInputStrController.h"
 
-#include "Foundation.h"
+#include <foundation/Foundation.h>
 
 // 原 +(id)dialog
 Ptr<TYInputStrController> TYInputStrController::dialog() {

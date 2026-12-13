@@ -212,7 +212,7 @@ void TYWaitCursor::resume() {
 // 原 -(NSString*)description
 // -----------------------------------------------------------------------------
 std::string TYWaitCursor::description() const {
-    return ty::str("path=", resourcePath, " point=", offset, " absolute=", isAbsolute ? 1 : 0);
+    return str("path=", resourcePath, " point=", offset, " absolute=", isAbsolute ? 1 : 0);
 }
 
 // -----------------------------------------------------------------------------

@@ -247,7 +247,7 @@ void TYSoundController::play() {
     }
 
     if (!aBool) {
-        ty::log("can't play wave file. path=" + soundPath, LogLevel::Warning);
+        log("can't play wave file. path=" + soundPath, LogLevel::Warning);
     }
 }
 
@@ -296,7 +296,7 @@ void TYSoundController::soundDidFinishPlaying(AudioPlayer* sound, bool aBool) {
             started = sound->playFile(soundPath, isLoop, sound->volume());
         }
         if (!started) {
-            ty::log("can't replay looped wave file. path=" + soundPath, LogLevel::Warning);
+            log("can't replay looped wave file. path=" + soundPath, LogLevel::Warning);
         }
     } else {
         if (postingNotification) {

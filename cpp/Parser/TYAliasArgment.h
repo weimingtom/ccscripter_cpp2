@@ -27,7 +27,7 @@
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#rpagma once //TY_TYALIASARGMENT_H
+#pragma once //TY_TYALIASARGMENT_H
 
 #include "TYArgment.h"
 
